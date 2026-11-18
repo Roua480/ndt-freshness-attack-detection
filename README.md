@@ -8,6 +8,51 @@ This research investigates how Network Digital Twin (NDT)
 synchronization freshness affects the accuracy and timeliness
 of attack detection in an emulated IoT network.
 
+## Research Artifacts
+
+### Current Implementation
+
+The following components form the selected implementation
+for the main synchronization-freshness experiments.
+
+| Component | File or directory |
+| --- | --- |
+| Network topology | `topology.py` |
+| System integration | `integration.py` |
+| Synchronization controller | `pipeline.py` |
+| HTTP server | `instrumented_http_server.py` |
+| V3 telemetry | `http_telemetry.py` |
+| Experimental trial runner | `dataset_trial.py` |
+| Detector inference | `detector_worker.py` |
+| Detector communication | `detector_client.py` |
+| Selected training script | `train_v2_5features.py` |
+| Frozen detector | `models/frozen_detector/` |
+| Selected training dataset | `runs/dataset-finalv2-*/` |
+| Baseline validation | `runs/dataset-ndt-rf-baseline01/` |
+
+The frozen five-feature Random Forest remains unchanged
+throughout the main synchronization experiments.
+
+### Preliminary Experiments
+
+The following artifacts document the investigation and
+development process leading to the selected implementation.
+
+| Artifact | Purpose |
+| --- | --- |
+| V1 dataset and detector | Initial five-feature evaluation |
+| V2 six-feature detector | Evaluate additional HTTP header telemetry |
+| V3 pilot datasets | Investigate connection-level features |
+| V3 diverse benign pilot | Assess legitimate slow-client discrimination |
+| Preliminary models | Preserve earlier detector development results |
+
+These artifacts are retained for transparency and comparison.
+They are not alternative detectors used during the main experiments.
+
+Historical datasets are preserved, but reproducing their
+original collection requires the corresponding historical
+telemetry implementations.
+
 ## System Architecture
 
 The testbed consists of:
