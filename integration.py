@@ -281,22 +281,27 @@ def run_demo(net, plan, directory, config):
         record = json.loads(line)
         if record.get('status') == 'accepted': confirmed_by_stream[record['streamId']] += 1
     read_versions = {stream: set() for stream in streams}
+    model_decisions = 0
     read_path = directory/'twin-reads.jsonl'
     if read_path.exists():
         for line in read_path.read_text(encoding='utf-8').splitlines():
             record = json.loads(line)
+            if record.get('kind') == 'twin_model_decision':
+                model_decisions += 1
             if record.get('initialized'):
                 read_versions[record['streamId']].add(record['sequenceId'])
     result = dict(runId=run_id, samplesPerStream=dict(samples), delivery=dict(stats),
                   collectionErrors=collection_errors, workerErrors=worker_errors,
                   parentProcessCpuNs=time.process_time_ns()-cpu_begin,
                   elapsedMonotonicNs=finished-start_ns,
-                  modelExecuted=False, attackGenerated=False,
+                  modelExecuted=bool(model_decisions),
+                  modelDecisionCount=model_decisions,
+                  attackGenerated=None,
                   confirmedDittoUpdates=stats['accepted'],
                   confirmedUpdatesPerStream=dict(confirmed_by_stream),
                   observedTwinVersionsPerStream={key: len(val) for key, val in read_versions.items()},
                   successfulBenignRequestsPerHost=benign_successes,
-                  note='Diagnostic integration only; no detection performance measured.')
+                  note='Integration results; detection metrics computed separately.')
     result['integrationPassed'] = bool(client and all(confirmed_by_stream[s] >= 2 for s in streams)
                                       and all(len(read_versions[s]) >= 2 for s in streams)
                                       and all(x > 0 for x in benign_successes.values())

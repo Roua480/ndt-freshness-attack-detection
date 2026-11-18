@@ -272,6 +272,9 @@ def main():
                     attackGroundTruth=probe_result if args.mode=='attack' else None,
                     note='Bounded incomplete-header attack with periodic extensions only in attack mode. Labels indicate attack window, not proven denial of service. Do not feed labels or metadata to detector.')
         (run_dir/'dataset-trial.json').write_text(json.dumps(meta, indent=2)+'\n')
+        results['attackGenerated'] = args.mode == 'attack'
+        (run_dir/'integration-results.json').write_text(
+            json.dumps(results, indent=2)+'\\n')
         print('SUCCESS:', samples, 'labeled windows at', out, flush=True)
         print('Console:', run_dir.parent/f'dataset-{args.trial_id}.console.log', flush=True)
         return 0
