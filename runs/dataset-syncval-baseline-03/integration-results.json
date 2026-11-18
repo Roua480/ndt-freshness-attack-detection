@@ -1,0 +1,47 @@
+{
+  "runId": "syncval-baseline-03",
+  "samplesPerStream": {
+    "iot1": 59,
+    "iot2": 59,
+    "iot3": 59,
+    "iot4": 59,
+    "gw": 59,
+    "service_A": 59
+  },
+  "delivery": {
+    "queued": 302,
+    "accepted": 298,
+    "cancelled_at_horizon": 4
+  },
+  "collectionErrors": 0,
+  "workerErrors": [],
+  "parentProcessCpuNs": 1468631176,
+  "elapsedMonotonicNs": 60309856978,
+  "modelExecuted": false,
+  "attackGenerated": false,
+  "confirmedDittoUpdates": 298,
+  "confirmedUpdatesPerStream": {
+    "gw": 54,
+    "iot1": 41,
+    "iot2": 46,
+    "iot3": 51,
+    "iot4": 52,
+    "service_A": 54
+  },
+  "observedTwinVersionsPerStream": {
+    "iot1": 39,
+    "iot2": 44,
+    "iot3": 48,
+    "iot4": 49,
+    "gw": 43,
+    "service_A": 51
+  },
+  "successfulBenignRequestsPerHost": {
+    "iot1": 54,
+    "iot2": 53,
+    "iot3": 53,
+    "iot4": 53
+  },
+  "note": "Diagnostic integration only; no detection performance measured.",
+  "integrationPassed": true
+}
