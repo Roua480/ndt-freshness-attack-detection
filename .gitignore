@@ -1,0 +1,30 @@
+# Python environment and cache
+.venv*/
+venv/
+__pycache__/
+*.pyc
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+*credentials*
+*password*
+*secret*
+
+# Local backups and archives
+backups/
+*_backup.py
+*.zip
+*.tar.gz
+
+# Experimental runs (selected files added explicitly)
+runs/
+*.log
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

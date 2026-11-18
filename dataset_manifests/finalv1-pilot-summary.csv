@@ -1,0 +1,4 @@
+trial_id,mode,connections,hold,probe_start,split,rows,benign_windows,attack_windows
+finalv1-normal-01,normal,,,12,train,59,59,0
+finalv1-slow-01,legitimate-slow,1,3,12,train,59,59,0
+finalv1-attack-01,attack,8,10,12,train,58,48,10

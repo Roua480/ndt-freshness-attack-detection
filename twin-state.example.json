@@ -1,0 +1,28 @@
+{
+  "thingId": "eece499:subset-A-iot1",
+  "attributes": {
+    "role": "iot_device",
+    "subsetId": "A",
+    "configuredIpv4": "10.10.1.11",
+    "attachment": "s1",
+    "gateway": "gw",
+    "topologyVersion": "one-subset-v1"
+  },
+  "features": {
+    "observations": {
+      "properties": {
+        "status": "uninitialized",
+        "runId": null,
+        "streamId": "A/iot1/model-input",
+        "schemaId": "pending-author-input-contract",
+        "sequenceId": null,
+        "observationStartMonotonicNs": null,
+        "observationEndMonotonicNs": null,
+        "featureReadyMonotonicNs": null,
+        "acceptedMonotonicNs": null,
+        "values": null,
+        "modelInputValidated": false
+      }
+    }
+  }
+}

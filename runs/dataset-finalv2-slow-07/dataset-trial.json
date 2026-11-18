@@ -1,0 +1,12 @@
+{
+  "trialId": "finalv2-slow-07",
+  "mode": "legitimate-slow",
+  "sampleCount": 59,
+  "probeStartSeconds": 17,
+  "probeConnections": 3,
+  "probeHoldSeconds": 9.0,
+  "headerIntervalSeconds": null,
+  "trainingLabelDefinition": "1 iff observation window overlaps bounded attack emission interval; legitimate-slow is benign",
+  "attackGroundTruth": null,
+  "note": "Bounded incomplete-header attack with periodic extensions only in attack mode. Labels indicate attack window, not proven denial of service. Do not feed labels or metadata to detector."
+}

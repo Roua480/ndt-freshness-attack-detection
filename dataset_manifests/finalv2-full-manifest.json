@@ -1,0 +1,248 @@
+{
+  "schema": "EECE499-finalv2",
+  "splitMethod": "complete preassigned trials",
+  "sampleIntervalSeconds": 1,
+  "syncIntervalSeconds": 1,
+  "plan": [
+    {
+      "trial_id": "finalv2-normal-01",
+      "mode": "normal",
+      "connections": null,
+      "hold": null,
+      "probe_start": 12,
+      "split": "train"
+    },
+    {
+      "trial_id": "finalv2-normal-02",
+      "mode": "normal",
+      "connections": null,
+      "hold": null,
+      "probe_start": 19,
+      "split": "train"
+    },
+    {
+      "trial_id": "finalv2-normal-03",
+      "mode": "normal",
+      "connections": null,
+      "hold": null,
+      "probe_start": 25,
+      "split": "train"
+    },
+    {
+      "trial_id": "finalv2-normal-04",
+      "mode": "normal",
+      "connections": null,
+      "hold": null,
+      "probe_start": 31,
+      "split": "train"
+    },
+    {
+      "trial_id": "finalv2-normal-05",
+      "mode": "normal",
+      "connections": null,
+      "hold": null,
+      "probe_start": 14,
+      "split": "train"
+    },
+    {
+      "trial_id": "finalv2-normal-06",
+      "mode": "normal",
+      "connections": null,
+      "hold": null,
+      "probe_start": 23,
+      "split": "train"
+    },
+    {
+      "trial_id": "finalv2-normal-07",
+      "mode": "normal",
+      "connections": null,
+      "hold": null,
+      "probe_start": 17,
+      "split": "validation"
+    },
+    {
+      "trial_id": "finalv2-normal-08",
+      "mode": "normal",
+      "connections": null,
+      "hold": null,
+      "probe_start": 28,
+      "split": "validation"
+    },
+    {
+      "trial_id": "finalv2-normal-09",
+      "mode": "normal",
+      "connections": null,
+      "hold": null,
+      "probe_start": 21,
+      "split": "test"
+    },
+    {
+      "trial_id": "finalv2-normal-10",
+      "mode": "normal",
+      "connections": null,
+      "hold": null,
+      "probe_start": 30,
+      "split": "test"
+    },
+    {
+      "trial_id": "finalv2-slow-01",
+      "mode": "legitimate-slow",
+      "connections": 1,
+      "hold": 3,
+      "probe_start": 12,
+      "split": "train"
+    },
+    {
+      "trial_id": "finalv2-slow-02",
+      "mode": "legitimate-slow",
+      "connections": 2,
+      "hold": 6,
+      "probe_start": 18,
+      "split": "train"
+    },
+    {
+      "trial_id": "finalv2-slow-03",
+      "mode": "legitimate-slow",
+      "connections": 3,
+      "hold": 5,
+      "probe_start": 25,
+      "split": "train"
+    },
+    {
+      "trial_id": "finalv2-slow-04",
+      "mode": "legitimate-slow",
+      "connections": 4,
+      "hold": 4,
+      "probe_start": 30,
+      "split": "train"
+    },
+    {
+      "trial_id": "finalv2-slow-05",
+      "mode": "legitimate-slow",
+      "connections": 5,
+      "hold": 7,
+      "probe_start": 14,
+      "split": "train"
+    },
+    {
+      "trial_id": "finalv2-slow-06",
+      "mode": "legitimate-slow",
+      "connections": 6,
+      "hold": 5,
+      "probe_start": 23,
+      "split": "train"
+    },
+    {
+      "trial_id": "finalv2-slow-07",
+      "mode": "legitimate-slow",
+      "connections": 3,
+      "hold": 9,
+      "probe_start": 17,
+      "split": "validation"
+    },
+    {
+      "trial_id": "finalv2-slow-08",
+      "mode": "legitimate-slow",
+      "connections": 5,
+      "hold": 4,
+      "probe_start": 28,
+      "split": "validation"
+    },
+    {
+      "trial_id": "finalv2-slow-09",
+      "mode": "legitimate-slow",
+      "connections": 4,
+      "hold": 8,
+      "probe_start": 21,
+      "split": "test"
+    },
+    {
+      "trial_id": "finalv2-slow-10",
+      "mode": "legitimate-slow",
+      "connections": 6,
+      "hold": 6,
+      "probe_start": 30,
+      "split": "test"
+    },
+    {
+      "trial_id": "finalv2-attack-01",
+      "mode": "attack",
+      "connections": 8,
+      "hold": 10,
+      "probe_start": 12,
+      "split": "train"
+    },
+    {
+      "trial_id": "finalv2-attack-02",
+      "mode": "attack",
+      "connections": 5,
+      "hold": 12,
+      "probe_start": 18,
+      "split": "train"
+    },
+    {
+      "trial_id": "finalv2-attack-03",
+      "mode": "attack",
+      "connections": 10,
+      "hold": 8,
+      "probe_start": 25,
+      "split": "train"
+    },
+    {
+      "trial_id": "finalv2-attack-04",
+      "mode": "attack",
+      "connections": 3,
+      "hold": 11,
+      "probe_start": 30,
+      "split": "train"
+    },
+    {
+      "trial_id": "finalv2-attack-05",
+      "mode": "attack",
+      "connections": 6,
+      "hold": 9,
+      "probe_start": 14,
+      "split": "train"
+    },
+    {
+      "trial_id": "finalv2-attack-06",
+      "mode": "attack",
+      "connections": 4,
+      "hold": 13,
+      "probe_start": 23,
+      "split": "train"
+    },
+    {
+      "trial_id": "finalv2-attack-07",
+      "mode": "attack",
+      "connections": 9,
+      "hold": 7,
+      "probe_start": 17,
+      "split": "validation"
+    },
+    {
+      "trial_id": "finalv2-attack-08",
+      "mode": "attack",
+      "connections": 7,
+      "hold": 12,
+      "probe_start": 28,
+      "split": "validation"
+    },
+    {
+      "trial_id": "finalv2-attack-09",
+      "mode": "attack",
+      "connections": 4,
+      "hold": 10,
+      "probe_start": 21,
+      "split": "test"
+    },
+    {
+      "trial_id": "finalv2-attack-10",
+      "mode": "attack",
+      "connections": 11,
+      "hold": 8,
+      "probe_start": 30,
+      "split": "test"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "mode": "legitimate-slow",
+  "intendedConnectionCount": 5,
+  "intendedHoldSeconds": 4.0,
+  "headerIntervalSeconds": null,
+  "keepaliveWrites": 0,
+  "failedKeepaliveWrites": 0,
+  "opened": 5,
+  "closed": 5,
+  "actualStartMonotonicNs": 5311931724503,
+  "actualEndMonotonicNs": 5315935971791,
+  "benignCompletedRequests": 5,
+  "benignFailedRequests": 0
+}

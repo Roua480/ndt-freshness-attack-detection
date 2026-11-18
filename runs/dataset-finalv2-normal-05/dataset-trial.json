@@ -1,0 +1,12 @@
+{
+  "trialId": "finalv2-normal-05",
+  "mode": "normal",
+  "sampleCount": 59,
+  "probeStartSeconds": 14,
+  "probeConnections": null,
+  "probeHoldSeconds": null,
+  "headerIntervalSeconds": null,
+  "trainingLabelDefinition": "1 iff observation window overlaps bounded attack emission interval; legitimate-slow is benign",
+  "attackGroundTruth": null,
+  "note": "Bounded incomplete-header attack with periodic extensions only in attack mode. Labels indicate attack window, not proven denial of service. Do not feed labels or metadata to detector."
+}

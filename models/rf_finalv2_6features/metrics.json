@@ -1,0 +1,48 @@
+{
+  "selected_candidate": 1,
+  "hyperparameters": {
+    "n_estimators": 200,
+    "max_depth": 4,
+    "min_samples_leaf": 2
+  },
+  "features": [
+    "active_http_connections",
+    "incomplete_http_requests",
+    "max_incomplete_age_seconds",
+    "accepted_connections_per_window",
+    "completed_requests_per_window",
+    "header_lines_received_per_window"
+  ],
+  "splits": {
+    "train": {
+      "TN": 970,
+      "FP": 21,
+      "FN": 0,
+      "TP": 65,
+      "precision": 0.7558139534883721,
+      "recall": 1.0,
+      "f1": 0.8609271523178808,
+      "false_positive_rate": 0.02119071644803229
+    },
+    "validation": {
+      "TN": 319,
+      "FP": 13,
+      "FN": 0,
+      "TP": 20,
+      "precision": 0.6060606060606061,
+      "recall": 1.0,
+      "f1": 0.7547169811320755,
+      "false_positive_rate": 0.0391566265060241
+    },
+    "test": {
+      "TN": 319,
+      "FP": 14,
+      "FN": 0,
+      "TP": 19,
+      "precision": 0.5757575757575758,
+      "recall": 1.0,
+      "f1": 0.7307692307692307,
+      "false_positive_rate": 0.042042042042042045
+    }
+  }
+}

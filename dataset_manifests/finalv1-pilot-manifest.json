@@ -1,0 +1,32 @@
+{
+  "schema": "EECE499-finalv1",
+  "splitMethod": "complete preassigned trials",
+  "sampleIntervalSeconds": 1,
+  "syncIntervalSeconds": 1,
+  "plan": [
+    {
+      "trial_id": "finalv1-normal-01",
+      "mode": "normal",
+      "connections": null,
+      "hold": null,
+      "probe_start": 12,
+      "split": "train"
+    },
+    {
+      "trial_id": "finalv1-slow-01",
+      "mode": "legitimate-slow",
+      "connections": 1,
+      "hold": 3,
+      "probe_start": 12,
+      "split": "train"
+    },
+    {
+      "trial_id": "finalv1-attack-01",
+      "mode": "attack",
+      "connections": 8,
+      "hold": 10,
+      "probe_start": 12,
+      "split": "train"
+    }
+  ]
+}

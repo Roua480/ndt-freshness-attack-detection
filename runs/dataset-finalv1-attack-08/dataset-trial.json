@@ -1,0 +1,23 @@
+{
+  "trialId": "finalv1-attack-08",
+  "mode": "attack",
+  "sampleCount": 58,
+  "probeStartSeconds": 28,
+  "probeConnections": 7,
+  "probeHoldSeconds": 12.0,
+  "headerIntervalSeconds": 2.0,
+  "trainingLabelDefinition": "1 iff observation window overlaps bounded attack emission interval; legitimate-slow is benign",
+  "attackGroundTruth": {
+    "mode": "attack",
+    "intendedConnectionCount": 7,
+    "intendedHoldSeconds": 12.0,
+    "headerIntervalSeconds": 2.0,
+    "keepaliveWrites": 35,
+    "failedKeepaliveWrites": 0,
+    "opened": 7,
+    "closed": 7,
+    "actualStartMonotonicNs": 5162012193766,
+    "actualEndMonotonicNs": 5174013174734
+  },
+  "note": "Bounded incomplete-header attack with periodic extensions only in attack mode. Labels indicate attack window, not proven denial of service. Do not feed labels or metadata to detector."
+}

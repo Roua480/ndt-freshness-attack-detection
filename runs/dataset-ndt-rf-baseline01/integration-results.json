@@ -1,0 +1,46 @@
+{
+  "runId": "ndt-rf-baseline01",
+  "samplesPerStream": {
+    "iot1": 59,
+    "iot2": 59,
+    "iot3": 59,
+    "iot4": 59,
+    "gw": 59,
+    "service_A": 59
+  },
+  "delivery": {
+    "queued": 325,
+    "accepted": 325
+  },
+  "collectionErrors": 0,
+  "workerErrors": [],
+  "parentProcessCpuNs": 2207006639,
+  "elapsedMonotonicNs": 60285542572,
+  "modelExecuted": false,
+  "attackGenerated": false,
+  "confirmedDittoUpdates": 325,
+  "confirmedUpdatesPerStream": {
+    "gw": 58,
+    "iot1": 46,
+    "iot2": 48,
+    "iot3": 57,
+    "iot4": 58,
+    "service_A": 58
+  },
+  "observedTwinVersionsPerStream": {
+    "iot1": 44,
+    "iot2": 40,
+    "iot3": 47,
+    "iot4": 50,
+    "gw": 57,
+    "service_A": 52
+  },
+  "successfulBenignRequestsPerHost": {
+    "iot1": 55,
+    "iot2": 54,
+    "iot3": 55,
+    "iot4": 55
+  },
+  "note": "Diagnostic integration only; no detection performance measured.",
+  "integrationPassed": true
+}

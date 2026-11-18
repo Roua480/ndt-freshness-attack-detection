@@ -1,0 +1,12 @@
+{
+  "mode": "attack",
+  "intendedConnectionCount": 8,
+  "intendedHoldSeconds": 10.0,
+  "headerIntervalSeconds": 2.0,
+  "keepaliveWrites": 32,
+  "failedKeepaliveWrites": 0,
+  "opened": 8,
+  "closed": 8,
+  "actualStartMonotonicNs": 3474018426568,
+  "actualEndMonotonicNs": 3484020719072
+}
