@@ -1,0 +1,158 @@
+{
+  "runId": "finalval-slow-01",
+  "config": {
+    "duration": 60.0,
+    "sample_interval": 1.0,
+    "update_interval": 1.0,
+    "read_interval": 1.0,
+    "delay": 0.0,
+    "loss": 0.0,
+    "seed": 42,
+    "run_id": "finalval-slow-01",
+    "ditto": true
+  },
+  "topology": {
+    "schema_version": 1,
+    "subset": "A",
+    "clients": [
+      {
+        "name": "iot1",
+        "role": "iot_device",
+        "subset": "A",
+        "ip": "10.10.1.11/24",
+        "default_route": "10.10.1.1"
+      },
+      {
+        "name": "iot2",
+        "role": "iot_device",
+        "subset": "A",
+        "ip": "10.10.1.12/24",
+        "default_route": "10.10.1.1"
+      },
+      {
+        "name": "iot3",
+        "role": "iot_device",
+        "subset": "A",
+        "ip": "10.10.1.13/24",
+        "default_route": "10.10.1.1"
+      },
+      {
+        "name": "iot4",
+        "role": "iot_device",
+        "subset": "A",
+        "ip": "10.10.1.14/24",
+        "default_route": "10.10.1.1"
+      },
+      {
+        "name": "atk",
+        "role": "attacker_reserved",
+        "subset": "A",
+        "ip": "10.10.1.200/24",
+        "default_route": "10.10.1.1"
+      }
+    ],
+    "victim": {
+      "name": "victim",
+      "role": "application_server",
+      "subset": "A",
+      "ip": "10.10.2.10/24",
+      "default_route": "10.10.2.1"
+    },
+    "gateway": {
+      "name": "gw",
+      "role": "router",
+      "subset": "A",
+      "interfaces": [
+        {
+          "name": "gw-eth0",
+          "ip": "10.10.1.1/24"
+        },
+        {
+          "name": "gw-eth1",
+          "ip": "10.10.2.1/24"
+        }
+      ]
+    },
+    "switches": [
+      {
+        "name": "s1",
+        "role": "access_switch"
+      },
+      {
+        "name": "s2",
+        "role": "server_segment_switch"
+      }
+    ],
+    "links": [
+      {
+        "a": "iot1",
+        "b": "s1"
+      },
+      {
+        "a": "iot2",
+        "b": "s1"
+      },
+      {
+        "a": "iot3",
+        "b": "s1"
+      },
+      {
+        "a": "iot4",
+        "b": "s1"
+      },
+      {
+        "a": "atk",
+        "b": "s1"
+      },
+      {
+        "a": "gw",
+        "a_interface": "gw-eth0",
+        "b": "s1"
+      },
+      {
+        "a": "gw",
+        "a_interface": "gw-eth1",
+        "b": "s2"
+      },
+      {
+        "a": "victim",
+        "b": "s2"
+      }
+    ],
+    "observation_point": "gw-eth0: one access-side observation per packet",
+    "external_connectivity": "none configured; no NAT or external uplink",
+    "service_placement": {
+      "fog": "Linux host process reading gw namespace",
+      "twin": "existing VM-side Ditto service; new integration run pending",
+      "detector": "planned host-side Python service"
+    },
+    "detector_ready": false,
+    "pending": [
+      "MLP feature schema",
+      "training scaler",
+      "label mapping",
+      "validated MLP-compatible feature extraction",
+      "actual VMware integration verification",
+      "attack scenario approval"
+    ]
+  },
+  "resources": {
+    "policy_id": "eece499:finalval-slow-01-policy",
+    "network_thing_id": "eece499:finalval-slow-01-network",
+    "device_things": {
+      "iot1": "eece499:finalval-slow-01-iot1",
+      "iot2": "eece499:finalval-slow-01-iot2",
+      "iot3": "eece499:finalval-slow-01-iot3",
+      "iot4": "eece499:finalval-slow-01-iot4",
+      "gw": "eece499:finalval-slow-01-gw",
+      "service_A": "eece499:finalval-slow-01-service_A"
+    }
+  },
+  "telemetrySchema": "interface-counters-v1",
+  "mlpExecuted": false,
+  "attackGenerated": null,
+  "classificationMetricsAvailable": false,
+  "randomForestEnabled": true,
+  "detectorSource": "ditto_service_A",
+  "clock": "shared host monotonic_ns; not comparable across reboots"
+}

@@ -1,0 +1,47 @@
+{
+  "runId": "finalval-slow-01",
+  "samplesPerStream": {
+    "iot1": 59,
+    "iot2": 59,
+    "iot3": 59,
+    "iot4": 59,
+    "gw": 59,
+    "service_A": 59
+  },
+  "delivery": {
+    "queued": 324,
+    "accepted": 324
+  },
+  "collectionErrors": 0,
+  "workerErrors": [],
+  "parentProcessCpuNs": 1642761442,
+  "elapsedMonotonicNs": 60237320146,
+  "modelExecuted": true,
+  "modelDecisionCount": 58,
+  "attackGenerated": false,
+  "confirmedDittoUpdates": 324,
+  "confirmedUpdatesPerStream": {
+    "iot1": 45,
+    "iot2": 49,
+    "gw": 58,
+    "iot3": 56,
+    "iot4": 58,
+    "service_A": 58
+  },
+  "observedTwinVersionsPerStream": {
+    "iot1": 45,
+    "iot2": 49,
+    "iot3": 56,
+    "iot4": 58,
+    "gw": 58,
+    "service_A": 58
+  },
+  "successfulBenignRequestsPerHost": {
+    "iot1": 55,
+    "iot2": 55,
+    "iot3": 55,
+    "iot4": 55
+  },
+  "note": "Integration results; detection metrics computed separately.",
+  "integrationPassed": true
+}

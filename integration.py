@@ -51,7 +51,7 @@ def run_demo(net, plan, directory, config):
         resources = client.create_resources(run_id, streams, subject, plan)
     manifest = dict(runId=run_id, config=config, topology=plan, resources=resources,
                     telemetrySchema='interface-counters-v1', mlpExecuted=False,
-                    attackGenerated=False, classificationMetricsAvailable=False,
+                    attackGenerated=None, classificationMetricsAvailable=False,
                     randomForestEnabled=detector_enabled,
                     detectorSource='ditto_service_A' if detector_enabled else None,
                     clock='shared host monotonic_ns; not comparable across reboots')

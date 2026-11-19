@@ -81,7 +81,7 @@ try:
             if time.monotonic() < deadline:
                 for s in sockets:
                     try:
-                        s.sendall(b'x')
+                        s.sendall(b'\r\nAccept-Language: en')
                     except OSError:
                         benign_failed += 1
         for s in sockets:
@@ -274,7 +274,7 @@ def main():
         (run_dir/'dataset-trial.json').write_text(json.dumps(meta, indent=2)+'\n')
         results['attackGenerated'] = args.mode == 'attack'
         (run_dir/'integration-results.json').write_text(
-            json.dumps(results, indent=2)+'\\n')
+            json.dumps(results, indent=2)+'\n')
         print('SUCCESS:', samples, 'labeled windows at', out, flush=True)
         print('Console:', run_dir.parent/f'dataset-{args.trial_id}.console.log', flush=True)
         return 0

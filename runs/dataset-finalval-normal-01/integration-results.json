@@ -1,0 +1,47 @@
+{
+  "runId": "finalval-normal-01",
+  "samplesPerStream": {
+    "iot1": 59,
+    "iot2": 59,
+    "iot3": 59,
+    "iot4": 59,
+    "gw": 59,
+    "service_A": 59
+  },
+  "delivery": {
+    "queued": 318,
+    "accepted": 318
+  },
+  "collectionErrors": 0,
+  "workerErrors": [],
+  "parentProcessCpuNs": 1488135350,
+  "elapsedMonotonicNs": 60236150705,
+  "modelExecuted": true,
+  "modelDecisionCount": 57,
+  "attackGenerated": false,
+  "confirmedDittoUpdates": 318,
+  "confirmedUpdatesPerStream": {
+    "gw": 58,
+    "iot1": 44,
+    "iot2": 45,
+    "iot3": 55,
+    "iot4": 58,
+    "service_A": 58
+  },
+  "observedTwinVersionsPerStream": {
+    "iot1": 44,
+    "iot2": 45,
+    "iot3": 55,
+    "iot4": 58,
+    "gw": 57,
+    "service_A": 57
+  },
+  "successfulBenignRequestsPerHost": {
+    "iot1": 55,
+    "iot2": 55,
+    "iot3": 55,
+    "iot4": 55
+  },
+  "note": "Integration results; detection metrics computed separately.",
+  "integrationPassed": true
+}
