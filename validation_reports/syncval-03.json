@@ -1,0 +1,319 @@
+[
+  {
+    "runId": "syncval-baseline-03",
+    "mode": "attack",
+    "config": {
+      "duration": 60.0,
+      "sample_interval": 1.0,
+      "update_interval": 1.0,
+      "read_interval": 1.0,
+      "delay": 0.0,
+      "loss": 0.0,
+      "seed": 42,
+      "run_id": "syncval-baseline-03",
+      "ditto": true
+    },
+    "currentState": {
+      "TN": 44,
+      "FP": 3,
+      "FN": 3,
+      "TP": 3,
+      "precision": 0.5,
+      "recall": 0.5,
+      "F1": 0.5,
+      "FPR": 0.06382978723404255
+    },
+    "sourceWindow": {
+      "TN": 46,
+      "FP": 0,
+      "FN": 1,
+      "TP": 5,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "F1": 0.9090909090909091,
+      "FPR": 0.0
+    },
+    "sourceWindowExcludedClosureDecisions": 1,
+    "attackEvent": {
+      "outcome": "active",
+      "firstDetectionSeconds": 3.247520129
+    },
+    "falsePositiveTypes": {
+      "late_attack_snapshot": 3
+    },
+    "falsePositiveEpisodes": {
+      "late_attack_snapshot": 1
+    },
+    "positiveAttackSnapshotsAfterHorizon": 0,
+    "serviceReadAttempts": 53,
+    "decisions": 53,
+    "unavailableReadOutcomes": {},
+    "unavailableAttackActiveAtReadStart": 0,
+    "availability": 1.0,
+    "meanAgeSeconds": 2.1675671358490565,
+    "maxAgeSeconds": 3.148888579,
+    "p95AgeSeconds": 2.327916848,
+    "meanInferenceSeconds": 0.12552407766037735,
+    "serviceDelivery": {
+      "queued": 55,
+      "accepted": 54,
+      "cancelled_at_horizon": 1
+    },
+    "realizedConfiguredLoss": 0.0,
+    "acceptedServicePayloadBytes": 60745,
+    "acceptedAllStreamPayloadBytes": 355238,
+    "parentProcessCpuSeconds": 1.468631176,
+    "elapsedSeconds": 60.309856978,
+    "actualAttackDurationSeconds": 6.065243119,
+    "freshCollectorReference": {
+      "TN": 52,
+      "FP": 0,
+      "FN": 1,
+      "TP": 5,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "F1": 0.9090909090909091,
+      "FPR": 0.0
+    },
+    "freshCollectorExcludedClosureWindows": 1
+  },
+  {
+    "runId": "syncval-interval-03",
+    "mode": "attack",
+    "config": {
+      "duration": 60.0,
+      "sample_interval": 1.0,
+      "update_interval": 5.0,
+      "read_interval": 1.0,
+      "delay": 0.0,
+      "loss": 0.0,
+      "seed": 42,
+      "run_id": "syncval-interval-03",
+      "ditto": true
+    },
+    "currentState": {
+      "TN": 44,
+      "FP": 5,
+      "FN": 6,
+      "TP": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "F1": 0.0,
+      "FPR": 0.10204081632653061
+    },
+    "sourceWindow": {
+      "TN": 50,
+      "FP": 0,
+      "FN": 0,
+      "TP": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "FPR": 0.0
+    },
+    "sourceWindowExcludedClosureDecisions": 0,
+    "attackEvent": {
+      "outcome": "late",
+      "firstDetectionSeconds": 6.237561145
+    },
+    "falsePositiveTypes": {
+      "late_attack_snapshot": 5
+    },
+    "falsePositiveEpisodes": {
+      "late_attack_snapshot": 1
+    },
+    "positiveAttackSnapshotsAfterHorizon": 0,
+    "serviceReadAttempts": 58,
+    "decisions": 55,
+    "unavailableReadOutcomes": {
+      "uninitialized": 3
+    },
+    "unavailableAttackActiveAtReadStart": 0,
+    "availability": 0.9482758620689655,
+    "meanAgeSeconds": 3.7297258771454547,
+    "maxAgeSeconds": 5.80378781,
+    "p95AgeSeconds": 5.797152281,
+    "meanInferenceSeconds": 0.08461110823636364,
+    "serviceDelivery": {
+      "queued": 11,
+      "accepted": 11
+    },
+    "realizedConfiguredLoss": 0.0,
+    "acceptedServicePayloadBytes": 12358,
+    "acceptedAllStreamPayloadBytes": 78731,
+    "parentProcessCpuSeconds": 1.176408574,
+    "elapsedSeconds": 60.398708671,
+    "actualAttackDurationSeconds": 6.000647725,
+    "freshCollectorReference": {
+      "TN": 52,
+      "FP": 0,
+      "FN": 0,
+      "TP": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "FPR": 0.0
+    },
+    "freshCollectorExcludedClosureWindows": 1
+  },
+  {
+    "runId": "syncval-delay-03",
+    "mode": "attack",
+    "config": {
+      "duration": 60.0,
+      "sample_interval": 1.0,
+      "update_interval": 1.0,
+      "read_interval": 1.0,
+      "delay": 2.0,
+      "loss": 0.0,
+      "seed": 42,
+      "run_id": "syncval-delay-03",
+      "ditto": true
+    },
+    "currentState": {
+      "TN": 46,
+      "FP": 4,
+      "FN": 4,
+      "TP": 2,
+      "precision": 0.3333333333333333,
+      "recall": 0.3333333333333333,
+      "F1": 0.3333333333333333,
+      "FPR": 0.08
+    },
+    "sourceWindow": {
+      "TN": 49,
+      "FP": 0,
+      "FN": 0,
+      "TP": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "FPR": 0.0
+    },
+    "sourceWindowExcludedClosureDecisions": 1,
+    "attackEvent": {
+      "outcome": "active",
+      "firstDetectionSeconds": 4.13738793
+    },
+    "falsePositiveTypes": {
+      "late_attack_snapshot": 4
+    },
+    "falsePositiveEpisodes": {
+      "late_attack_snapshot": 1
+    },
+    "positiveAttackSnapshotsAfterHorizon": 0,
+    "serviceReadAttempts": 58,
+    "decisions": 56,
+    "unavailableReadOutcomes": {
+      "uninitialized": 2
+    },
+    "unavailableAttackActiveAtReadStart": 0,
+    "availability": 0.9655172413793104,
+    "meanAgeSeconds": 3.5243604595714286,
+    "maxAgeSeconds": 4.539567182,
+    "p95AgeSeconds": 4.449892776,
+    "meanInferenceSeconds": 0.07953277607142857,
+    "serviceDelivery": {
+      "queued": 58,
+      "accepted": 56,
+      "cancelled_at_horizon": 2
+    },
+    "realizedConfiguredLoss": 0.0,
+    "acceptedServicePayloadBytes": 62787,
+    "acceptedAllStreamPayloadBytes": 370027,
+    "parentProcessCpuSeconds": 1.550423514,
+    "elapsedSeconds": 60.228465869,
+    "actualAttackDurationSeconds": 6.000470158,
+    "freshCollectorReference": {
+      "TN": 52,
+      "FP": 0,
+      "FN": 0,
+      "TP": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "FPR": 0.0
+    },
+    "freshCollectorExcludedClosureWindows": 1
+  },
+  {
+    "runId": "syncval-loss-03",
+    "mode": "attack",
+    "config": {
+      "duration": 60.0,
+      "sample_interval": 1.0,
+      "update_interval": 1.0,
+      "read_interval": 1.0,
+      "delay": 0.0,
+      "loss": 0.3,
+      "seed": 42,
+      "run_id": "syncval-loss-03",
+      "ditto": true
+    },
+    "currentState": {
+      "TN": 51,
+      "FP": 2,
+      "FN": 1,
+      "TP": 4,
+      "precision": 0.6666666666666666,
+      "recall": 0.8,
+      "F1": 0.7272727272727273,
+      "FPR": 0.03773584905660377
+    },
+    "sourceWindow": {
+      "TN": 50,
+      "FP": 0,
+      "FN": 0,
+      "TP": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "FPR": 0.0
+    },
+    "sourceWindowExcludedClosureDecisions": 2,
+    "attackEvent": {
+      "outcome": "active",
+      "firstDetectionSeconds": 2.072674904
+    },
+    "falsePositiveTypes": {
+      "late_attack_snapshot": 2
+    },
+    "falsePositiveEpisodes": {
+      "late_attack_snapshot": 1
+    },
+    "positiveAttackSnapshotsAfterHorizon": 0,
+    "serviceReadAttempts": 59,
+    "decisions": 58,
+    "unavailableReadOutcomes": {
+      "uninitialized": 1
+    },
+    "unavailableAttackActiveAtReadStart": 0,
+    "availability": 0.9830508474576272,
+    "meanAgeSeconds": 1.9912613898103448,
+    "maxAgeSeconds": 3.676878201,
+    "p95AgeSeconds": 2.829419216,
+    "meanInferenceSeconds": 0.08885837982758621,
+    "serviceDelivery": {
+      "queued": 43,
+      "accepted": 43,
+      "configured_drop": 15
+    },
+    "realizedConfiguredLoss": 0.25862068965517243,
+    "acceptedServicePayloadBytes": 48140,
+    "acceptedAllStreamPayloadBytes": 247875,
+    "parentProcessCpuSeconds": 1.472638091,
+    "elapsedSeconds": 60.235920973,
+    "actualAttackDurationSeconds": 6.00059251,
+    "freshCollectorReference": {
+      "TN": 52,
+      "FP": 0,
+      "FN": 0,
+      "TP": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "FPR": 0.0
+    },
+    "freshCollectorExcludedClosureWindows": 1
+  }
+]
