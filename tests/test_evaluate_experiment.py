@@ -58,6 +58,20 @@ class EvaluationTests(unittest.TestCase):
             self.assertEqual(r['attackEvent']['outcome'],'active')
             self.assertEqual(r['falsePositiveEpisodes']['late_attack_snapshot'],1)
             self.assertEqual(r['availability'],.75)
+            for mode in ('attack', 'normal', 'legitimate-slow'):
+                write('dataset-trial.json',dict(trialId='r',mode=mode,attackGroundTruth=truth))
+                for bad in (dict(decision(24),decisionStartMonotonicNs=-1), decision(61)):
+                    lines('twin-reads.jsonl',[missing,bad,decision(27),decision(28)])
+                    with self.assertRaisesRegex(ValueError, 'outside measured trial bounds'):
+                        evaluate(d)
+                    output=d/'boundary.json'
+                    with patch('sys.argv',['evaluate_experiment.py',str(d),'--output',str(output)]): main()
+                    self.assertEqual(json.loads(output.read_text()), [])
+                    self.assertIn('outside measured',json.loads(output.with_suffix('.invalid.json').read_text())[0]['invalidationReason'])
+                lines('twin-reads.jsonl',[missing,decision(24),decision(27),decision(60)])
+                self.assertEqual(evaluate(d)['decisions'],3)
+            write('dataset-trial.json',dict(trialId='r',mode='attack',attackGroundTruth=truth))
+            lines('twin-reads.jsonl',reads)
             lines('twin-reads.jsonl',[missing])
             with self.assertRaisesRegex(ValueError, 'count mismatch'):
                 evaluate(d)
@@ -89,4 +103,5 @@ class EvaluationTests(unittest.TestCase):
                 with self.assertRaises(ValueError): evaluate(d)
 
 if __name__=='__main__': unittest.main()
+
 
