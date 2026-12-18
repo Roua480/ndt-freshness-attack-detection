@@ -74,6 +74,10 @@ def evaluate(root, model=None):
             'Detector executed no inference decisions')
     mode = meta['mode']
     require(mode in ('attack', 'normal', 'legitimate-slow'), 'Unknown mode')
+    start = result.get('measurementStartMonotonicNs')
+    end = result.get('measurementEndMonotonicNs')
+    require(isinstance(start, int) and isinstance(end, int), 'Measured trial bounds unavailable')
+    require(start < end, 'Invalid measured trial bounds')
     attack = None
     if mode == 'attack':
         truth = load(root/'probe-ground-truth.json')
@@ -81,9 +85,6 @@ def evaluate(root, model=None):
         require(truth['mode'] == 'attack', 'Wrong ground truth mode')
         attack = (truth['actualStartMonotonicNs'], truth['actualEndMonotonicNs'])
         require(attack[0] < attack[1], 'Invalid attack timestamps')
-        start = result.get('measurementStartMonotonicNs')
-        end = result.get('measurementEndMonotonicNs')
-        require(isinstance(start, int) and isinstance(end, int), 'Measured trial bounds unavailable')
         require(start <= attack[0] and max(attack[1], attack[0]+HORIZON_NS) <= end,
                 'Incomplete attack attribution horizon within measured trial')
     obs = {}
@@ -123,6 +124,8 @@ def evaluate(root, model=None):
         s = obs[seq]
         a, b = s['observationStartMonotonicNs'], s['observationEndMonotonicNs']
         t = r['decisionEndMonotonicNs']
+        require(start <= r['decisionStartMonotonicNs'] <= t <= end,
+                'Detector decision outside measured trial bounds')
         require(r['values'] == s['values'], 'Decision values mismatch')
         require(r['detectorSource'] == 'ditto_service_A' and r['initialized'], 'Wrong detector source')
         require(r['readStartMonotonicNs'] <= r['readEndMonotonicNs'] <= r['decisionStartMonotonicNs'] <= t
@@ -215,4 +218,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+
 
