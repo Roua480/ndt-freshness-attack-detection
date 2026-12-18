@@ -27,6 +27,30 @@ def detector_session(enabled):
     )
 
     failed = False
+    stopped = False
+
+    def shutdown(force=False):
+        nonlocal stopped
+        if stopped:
+            return
+        try:
+            if force:
+                proc.kill()
+            try:
+                proc.stdin.close()
+            except (BrokenPipeError, OSError):
+                pass
+            try:
+                proc.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                try:
+                    proc.wait(timeout=3)
+                except subprocess.TimeoutExpired as exc:
+                    raise DetectorError('Detector process did not stop after kill') from exc
+        finally:
+            stopped = True
+            proc.stdout.close()
 
     def receive(timeout):
         readable, _, _ = select.select(
@@ -67,20 +91,15 @@ def detector_session(enabled):
                 return response
             except Exception as exc:
                 failed = True
-                proc.kill()
-                proc.wait()
+                shutdown(force=True)
                 raise DetectorError(str(exc)) from exc
 
         yield predict
 
+    except BaseException:
+        shutdown(force=True)
+        raise
     finally:
-        proc.stdin.close()
+        shutdown()
 
-        try:
-            proc.wait(timeout=3)
-        except subprocess.TimeoutExpired:
-            proc.kill()
-            proc.wait()
-
-        proc.stdout.close()
 
