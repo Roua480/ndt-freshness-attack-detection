@@ -66,7 +66,12 @@ def evaluate(root, model=None):
     result = load(root/'integration-results.json')
     run = manifest['runId']
     require(meta['trialId'] == run == result['runId'], 'Run metadata mismatch')
+    require(not result.get('invalidTrialReasons'), str(result.get('invalidTrialReasons')))
     require(result['integrationPassed'], 'Integration failed')
+    require(manifest.get('randomForestEnabled') is True, 'Detector intentionally disabled or enablement unrecorded')
+    require(result.get('detectorInitialized') is True, 'Detector initialization unverified')
+    require(result.get('modelExecuted') is True and result.get('modelDecisionCount', 0) > 0,
+            'Detector executed no inference decisions')
     mode = meta['mode']
     require(mode in ('attack', 'normal', 'legitimate-slow'), 'Unknown mode')
     attack = None
@@ -76,6 +81,11 @@ def evaluate(root, model=None):
         require(truth['mode'] == 'attack', 'Wrong ground truth mode')
         attack = (truth['actualStartMonotonicNs'], truth['actualEndMonotonicNs'])
         require(attack[0] < attack[1], 'Invalid attack timestamps')
+        start = result.get('measurementStartMonotonicNs')
+        end = result.get('measurementEndMonotonicNs')
+        require(isinstance(start, int) and isinstance(end, int), 'Measured trial bounds unavailable')
+        require(start <= attack[0] and max(attack[1], attack[0]+HORIZON_NS) <= end,
+                'Incomplete attack attribution horizon within measured trial')
     obs = {}
     for r in records(root/'collector.jsonl'):
         if r.get('kind') != 'observation' or r.get('streamId') != 'service_A':
@@ -141,6 +151,7 @@ def evaluate(root, model=None):
                     episodes[fp_type] += 1
         previous_fp = fp_type
     c = Counter(r['status'] for r in service)
+    require(len(pairs) == result['modelDecisionCount'], 'Model decision count mismatch')
     age_sorted = sorted(ages)
     output = dict(runId=run, mode=mode, config=manifest['config'],
                   currentState=metrics(pairs), sourceWindow=metrics(historical),
@@ -187,10 +198,16 @@ def main():
         bundle = joblib.load(path)
         require(list(bundle['features']) == FEATURES, 'Unexpected frozen features')
         model = bundle['model']
-    results = [evaluate(root,model) for root in args.runs]
+    results, invalid = [], []
+    for root in args.runs:
+        try:
+            results.append(evaluate(root,model))
+        except ValueError as exc:
+            invalid.append(dict(trial=str(root), invalidationReason=str(exc)))
     require(len({r['runId'] for r in results}) == len(results), 'Duplicate trial IDs')
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(results,indent=2,allow_nan=False)+'\n')
+    args.output.with_suffix('.invalid.json').write_text(json.dumps(invalid,indent=2)+'\n')
     for r in results:
         print(r['runId'], json.dumps({k:r[k] for k in ('currentState','attackEvent','falsePositiveTypes','serviceReadAttempts','decisions','unavailableReadOutcomes','availability','meanAgeSeconds')},allow_nan=False))
     print('Saved:',args.output)
@@ -198,3 +215,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
