@@ -1,8 +1,9 @@
 import unittest
 import json
 import tempfile
+from unittest.mock import patch
 from pathlib import Path
-from evaluate_experiment import active, overlap, event_result, metrics, evaluate, NS
+from evaluate_experiment import active, overlap, event_result, metrics, evaluate, main, NS
 
 
 class EvaluationTests(unittest.TestCase):
@@ -35,10 +36,13 @@ class EvaluationTests(unittest.TestCase):
             def lines(name,rows):
                 (d/name).write_text(''.join(json.dumps(r)+'\n' for r in rows))
             truth=dict(mode='attack',actualStartMonotonicNs=20*NS,actualEndMonotonicNs=26*NS)
-            write('integration-manifest.json',dict(runId='r',config={}))
+            write('integration-manifest.json',dict(runId='r',config={},randomForestEnabled=True))
             write('dataset-trial.json',dict(trialId='r',mode='attack',attackGroundTruth=truth))
             write('probe-ground-truth.json',truth)
-            write('integration-results.json',dict(runId='r',integrationPassed=True,parentProcessCpuNs=NS,elapsedMonotonicNs=60*NS))
+            result=dict(runId='r',integrationPassed=True,parentProcessCpuNs=NS,elapsedMonotonicNs=60*NS,
+                        detectorInitialized=True,modelExecuted=True,modelDecisionCount=3,
+                        measurementStartMonotonicNs=0,measurementEndMonotonicNs=60*NS)
+            write('integration-results.json',result)
             s=dict(kind='observation',streamId='service_A',runId='r',sequenceId=1,observationStartMonotonicNs=22*NS,observationEndMonotonicNs=23*NS,values={'x':1})
             lines('collector.jsonl',[s])
             lines('delivery.jsonl',[dict(runId='r',streamId='service_A',sequenceId=1,status=status) for status in ('queued','accepted')])
@@ -54,14 +58,50 @@ class EvaluationTests(unittest.TestCase):
             self.assertEqual(r['attackEvent']['outcome'],'active')
             self.assertEqual(r['falsePositiveEpisodes']['late_attack_snapshot'],1)
             self.assertEqual(r['availability'],.75)
+            for mode in ('attack', 'normal', 'legitimate-slow'):
+                write('dataset-trial.json',dict(trialId='r',mode=mode,attackGroundTruth=truth))
+                for bad in (dict(decision(24),decisionStartMonotonicNs=-1), decision(61)):
+                    lines('twin-reads.jsonl',[missing,bad,decision(27),decision(28)])
+                    with self.assertRaisesRegex(ValueError, 'outside measured trial bounds'):
+                        evaluate(d)
+                    output=d/'boundary.json'
+                    with patch('sys.argv',['evaluate_experiment.py',str(d),'--output',str(output)]): main()
+                    self.assertEqual(json.loads(output.read_text()), [])
+                    self.assertIn('outside measured',json.loads(output.with_suffix('.invalid.json').read_text())[0]['invalidationReason'])
+                lines('twin-reads.jsonl',[missing,decision(24),decision(27),decision(60)])
+                self.assertEqual(evaluate(d)['decisions'],3)
+            write('dataset-trial.json',dict(trialId='r',mode='attack',attackGroundTruth=truth))
+            lines('twin-reads.jsonl',reads)
             lines('twin-reads.jsonl',[missing])
-            no_decisions=evaluate(d)
-            self.assertEqual(no_decisions['attackEvent']['outcome'],'missed')
-            self.assertEqual(no_decisions['availability'],0)
-            self.assertIsNone(no_decisions['meanAgeSeconds'])
+            with self.assertRaisesRegex(ValueError, 'count mismatch'):
+                evaluate(d)
+            lines('twin-reads.jsonl',reads)
+            for changes, reason in [
+                ({'measurementEndMonotonicNs':40*NS-1}, 'Incomplete attack'),
+                ({'measurementStartMonotonicNs':20*NS+1}, 'Incomplete attack'),
+                ({'measurementEndMonotonicNs':None}, 'bounds unavailable'),
+                ({'modelExecuted':False,'modelDecisionCount':0}, 'no inference'),
+                ({'detectorInitialized':False}, 'initialization unverified'),
+                ({'invalidTrialReasons':['Detector response timeout']}, 'timeout'),
+            ]:
+                write('integration-results.json',dict(result,**changes))
+                with self.assertRaisesRegex(ValueError, reason): evaluate(d)
+            output=d/'final.json'
+            with patch('sys.argv', ['evaluate_experiment.py',str(d),'--output',str(output)]):
+                main()
+            self.assertEqual(json.loads(output.read_text()), [])
+            self.assertIn('timeout', json.loads(output.with_suffix('.invalid.json').read_text())[0]['invalidationReason'])
+            write('integration-results.json',dict(result,measurementEndMonotonicNs=40*NS))
+            self.assertEqual(evaluate(d)['attackEvent']['outcome'],'active')
+            write('integration-results.json',result)
+            write('integration-manifest.json',dict(runId='r',config={},randomForestEnabled=False))
+            with self.assertRaisesRegex(ValueError, 'intentionally disabled'): evaluate(d)
+            write('integration-manifest.json',dict(runId='r',config={},randomForestEnabled=True))
             for field,val in [('runId','wrong'),('decisionObservationAgeNs',-1)]:
                 broken=[missing,dict(reads[1],**{field:val})]
                 lines('twin-reads.jsonl',broken)
                 with self.assertRaises(ValueError): evaluate(d)
 
 if __name__=='__main__': unittest.main()
+
+

@@ -13,7 +13,7 @@ import uuid
 
 from pipeline import DittoClient, DeliverySchedule, counter_values, observation
 from http_telemetry import read_status, http_observation
-from detector_client import detector_session
+from detector_client import detector_session, DetectorError
 
 
 def log_record(handle, record):
@@ -60,6 +60,8 @@ def run_demo(net, plan, directory, config):
     stop = threading.Event()
     stats = Counter()
     worker_errors = []
+    invalid_reasons = []
+    detector_initialized = False
     start_ns = time.monotonic_ns()
     end_ns = start_ns+int(config['duration']*1e9)
     schedule = DeliverySchedule(int(config['update_interval']*1e9),
@@ -114,10 +116,12 @@ def run_demo(net, plan, directory, config):
             worker_errors.append('sender: '+str(exc)); stop.set()
 
     def observer():
+        nonlocal detector_initialized
         try:
             next_read = start_ns
             with detector_session(detector_enabled) as predict, \
                  (directory/'twin-reads.jsonl').open('w', encoding='utf-8') as log:
+                detector_initialized = predict is not None
                 while not stop.is_set():
                     now = time.monotonic_ns()
                     if now < next_read:
@@ -161,11 +165,15 @@ def run_demo(net, plan, directory, config):
                                     inferenceDurationNs=decision_end-decision_begin,
                                     decisionObservationAgeNs=decision_end-snapshot['observationEndMonotonicNs']
                                 )
+                        except DetectorError:
+                            raise
                         except Exception as exc:
                             event = dict(kind='twin_read_error', runId=run_id, streamId=stream,
                                          error=str(exc), readStartMonotonicNs=read_begin)
                         log_record(log, event)
         except Exception as exc:
+            if detector_enabled:
+                invalid_reasons.append('Detector observer failed: '+str(exc))
             worker_errors.append('observer: '+str(exc)); stop.set()
 
     threads = [threading.Thread(target=sender, name='telemetry-delivery')]
@@ -290,7 +298,15 @@ def run_demo(net, plan, directory, config):
                 model_decisions += 1
             if record.get('initialized'):
                 read_versions[record['streamId']].add(record['sequenceId'])
+    if detector_enabled and not detector_initialized:
+        invalid_reasons.append('Detector initialization unsuccessful')
+    if detector_enabled and not model_decisions:
+        invalid_reasons.append('Detector executed no inference decisions')
     result = dict(runId=run_id, samplesPerStream=dict(samples), delivery=dict(stats),
+                  measurementStartMonotonicNs=start_ns,
+                  measurementEndMonotonicNs=min(end_ns, finished),
+                  detectorInitialized=detector_initialized,
+                  invalidTrialReasons=invalid_reasons,
                   collectionErrors=collection_errors, workerErrors=worker_errors,
                   parentProcessCpuNs=time.process_time_ns()-cpu_begin,
                   elapsedMonotonicNs=finished-start_ns,
@@ -305,7 +321,7 @@ def run_demo(net, plan, directory, config):
     result['integrationPassed'] = bool(client and all(confirmed_by_stream[s] >= 2 for s in streams)
                                       and all(len(read_versions[s]) >= 2 for s in streams)
                                       and all(x > 0 for x in benign_successes.values())
-                                      and not collection_errors and not worker_errors
+                                      and not collection_errors and not worker_errors and not invalid_reasons
                                       and not stats['delivery_failed_or_unconfirmed']
                                       and not stats['write_unconfirmed'])
     (directory/'integration-results.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
@@ -313,3 +329,4 @@ def run_demo(net, plan, directory, config):
     if client:
         return 0 if result['integrationPassed'] else 1
     return 0 if samples and not collection_errors and not worker_errors else 1
+
