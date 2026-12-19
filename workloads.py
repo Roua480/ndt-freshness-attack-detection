@@ -16,13 +16,15 @@ def classify_request_error(exc, phase):
         return 'timeout'
     if isinstance(exc, urllib.error.HTTPError):
         return 'response_failure'
-    if phase == 'connect' or isinstance(cause, (ConnectionRefusedError, ConnectionResetError,
+    if isinstance(cause, http.client.HTTPException):
+        return 'response_failure'
+    if isinstance(cause, (ConnectionRefusedError, ConnectionResetError,
                                                ConnectionAbortedError, socket.gaierror)):
         return 'connection_failure'
     if isinstance(cause, OSError) and cause.errno in (errno.ENETUNREACH, errno.EHOSTUNREACH):
         return 'connection_failure'
-    if isinstance(cause, (OSError, http.client.HTTPException)):
-        return 'response_failure'
+    if isinstance(cause, OSError):
+        return 'connection_failure' if phase == 'connect' else 'response_failure'
     return 'unexpected_error'
 
 
@@ -155,6 +157,9 @@ try:
                 s.sendall(b'\r\n\r\n')
                 phase = 'response'
                 status = s.recv(256).split(b'\r\n', 1)[0]
+                status_fields = status.split()
+                if len(status_fields) >= 2 and status_fields[1].isdigit():
+                    status_code = int(status_fields[1])
                 if status.startswith(b'HTTP/') and b' 200 ' in status:
                     benign_completed += 1
                     outcome, status_code = 'ok', 200

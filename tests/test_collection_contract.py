@@ -200,6 +200,8 @@ class RequestTests(unittest.TestCase):
                (http.client.IncompleteRead(b'x',2),'response_failure')]
         for error,expected in cases:
             self.assertEqual(classify_request_error(error,'response'),expected)
+        self.assertEqual(classify_request_error(http.client.RemoteDisconnected(),'connect'),'response_failure')
+        self.assertEqual(classify_request_error(RuntimeError(),'connect'),'unexpected_error')
         response=Mock(status=200);response.read.return_value=b'abc'
         with patch('workloads.urllib.request.urlopen',return_value=response):
             result=legitimate_request()
