@@ -15,7 +15,7 @@ import sys
 import time
 from urllib.parse import urlsplit
 
-from collection_contract import authorize_trial, collection_validity, load_manifest, require
+from collection_contract import authorize_trial, collection_validity, digest, load_manifest, require
 from experiment_trial import PROBE, append_csv, read_json
 
 
@@ -43,7 +43,8 @@ def reserve_attempt(root, document, manifest_hash, spec, attempt):
     require(re.fullmatch(r'[A-Za-z0-9_-]{1,8}', attempt), 'Unsafe attempt identity')
     trial_root = root/document['purpose']/spec['trialId']
     trial_root.mkdir(parents=True, exist_ok=True)
-    identity = dict(manifestSha256=manifest_hash, purpose=document['purpose'], trial=spec)
+    identity = dict(manifestSha256=manifest_hash, manifestCanonicalSha256=digest(document),
+                    purpose=document['purpose'], trial=spec)
     lock = trial_root/'identity.json'
     try:
         write_new(lock, identity)
@@ -115,10 +116,11 @@ def execute_pilot(root, document, sha, spec, output, attempt):
     run_id = spec['trialId']+'-'+attempt
     context = dict(trialId=spec['trialId'], runId=run_id, attemptId=attempt,
                    purpose=document['purpose'], split=spec['split'], category=spec['category'],
-                   manifestSha256=sha, planned=spec, provenance=provenance(root))
+                   manifestSha256=sha, manifestCanonicalSha256=digest(document),
+                   planned=spec, provenance=provenance(root))
     write_new(path/'attempt.json', context)
     process, truth = None, None
-    outcome = dict(collectionValid=False, invalidCollectionReasons=['Attempt interrupted before final audit'])
+    outcome = dict(collectionValid=False, invalidCollectionReasons=[])
     with (path/'attempt-events.jsonl').open('x', encoding='utf-8') as ledger:
         def event(status, **extra):
             ledger.write(json.dumps(dict(status=status, monotonicNs=time.monotonic_ns(),
@@ -166,7 +168,11 @@ def execute_pilot(root, document, sha, spec, output, attempt):
                 result = read_json(run_dir/'integration-results.json')
                 manifest = read_json(run_dir/'integration-manifest.json')
                 require(manifest['randomForestEnabled'] is False, 'Detector disablement unverified')
-                service = [r for r in records(run_dir/'collector.jsonl')
+                raw_rows = records(run_dir/'collector.jsonl')
+                observed_counts = Counter(r['streamId'] for r in raw_rows if r.get('kind') == 'observation')
+                require(dict(observed_counts) == result['samplesPerStream'], 'Collector/report count mismatch')
+                require(all(r['runId'] == run_id for r in raw_rows), 'Collector run identity mismatch')
+                service = [r for r in raw_rows
                            if r.get('kind') == 'observation' and r.get('streamId') == 'service_A']
                 outcome = collection_validity(spec, result, service, run_id, truth)
                 # Legacy integration exit 1 may mean insufficient twin versions/successes;
@@ -180,6 +186,14 @@ def execute_pilot(root, document, sha, spec, output, attempt):
                     result['measurementStartMonotonicNs'], result['measurementEndMonotonicNs'])
                 outcome['legacyIntegrationPassed'] = result['integrationPassed']
                 outcome['processReturnCode'] = rc
+                if service:
+                    outcome['sourceCoverage'] = dict(
+                        observationCount=len(service),
+                        observationAnchorMonotonicNs=anchor,
+                        lastObservationEndMonotonicNs=service[-1]['observationEndMonotonicNs'],
+                        minimumWindowDurationNs=min(r['windowDurationNs'] for r in service),
+                        maximumWindowDurationNs=max(r['windowDurationNs'] for r in service),
+                        note='Actual durations retained; nominal one-second sampling is not exact periodicity')
                 if outcome['collectionValid']:
                     count = append_csv(run_dir, spec['trialId'], spec['mode'],
                         truth['actualStartMonotonicNs'] if spec['mode'] == 'attack' else None,
@@ -188,7 +202,8 @@ def execute_pilot(root, document, sha, spec, output, attempt):
                     outcome['sampleCount'] = count
                 write_new(run_dir/'collection-trial.json', dict(context, groundTruth=truth, validity=outcome))
         except (Exception, KeyboardInterrupt) as exc:
-            outcome = dict(collectionValid=False, invalidCollectionReasons=[type(exc).__name__+': '+str(exc)])
+            outcome['collectionValid'] = False
+            outcome['invalidCollectionReasons'].append(type(exc).__name__+': '+str(exc))
         finally:
             if process is not None and process.poll() is None:
                 process.send_signal(signal.SIGINT)

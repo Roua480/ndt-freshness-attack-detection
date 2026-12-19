@@ -147,5 +147,8 @@ def collection_validity(spec, result, rows, run_id, truth=None):
     except (KeyError, TypeError, ValueError) as exc:
         reasons.append(str(exc))
     return dict(collectionValid=not reasons, invalidCollectionReasons=reasons,
+                workloadExecutionStatus=('not_applicable_normal' if spec['mode'] == 'normal' else
+                    'not_realized' if not truth or not truth.get('opened') else
+                    'realized' if truth['opened'] == spec['connections'] else 'partially_realized'),
                 detectionEvaluation='not_applicable_intentionally_disabled',
                 twinAvailabilityIsValidityCriterion=False)

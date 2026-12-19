@@ -158,6 +158,7 @@ def main():
                                 keepaliveWrites=records[-1]['keepaliveWrites'],
                                 failedKeepaliveWrites=records[-1]['failedKeepaliveWrites'],
                                 opened=records[0]['opened'], closed=records[-1]['closed'],
+                                requestOutcomes=records[-1]['requestOutcomes'],
                                 actualStartMonotonicNs=onset_ns, actualEndMonotonicNs=end_ns)
             if args.mode == 'legitimate-slow':
                 probe_result['benignCompletedRequests'] = records[-1]['benignCompletedRequests']

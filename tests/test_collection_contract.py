@@ -12,7 +12,7 @@ import http.client
 from collection_contract import (authorize_trial, collection_validity, load_manifest,
                                  validate_manifest, validate_observations)
 from http_telemetry import COUNTERS, GAUGES, http_observation, raw_http_provenance
-from prospective_collect import (audit_requests, ground_truth, main, records, reserve_attempt)
+from prospective_collect import (audit_requests, execute_pilot, ground_truth, main, records, reserve_attempt)
 from workloads import classify_request_error, legitimate_request, probe_code
 import dataset_trial
 import experiment_trial
@@ -159,11 +159,36 @@ class ProvenanceTests(unittest.TestCase):
             n=experiment_trial.append_csv(p,'r','attack',20*NS,26*NS+1,p/'rows.csv')
             self.assertEqual(n,118)
             import csv
-            output=list(csv.DictReader((p/'rows.csv').open()))
+            with (p/'rows.csv').open() as handle:
+                output=list(csv.DictReader(handle))
             self.assertEqual(sum(int(r['label']) for r in output),6)
 
 
 class RequestTests(unittest.TestCase):
+    def test_legitimate_slow_protocol_with_mocked_sockets_only(self):
+        class Clock:
+            value = 1.0
+            def sleep(self, seconds): self.value += seconds
+            def monotonic(self): return self.value
+            def ns(self): return int(self.value*NS)
+        for response_error, expected in [(None,'ok'),(TimeoutError(),'timeout')]:
+            clock=Clock(); connection=Mock()
+            connection.recv.return_value=b'HTTP/1.0 200 OK\r\n'
+            connection.recv.side_effect=response_error
+            output=io.StringIO()
+            with patch('sys.argv',['probe','legitimate-slow','1','6','2']), \
+                 patch('socket.create_connection',return_value=connection), \
+                 patch('time.monotonic',side_effect=clock.monotonic), \
+                 patch('time.monotonic_ns',side_effect=clock.ns), \
+                 patch('time.sleep',side_effect=clock.sleep),patch('sys.stdout',new=output):
+                exec(compile(probe_code(),'<mocked benign slow>','exec'),{})
+            first,last=[json.loads(line) for line in output.getvalue().splitlines()]
+            self.assertEqual(first['opened'],1)
+            self.assertLess(first['firstPacketEmittedMonotonicNs'],last['connectionsClosedMonotonicNs'])
+            self.assertEqual(last['requestOutcomes'][-1]['outcome'],expected)
+            self.assertIn(b'\r\nAccept-Language: en',[c.args[0] for c in connection.sendall.call_args_list])
+            connection.close.assert_called_once()
+
     def test_shared_generators_compile_without_execution(self):
         self.assertEqual(dataset_trial.PROBE,experiment_trial.PROBE)
         self.assertEqual(dataset_trial.PROBE,probe_code())
@@ -192,6 +217,57 @@ class RequestTests(unittest.TestCase):
         response=Mock(status=200);response.read.side_effect=http.client.IncompleteRead(b'',1)
         with patch('workloads.urllib.request.urlopen',return_value=response):
             self.assertEqual(legitimate_request()['outcome'],'response_failure')
+
+
+class RunnerTests(unittest.TestCase):
+    def test_complete_normal_attempt_uses_disabled_detector_without_network(self):
+        document,sha=load_manifest(ROOT/'manifests/pilot-v1.json')
+        spec=document['trials'][0]
+        rows,result=fixture()
+        run_id=spec['trialId']+'-a01'
+        for row in rows: row['runId']=run_id
+        result.update(runId=run_id,delivery={})
+        # All Mininet, socket and Ditto work is replaced by a file-writing process stub.
+        def fake_popen(command, **kwargs):
+            self.assertEqual(kwargs['env']['EECE499_DETECTOR'],'0')
+            run=Path(command[command.index('--output')+1]);run.mkdir()
+            (run/'collector.jsonl').write_text(''.join(json.dumps(dict(kind='observation',**row))+'\n'
+                for row in rows)+''.join(json.dumps(dict(kind='observation',streamId=s,runId=run_id))+'\n'
+                for s in ('iot1','iot2','iot3','iot4','gw') for _ in range(119)))
+            (run/'integration-results.json').write_text(json.dumps(result))
+            (run/'integration-manifest.json').write_text(json.dumps(dict(randomForestEnabled=False)))
+            (run/'twin-reads.jsonl').write_text('')
+            for s in ('iot1','iot2','iot3','iot4'):
+                (run/(s+'-benign.jsonl')).write_text(json.dumps(dict(startMonotonicNs=NS,
+                    endMonotonicNs=2*NS,status='failed',outcome='timeout'))+'\n')
+            process=Mock();process.poll.return_value=None;process.wait.return_value=1
+            return process
+        with tempfile.TemporaryDirectory() as tmp, patch('prospective_collect.os.geteuid',return_value=0,create=True), \
+             patch.dict('os.environ',DITTO_USERNAME='fixture',DITTO_PASSWORD='fixture',DITTO_SUBJECT='fixture'), \
+             patch('prospective_collect.provenance',return_value={'fixture':True}), \
+             patch('prospective_collect.subprocess.Popen',side_effect=fake_popen) as popen, \
+             patch('prospective_collect.time.monotonic_ns',return_value=200*NS), \
+             patch('sys.stdout',new=io.StringIO()):
+            self.assertEqual(execute_pilot(ROOT,document,sha,spec,Path(tmp),'a01'),0)
+            base=Path(tmp)/'pilot'/spec['trialId']/'a01'
+            final=json.loads((base/'collection-result.json').read_text())
+            self.assertTrue(final['collectionValid'])
+            self.assertFalse(final['legacyIntegrationPassed'])
+            self.assertEqual(final['sampleCount'],119)
+            events=records(base/'attempt-events.jsonl')
+            self.assertEqual(events[0]['status'],'started')
+            self.assertEqual(events[-1]['status'],'finished')
+            popen.assert_called_once()
+
+    def test_ground_truth_preserves_real_emission_and_failed_responses(self):
+        spec=load_manifest(ROOT/'manifests/pilot-v1.json')[0]['trials'][1]
+        rows=[dict(mode='legitimate-slow',opened=1,firstPacketEmittedMonotonicNs=20*NS),
+              dict(closed=1,connectionsClosedMonotonicNs=35*NS,keepaliveWrites=0,failedKeepaliveWrites=0,
+                   benignCompletedRequests=0,benignFailedRequests=1,requestOutcomes=[{'outcome':'timeout'}])]
+        truth=ground_truth(spec,rows)
+        self.assertEqual(truth['actualStartMonotonicNs'],20*NS)
+        self.assertEqual(truth['requestOutcomes'][0]['outcome'],'timeout')
+        with self.assertRaises(ValueError):ground_truth(spec,rows[:1])
 
 
 if __name__=='__main__':
