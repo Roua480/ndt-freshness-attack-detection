@@ -1,0 +1,2 @@
+# Separate from the detector environment; Streamlit includes pandas/Altair chart support.
+streamlit>=1.49,<2
