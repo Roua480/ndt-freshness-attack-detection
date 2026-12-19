@@ -240,7 +240,12 @@ class RunnerTests(unittest.TestCase):
             for s in ('iot1','iot2','iot3','iot4'):
                 (run/(s+'-benign.jsonl')).write_text(json.dumps(dict(startMonotonicNs=NS,
                     endMonotonicNs=2*NS,status='failed',outcome='timeout'))+'\n')
-            process=Mock();process.poll.return_value=None;process.wait.return_value=1
+            process=Mock();process.poll.return_value=None
+            def wait(**kwargs):
+                process.returncode=1
+                process.poll.return_value=1
+                return 1
+            process.wait.side_effect=wait
             return process
         with tempfile.TemporaryDirectory() as tmp, patch('prospective_collect.os.geteuid',return_value=0,create=True), \
              patch.dict('os.environ',DITTO_USERNAME='fixture',DITTO_PASSWORD='fixture',DITTO_SUBJECT='fixture'), \
