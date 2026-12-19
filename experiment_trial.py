@@ -28,82 +28,9 @@ FEATURES = (
     'incomplete_requests_terminated_per_window',
 )
 
-# Executed only in the emulated attacker's Linux network namespace.
-PROBE = r'''
-import json, socket, sys, time
-mode, count_s, hold_s, interval_s = sys.argv[1:]
-count = int(count_s); hold = float(hold_s); interval = float(interval_s)
-sockets = []
-first_send = None
-keepalive_writes = 0
-failed_writes = 0
-benign_completed = 0
-benign_failed = 0
-try:
-    for i in range(count):
-        s = socket.create_connection(('10.10.2.10', 8000), timeout=3)
-        s.settimeout(3)
-        # Deliberately omit the empty line that terminates HTTP headers.
-        s.sendall(b'GET / HTTP/1.1\r\nHost: 10.10.2.10\r\nX-Telemetry-Probe: pending')
-        now = time.monotonic_ns()
-        if first_send is None:
-            first_send = now
-        sockets.append(s)
-    print(json.dumps({'firstPacketEmittedMonotonicNs': first_send,
-                      'opened': len(sockets), 'mode': mode}), flush=True)
-    deadline = time.monotonic() + hold
-    if mode == 'attack':
-        # Slowloris mechanism: periodically extend the unfinished header block,
-        # without ever sending the final CRLF CRLF. Bounded to the testbed.
-        serial = 0
-        while True:
-            remaining = deadline - time.monotonic()
-            if remaining <= 0:
-                break
-            time.sleep(min(interval, remaining))
-            if time.monotonic() >= deadline:
-                break
-            serial += 1
-            for s in sockets:
-                try:
-                    s.sendall(('\r\nX-Keepalive-%d: still-pending' % serial).encode('ascii'))
-                    keepalive_writes += 1
-                except OSError:
-                    failed_writes += 1
-    else:
-        # Legitimate slow clients gradually send a header value,
-        # then finish the request and receive a valid response.
-        while True:
-            remaining = deadline - time.monotonic()
-            if remaining <= 0:
-                break
-            time.sleep(min(2.0, remaining))
-            if time.monotonic() < deadline:
-                for s in sockets:
-                    try:
-                        s.sendall(b'\r\nAccept-Language: en')
-                    except OSError:
-                        benign_failed += 1
-        for s in sockets:
-            try:
-                s.sendall(b'\r\n\r\n')
-                status = s.recv(256).split(b'\r\n', 1)[0]
-                if status.startswith(b'HTTP/') and b' 200 ' in status:
-                    benign_completed += 1
-                else:
-                    benign_failed += 1
-            except OSError:
-                benign_failed += 1
-finally:
-    for s in sockets:
-        try: s.close()
-        except OSError: pass
-    print(json.dumps({'connectionsClosedMonotonicNs': time.monotonic_ns(),
-                      'closed': len(sockets), 'keepaliveWrites': keepalive_writes,
-                      'failedKeepaliveWrites': failed_writes,
-                       'benignCompletedRequests': benign_completed,
-                       'benignFailedRequests': benign_failed}), flush=True)
-'''
+from workloads import probe_code
+
+PROBE = probe_code()
 
 def read_json(path):
     return json.loads(path.read_text(encoding='utf-8'))

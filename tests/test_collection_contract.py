@@ -1,0 +1,198 @@
+"""Non-network collection contract tests. All records are temporary test fixtures."""
+import copy
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import Mock, patch
+import urllib.error
+import http.client
+
+from collection_contract import (authorize_trial, collection_validity, load_manifest,
+                                 validate_manifest, validate_observations)
+from http_telemetry import COUNTERS, GAUGES, http_observation, raw_http_provenance
+from prospective_collect import (audit_requests, ground_truth, main, records, reserve_attempt)
+from workloads import classify_request_error, legitimate_request, probe_code
+import dataset_trial
+import experiment_trial
+
+ROOT = Path(__file__).resolve().parents[1]
+NS = 1_000_000_000
+
+
+def fixture():
+    old = dict({k: 0 for k in COUNTERS+GAUGES}, statusMonotonicNs=0)
+    rows = []
+    for seq in range(119):
+        current = dict(old, statusMonotonicNs=(seq+1)*NS-1,
+                       accepted_connections_total=seq+1)
+        row = http_observation((old, seq*NS), current, (seq+1)*NS-1, (seq+1)*NS, 'r', seq)
+        row.update(raw_http_provenance((old, seq*NS), current))
+        rows.append(row)
+        old = current
+    result = dict(runId='r', measurementStartMonotonicNs=0, measurementEndMonotonicNs=120*NS,
+                  collectionErrors=0, workerErrors=[], invalidTrialReasons=[],
+                  detectorInitialized=False, modelExecuted=False, modelDecisionCount=0,
+                  samplesPerStream={s: 119 for s in ('iot1','iot2','iot3','iot4','gw','service_A')},
+                  integrationPassed=False)
+    return rows, result
+
+
+class ManifestTests(unittest.TestCase):
+    def setUp(self):
+        self.doc, self.sha = load_manifest(ROOT/'manifests/prospective-v1.json')
+        self.pilot, _ = load_manifest(ROOT/'manifests/pilot-v1.json')
+
+    def test_sixty_independent_trials_and_preserved_splits(self):
+        self.assertEqual(len({r['trialId'] for r in self.doc['trials']}), 60)
+        self.assertEqual(len({r['seed'] for r in self.doc['trials']}), 60)
+        for category in ('normal','slow','low','medium','high'):
+            rows = [r for r in self.doc['trials'] if r['category'] == category]
+            self.assertEqual([sum(r['split']==s for r in rows) for s in ('train','validation','test')], [6,3,3])
+
+    def test_identity_split_seed_and_mode_are_frozen(self):
+        for field, value in [('trialId','prospective-v1-evil'), ('split','test'),
+                             ('seed',99), ('mode','attack'), ('onsetSeconds',21)]:
+            doc = copy.deepcopy(self.doc)
+            doc['trials'][0][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                validate_manifest(doc)
+
+    def test_duplicate_and_unsafe_ids_rejected(self):
+        for identity in (self.doc['trials'][1]['trialId'], '../escape'):
+            doc = copy.deepcopy(self.doc); doc['trials'][0]['trialId'] = identity
+            with self.assertRaises(ValueError): validate_manifest(doc)
+
+    def test_pilot_and_prospective_cannot_mix(self):
+        doc = copy.deepcopy(self.pilot); doc['trials'][0]['split'] = 'train'
+        with self.assertRaises(ValueError): validate_manifest(doc)
+        self.assertTrue(all(r['split']=='pilot' for r in self.pilot['trials']))
+        self.assertFalse({r['seed'] for r in self.pilot['trials']} & {r['seed'] for r in self.doc['trials']})
+
+    def test_prospective_execution_including_holdout_is_locked(self):
+        for row in self.doc['trials']:
+            with self.assertRaisesRegex(ValueError, 'locked'):
+                authorize_trial(self.doc, row['trialId'], execute=True)
+        self.assertEqual(authorize_trial(self.pilot, self.pilot['trials'][0]['trialId'], True)['split'], 'pilot')
+
+    def test_attempts_are_exclusive_and_contract_immutable(self):
+        spec = self.pilot['trials'][0]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            a = reserve_attempt(root, self.pilot, self.sha, spec, 'a01')
+            with self.assertRaises(FileExistsError): reserve_attempt(root,self.pilot,self.sha,spec,'a01')
+            b = reserve_attempt(root,self.pilot,self.sha,spec,'a02')
+            self.assertNotEqual(a,b)
+            with self.assertRaises(ValueError): reserve_attempt(root,self.pilot,'changed',spec,'a03')
+            with self.assertRaises(ValueError): reserve_attempt(root,self.pilot,self.sha,spec,'../x')
+
+    def test_validate_cli_does_not_start_subprocess(self):
+        with patch('prospective_collect.subprocess.Popen') as process, patch('sys.stdout',new=io.StringIO()):
+            self.assertEqual(main(['--manifest',str(ROOT/'manifests/pilot-v1.json')]),0)
+            process.assert_not_called()
+
+
+class ProvenanceTests(unittest.TestCase):
+    def test_one_second_values_unchanged_and_raw_counters_are_separate(self):
+        rows,_ = fixture(); row=rows[0]
+        self.assertEqual(row['windowDurationNs'],NS)
+        self.assertEqual(row['values']['accepted_connections_per_window'],1)
+        self.assertEqual(row['values']['completed_requests_per_window'],0)
+        self.assertNotIn('accepted_connections_total',row['values'])
+        self.assertEqual(row['cumulativeCountersEnd']['accepted_connections_total'],1)
+        self.assertEqual(set(row['values']),set(GAUGES)|{k.replace('_total','_per_window') for k in COUNTERS})
+
+    def test_contiguous_observation_boundaries(self):
+        rows,result=fixture()
+        self.assertEqual(validate_observations(rows,'r',0,120*NS),0)
+        for key,value in [('observationEndMonotonicNs',121*NS),('counterReadStartMonotonicNs',-1),
+                          ('featureReadyMonotonicNs',0),('sourceStatusEndMonotonicNs',121*NS)]:
+            bad=copy.deepcopy(rows);bad[0][key]=value
+            with self.subTest(key=key),self.assertRaises(ValueError):validate_observations(bad,'r',0,120*NS)
+
+    def test_sequence_gaps_missing_rows_and_trial_isolation(self):
+        rows,_=fixture()
+        for bad in (rows[1:],rows[:5]+rows[6:]):
+            with self.assertRaises(ValueError):validate_observations(bad,'r',0,120*NS)
+        with self.assertRaises(ValueError):validate_observations(rows,'other',0,120*NS)
+
+    def test_counter_reset_and_delta_validation(self):
+        rows,_=fixture()
+        for key,value in [('accepted_connections_total',-1),('accepted_connections_total',float('nan'))]:
+            bad=copy.deepcopy(rows);bad[0]['cumulativeCountersEnd'][key]=value
+            with self.assertRaises(ValueError):validate_observations(bad,'r',0,120*NS)
+        rows[0]['values']['accepted_connections_per_window']=2
+        with self.assertRaises(ValueError):validate_observations(rows,'r',0,120*NS)
+
+    def test_no_twin_versions_no_incomplete_requests_or_detection_required(self):
+        rows,result=fixture()
+        spec=load_manifest(ROOT/'manifests/pilot-v1.json')[0]['trials'][2]
+        truth=dict(mode='attack',opened=1,actualStartMonotonicNs=20*NS,actualEndMonotonicNs=26*NS)
+        self.assertTrue(collection_validity(spec,result,rows,'r',truth)['collectionValid'])
+        result['workerErrors']=['collector crashed']
+        self.assertFalse(collection_validity(spec,result,rows,'r',truth)['collectionValid'])
+
+    def test_bad_ground_truth_and_incomplete_horizon_rejected(self):
+        rows,result=fixture();spec=load_manifest(ROOT/'manifests/pilot-v1.json')[0]['trials'][2]
+        for a,b in [(19*NS,26*NS),(61*NS,67*NS),(20*NS,20*NS),(None,26*NS)]:
+            truth=dict(mode='attack',opened=1,actualStartMonotonicNs=a,actualEndMonotonicNs=b)
+            self.assertFalse(collection_validity(spec,result,rows,'r',truth)['collectionValid'])
+
+    def test_detector_unexpected_execution_is_failure(self):
+        rows,result=fixture();spec=load_manifest(ROOT/'manifests/pilot-v1.json')[0]['trials'][0]
+        result.update(modelExecuted=True,modelDecisionCount=1)
+        self.assertFalse(collection_validity(spec,result,rows,'r')['collectionValid'])
+
+    def test_partial_journal_tail_is_only_ignored_while_live(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'log';p.write_text('{"a":1}\n{"unfinished":')
+            self.assertEqual(records(p,partial=True),[{'a':1}])
+            with self.assertRaises(ValueError):records(p)
+            p.write_text('bad\n{"a":1}\n')
+            with self.assertRaises(ValueError):records(p,partial=True)
+
+    def test_closure_exclusion_and_original_csv_semantics(self):
+        rows,_=fixture()
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp);(p/'collector.jsonl').write_text(''.join(json.dumps(dict(kind='observation',**r))+'\n' for r in rows))
+            n=experiment_trial.append_csv(p,'r','attack',20*NS,26*NS+1,p/'rows.csv')
+            self.assertEqual(n,118)
+            import csv
+            output=list(csv.DictReader((p/'rows.csv').open()))
+            self.assertEqual(sum(int(r['label']) for r in output),6)
+
+
+class RequestTests(unittest.TestCase):
+    def test_shared_generators_compile_without_execution(self):
+        self.assertEqual(dataset_trial.PROBE,experiment_trial.PROBE)
+        self.assertEqual(dataset_trial.PROBE,probe_code())
+        compile(probe_code(),'<namespace workload>','exec')
+
+    def test_typed_failures_and_success_no_network(self):
+        cases=[(TimeoutError(),'timeout'),(ConnectionRefusedError(),'connection_failure'),
+               (urllib.error.URLError(TimeoutError()),'timeout'),
+               (http.client.IncompleteRead(b'x',2),'response_failure')]
+        for error,expected in cases:
+            self.assertEqual(classify_request_error(error,'response'),expected)
+        response=Mock(status=200);response.read.return_value=b'abc'
+        with patch('workloads.urllib.request.urlopen',return_value=response):
+            result=legitimate_request()
+        self.assertEqual((result['outcome'],result['httpStatus'],result['responseBytes']),('ok',200,3))
+        response.close.assert_called_once()
+        with patch('workloads.urllib.request.urlopen',side_effect=TimeoutError()):
+            result=legitimate_request()
+        self.assertEqual((result['outcome'],result['errorType']),('timeout','TimeoutError'))
+
+    def test_bad_http_status_and_failed_body_are_response_failures(self):
+        error=urllib.error.HTTPError('http://test.invalid',503,'unavailable',{},None)
+        with patch('workloads.urllib.request.urlopen',side_effect=error):
+            result=legitimate_request()
+        self.assertEqual((result['outcome'],result['httpStatus']),('response_failure',503))
+        response=Mock(status=200);response.read.side_effect=http.client.IncompleteRead(b'',1)
+        with patch('workloads.urllib.request.urlopen',return_value=response):
+            self.assertEqual(legitimate_request()['outcome'],'response_failure')
+
+
+if __name__=='__main__':
+    unittest.main()

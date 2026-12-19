@@ -12,7 +12,8 @@ import time
 import uuid
 
 from pipeline import DittoClient, DeliverySchedule, counter_values, observation
-from http_telemetry import read_status, http_observation
+from http_telemetry import read_status, http_observation, raw_http_provenance
+from workloads import background_code
 from detector_client import detector_session, DetectorError
 
 
@@ -204,17 +205,7 @@ def run_demo(net, plan, directory, config):
                 if stream in ('gw', 'service_A'): continue
                 log = (directory/(stream+'-benign.jsonl')).open('w', encoding='utf-8'); logs.append(log)
                 # Low-rate HTTP activity is a benign integration workload, not a realistic-IoT claim.
-                workload = (
-                    "import json,time,random,urllib.request\n"
-                    f"rng=random.Random({config['seed']+i}); end=time.monotonic()+{config['duration']}\n"
-                    "while time.monotonic()<end:\n"
-                    " start=time.monotonic_ns()\n"
-                    " try:\n"
-                    "  r=urllib.request.urlopen('http://10.10.2.10:8000/',timeout=2); size=len(r.read()); status='ok'\n"
-                    " except Exception:\n"
-                    "  size=0; status='failed'\n"
-                    " print(json.dumps({'startMonotonicNs':start,'endMonotonicNs':time.monotonic_ns(),'status':status,'responseBytes':size}),flush=True)\n"
-                    " time.sleep(1.0+rng.uniform(0,.2))\n")
+                workload = background_code(config['seed']+i, config['duration'])
                 children.append(net[stream].popen(['python3', '-u', '-c', workload],
                                                  stdout=log, stderr=subprocess.STDOUT))
             for thread in threads: thread.start()
@@ -231,11 +222,13 @@ def run_demo(net, plan, directory, config):
                         try:
                             if stream == 'service_A':
                                 values, begin, end = read_status(directory/'http-status.json')
+                                raw = raw_http_provenance(previous.get(stream), values)
                                 snap = http_observation(previous.get(stream), values, begin, end,
                                                         run_id, sequence[stream])
                                 previous[stream] = values, end
                                 interface = 'victim-http-status'
                             else:
+                                raw = {}
                                 node = net[stream]
                                 interface = 'gw-eth0' if stream == 'gw' else str(node.defaultIntf())
                                 values, begin, end = read_counters(node, interface)
@@ -246,7 +239,7 @@ def run_demo(net, plan, directory, config):
                                 snap['interface'] = interface
                                 snap['samplingLatenessNs'] = lateness
                                 sequence[stream] += 1; samples[stream] += 1
-                                log_record(log, dict(kind='observation', **snap))
+                                log_record(log, dict(kind='observation', **snap, **raw))
                                 inbox.put(snap)
                             else:
                                 log_record(log, dict(kind='initial_counter_baseline', streamId=stream,

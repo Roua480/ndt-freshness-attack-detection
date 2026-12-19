@@ -45,3 +45,14 @@ def http_observation(previous, current, started, ended, run_id, sequence):
         'sourceStatusMonotonicNs':current['statusMonotonicNs'],
         'modelInputValidated':False
     }
+
+
+def raw_http_provenance(previous, current):
+    """Raw journal only: do not add counters to detector values or twin payloads."""
+    if previous is None:
+        return {}
+    old, _ = previous
+    return dict(cumulativeCountersStart={k: old[k] for k in COUNTERS},
+                cumulativeCountersEnd={k: current[k] for k in COUNTERS},
+                sourceStatusStartMonotonicNs=old['statusMonotonicNs'],
+                sourceStatusEndMonotonicNs=current['statusMonotonicNs'])
