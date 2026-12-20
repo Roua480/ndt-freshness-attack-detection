@@ -9,9 +9,15 @@ from test_prospective_reconstruction import fixture
 from reconstruct_prospective_windows import aggregate
 from pipeline import DeliverySchedule
 from evaluate_live_w6 import event
+from controlled_live_w6 import conflicting_pid
 
 
 class LiveAggregationTests(unittest.TestCase):
+    def test_process_preflight_header_empty_rows_and_conflicts(self):
+        self.assertIsNone(conflicting_pid('    PID COMMAND\n 11 python3 controlled_live_w6.py\n',set()))
+        self.assertEqual(conflicting_pid('PID COMMAND\n42 /usr/bin/python3 /test/topology.py\n',set()),42)
+        self.assertIsNone(conflicting_pid('42 python3 topology.py\n',{42}))
+
     def test_exact_offline_parity_and_tail(self):
         obs,spec,ctx,_=fixture();a=ServiceAggregator('fixture-run');actual=[]
         for r in obs:

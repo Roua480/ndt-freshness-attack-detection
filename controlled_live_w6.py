@@ -28,6 +28,15 @@ def resource_state():
                 freeDiskBytes=shutil.disk_usage(Path.home()).free)
 
 
+def conflicting_pid(processes,excluded):
+    for line in processes.splitlines():
+        parts=line.split(None,1)
+        if len(parts)<2 or not parts[0].isdigit() or int(parts[0]) in excluded:continue
+        if any(Path(a).name in ('topology.py','dataset_trial.py','prospective_collect.py','prospective_batch.py','instrumented_http_server.py','detector_worker.py') for a in parts[1].split()):
+            return int(parts[0])
+    return None
+
+
 def preflight(root):
     require(os.geteuid()==0,'Run inside Ubuntu with sudo -E; no raw permissions changes are needed')
     require(all(os.environ.get(k) for k in ('DITTO_USERNAME','DITTO_PASSWORD','DITTO_SUBJECT')),'Ditto environment incomplete; credentials are never logged')
@@ -36,12 +45,8 @@ def preflight(root):
     require(shutil.disk_usage(root).free>2*2**30,'Less than 2 GiB free disk: stop')
     require(int(next(x for x in Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:')).split()[1])>256*1024,'Less than 256 MiB available memory: stop')
     processes=subprocess.check_output(['ps','-eo','pid,args'],text=True)
-    for line in processes.splitlines():
-        parts=line.split(None,1)
-        if len(parts)<2 or int(parts[0]) in (os.getpid(),os.getppid()):continue
-        argv=parts[1].split()
-        if any(Path(a).name in ('topology.py','dataset_trial.py','prospective_collect.py','prospective_batch.py','instrumented_http_server.py','detector_worker.py') for a in argv):
-            raise RuntimeError('Conflicting experiment/server/detector process: PID '+parts[0])
+    conflict=conflicting_pid(processes,{os.getpid(),os.getppid()})
+    require(conflict is None,'Conflicting experiment/server/detector process: PID '+str(conflict))
     bridges=subprocess.run(['ovs-vsctl','list-br'],capture_output=True,text=True,timeout=5)
     require(bridges.returncode==0 and not {'s1','s2'}&set(bridges.stdout.split()),'Conflicting Mininet bridges or OVS unavailable')
     from pipeline import DittoClient
@@ -52,7 +57,7 @@ def preflight(root):
 
 
 def run(case,output):
-    root=Path(__file__).resolve().parent;before=preflight(root);started=time.monotonic_ns()
+    started=time.monotonic_ns();root=Path(__file__).resolve().parent;before=preflight(root)
     spec=next(x for x in load(root/'manifests/pilot-v1.json')['trials'] if x['trialId']==CASES[case])
     require(spec['durationSeconds']==120 and spec['onsetSeconds']==20 and spec['headerIntervalSeconds']==2,'Approved pilot contract changed')
     expected={'normal':(None,None),'slow':(4,15),'attack':(6,15),'impaired':(6,15)}
