@@ -1,0 +1,565 @@
+{
+  "status": "PASS",
+  "modelSha256": "5581d323b33c6a5fe6bc10cc012496118a1d412c31037dee8a5b1a41d8b71d01",
+  "parityAggregates": 855,
+  "independentLiveAggregates": 76,
+  "unitTests": 105,
+  "sourceStartingRevision": "9dcc7d994ad822d3d9b1bc71073326c4bcc3d9a1",
+  "runtimeRevision": "5c5b55683b69e81cc3f9948311df614947b2e11f",
+  "trials": [
+    {
+      "case": "normal",
+      "sourceRevision": "5c5b55683b69e81cc3f9948311df614947b2e11f",
+      "modelSha256": "5581d323b33c6a5fe6bc10cc012496118a1d412c31037dee8a5b1a41d8b71d01",
+      "status": "PASS",
+      "measurementSeconds": 120,
+      "wallClockSeconds": 142.302768076,
+      "overheadSeconds": 22.302768076000007,
+      "sourceCounts": {
+        "iot1": 119,
+        "iot2": 119,
+        "iot3": 119,
+        "iot4": 119,
+        "gw": 119,
+        "service_A": 119
+      },
+      "completedServiceAggregates": 19,
+      "discardedTailSources": 5,
+      "acceptedUpdatesPerStream": {
+        "gw": 19,
+        "iot1": 19,
+        "iot2": 19,
+        "iot3": 19,
+        "iot4": 19,
+        "service_A": 18
+      },
+      "decisions": 107,
+      "repeatedDecisions": 89,
+      "currentState": {
+        "TN": 107,
+        "FP": 0,
+        "FN": 0,
+        "TP": 0,
+        "precision": null,
+        "recall": null,
+        "F1": null,
+        "FPR": 0.0
+      },
+      "sourceWindow": {
+        "TN": 107,
+        "FP": 0,
+        "FN": 0,
+        "TP": 0,
+        "precision": null,
+        "recall": null,
+        "F1": null,
+        "FPR": 0.0
+      },
+      "attackEvent": {
+        "outcome": "not_applicable",
+        "totalAttackEvents": 0,
+        "detectedAttackEvents": 0,
+        "firstDetectionSeconds": null
+      },
+      "classificationEligibleAttackEvent": {
+        "outcome": "not_applicable",
+        "totalAttackEvents": 0,
+        "detectedAttackEvents": 0,
+        "firstDetectionSeconds": null
+      },
+      "availability": 0.9224137931034483,
+      "decisionAgeSeconds": {
+        "mean": 9.744799619093458,
+        "max": 12.893941047,
+        "p95": 12.741256519
+      },
+      "readAgeSeconds": {
+        "mean": 9.517590888635514,
+        "max": 12.567247663,
+        "p95": 12.451683614
+      },
+      "serviceDelivery": {
+        "queued": 18,
+        "accepted": 18,
+        "unscheduled_at_horizon": 1
+      },
+      "realizedConfiguredServiceLoss": 0.0,
+      "acceptedAllStreamPayloadBytes": 145709,
+      "observerReadIntervalSeconds": {
+        "min": 0.752968162,
+        "median": 1.000807745,
+        "max": 1.239656334
+      },
+      "publicationCadenceSeconds": {
+        "min": 5.951289122,
+        "median": 6.000264156,
+        "max": 6.04731939
+      },
+      "realizedSelectionToReleaseSeconds": {
+        "min": 0.344952583,
+        "median": 0.52845605,
+        "max": 0.818228369
+      },
+      "withinMeasurementHTTP": {
+        "count": 435,
+        "outcomes": {
+          "ok": 435
+        },
+        "httpStatusCounts": {
+          "200": 435
+        },
+        "elapsedSeconds": {
+          "mean": 0.007840772885057471,
+          "p95": 0.011256842,
+          "max": 0.349229676
+        },
+        "straddlingOrOutsideRecords": 0
+      },
+      "serverExceptions": {
+        "BrokenPipeError": 0,
+        "ConnectionResetError": 0,
+        "Traceback": 0
+      },
+      "resource": {
+        "samples": 141,
+        "cpuIdleMeanPercent": 39.52857142857143,
+        "cpuWaitMaxPercent": 4.0,
+        "swapInMax": 336,
+        "swapOutMax": 556
+      },
+      "cleanupBridgesAbsent": true
+    },
+    {
+      "case": "slow",
+      "sourceRevision": "5c5b55683b69e81cc3f9948311df614947b2e11f",
+      "modelSha256": "5581d323b33c6a5fe6bc10cc012496118a1d412c31037dee8a5b1a41d8b71d01",
+      "status": "PASS",
+      "measurementSeconds": 120,
+      "wallClockSeconds": 134.106246818,
+      "overheadSeconds": 14.106246817999988,
+      "sourceCounts": {
+        "iot1": 119,
+        "iot2": 119,
+        "iot3": 119,
+        "iot4": 119,
+        "gw": 119,
+        "service_A": 119
+      },
+      "completedServiceAggregates": 19,
+      "discardedTailSources": 5,
+      "acceptedUpdatesPerStream": {
+        "gw": 19,
+        "iot1": 19,
+        "iot2": 19,
+        "iot3": 19,
+        "iot4": 19,
+        "service_A": 18
+      },
+      "decisions": 107,
+      "repeatedDecisions": 89,
+      "currentState": {
+        "TN": 107,
+        "FP": 0,
+        "FN": 0,
+        "TP": 0,
+        "precision": null,
+        "recall": null,
+        "F1": null,
+        "FPR": 0.0
+      },
+      "sourceWindow": {
+        "TN": 107,
+        "FP": 0,
+        "FN": 0,
+        "TP": 0,
+        "precision": null,
+        "recall": null,
+        "F1": null,
+        "FPR": 0.0
+      },
+      "attackEvent": {
+        "outcome": "not_applicable",
+        "totalAttackEvents": 0,
+        "detectedAttackEvents": 0,
+        "firstDetectionSeconds": null
+      },
+      "classificationEligibleAttackEvent": {
+        "outcome": "not_applicable",
+        "totalAttackEvents": 0,
+        "detectedAttackEvents": 0,
+        "firstDetectionSeconds": null
+      },
+      "availability": 0.9224137931034483,
+      "decisionAgeSeconds": {
+        "mean": 9.587373328009345,
+        "max": 12.815398688,
+        "p95": 12.626667791
+      },
+      "readAgeSeconds": {
+        "mean": 9.368920839252336,
+        "max": 12.566922338,
+        "p95": 12.383090065
+      },
+      "serviceDelivery": {
+        "queued": 18,
+        "accepted": 18,
+        "unscheduled_at_horizon": 1
+      },
+      "realizedConfiguredServiceLoss": 0.0,
+      "acceptedAllStreamPayloadBytes": 145188,
+      "observerReadIntervalSeconds": {
+        "min": 0.33988257,
+        "median": 0.998424426,
+        "max": 1.625315705
+      },
+      "publicationCadenceSeconds": {
+        "min": 5.983124975,
+        "median": 5.999204194,
+        "max": 6.014154589
+      },
+      "realizedSelectionToReleaseSeconds": {
+        "min": 0.338719278,
+        "median": 0.4132234885,
+        "max": 0.688656771
+      },
+      "withinMeasurementHTTP": {
+        "count": 434,
+        "outcomes": {
+          "ok": 434
+        },
+        "httpStatusCounts": {
+          "200": 434
+        },
+        "elapsedSeconds": {
+          "mean": 0.006749317986175115,
+          "p95": 0.009823749,
+          "max": 0.209053108
+        },
+        "straddlingOrOutsideRecords": 1
+      },
+      "serverExceptions": {
+        "BrokenPipeError": 0,
+        "ConnectionResetError": 0,
+        "Traceback": 0
+      },
+      "resource": {
+        "samples": 134,
+        "cpuIdleMeanPercent": 41.857142857142854,
+        "cpuWaitMaxPercent": 5.0,
+        "swapInMax": 64,
+        "swapOutMax": 912
+      },
+      "cleanupBridgesAbsent": true
+    },
+    {
+      "case": "attack",
+      "sourceRevision": "5c5b55683b69e81cc3f9948311df614947b2e11f",
+      "modelSha256": "5581d323b33c6a5fe6bc10cc012496118a1d412c31037dee8a5b1a41d8b71d01",
+      "status": "PASS",
+      "measurementSeconds": 120,
+      "wallClockSeconds": 138.617948571,
+      "overheadSeconds": 18.617948571,
+      "sourceCounts": {
+        "iot1": 119,
+        "iot2": 119,
+        "iot3": 119,
+        "iot4": 119,
+        "gw": 119,
+        "service_A": 119
+      },
+      "completedServiceAggregates": 19,
+      "discardedTailSources": 5,
+      "acceptedUpdatesPerStream": {
+        "gw": 19,
+        "iot1": 19,
+        "iot2": 19,
+        "iot3": 19,
+        "iot4": 19,
+        "service_A": 18
+      },
+      "decisions": 107,
+      "repeatedDecisions": 89,
+      "currentState": {
+        "TN": 85,
+        "FP": 7,
+        "FN": 10,
+        "TP": 5,
+        "precision": 0.4166666666666667,
+        "recall": 0.3333333333333333,
+        "F1": 0.37037037037037035,
+        "FPR": 0.07608695652173914
+      },
+      "sourceWindow": {
+        "TN": 89,
+        "FP": 0,
+        "FN": 0,
+        "TP": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "F1": 1.0,
+        "FPR": 0.0
+      },
+      "attackEvent": {
+        "totalAttackEvents": 1,
+        "detectedAttackEvents": 1,
+        "sourceCovered": true,
+        "availableAttributableDecisions": 18,
+        "outcome": "active",
+        "firstDetectionSeconds": 10.510982224,
+        "firstDetectionDecisionEndMonotonicNs": 62239085433605,
+        "firstDetectionAggregateId": "live-w6-v1-attack-a01:service_A:w6:3",
+        "sourceFeatureReadyOpportunitySeconds": 3.620493402,
+        "missReason": null,
+        "horizonEndMonotonicNs": 62288574451381,
+        "completedAggregateHorizonComplete": true
+      },
+      "classificationEligibleAttackEvent": {
+        "totalAttackEvents": 1,
+        "detectedAttackEvents": 1,
+        "sourceCovered": true,
+        "availableAttributableDecisions": 12,
+        "outcome": "active",
+        "firstDetectionSeconds": 10.510982224,
+        "firstDetectionDecisionEndMonotonicNs": 62239085433605,
+        "firstDetectionAggregateId": "live-w6-v1-attack-a01:service_A:w6:3",
+        "sourceFeatureReadyOpportunitySeconds": 3.620493402,
+        "missReason": null,
+        "horizonEndMonotonicNs": 62288574451381,
+        "completedAggregateHorizonComplete": true
+      },
+      "availability": 0.9067796610169492,
+      "decisionAgeSeconds": {
+        "mean": 9.473650499140186,
+        "max": 12.272869165,
+        "p95": 12.067573422
+      },
+      "readAgeSeconds": {
+        "mean": 9.22774037828972,
+        "max": 11.835377846,
+        "p95": 11.764697481
+      },
+      "serviceDelivery": {
+        "queued": 18,
+        "accepted": 18,
+        "unscheduled_at_horizon": 1
+      },
+      "realizedConfiguredServiceLoss": 0.0,
+      "acceptedAllStreamPayloadBytes": 145568,
+      "observerReadIntervalSeconds": {
+        "min": 0.722701023,
+        "median": 1.002075027,
+        "max": 1.165721304
+      },
+      "publicationCadenceSeconds": {
+        "min": 5.985751592,
+        "median": 5.999415178,
+        "max": 6.012931701
+      },
+      "realizedSelectionToReleaseSeconds": {
+        "min": 0.35746066,
+        "median": 0.4786680255,
+        "max": 0.940286504
+      },
+      "withinMeasurementHTTP": {
+        "count": 432,
+        "outcomes": {
+          "ok": 432
+        },
+        "httpStatusCounts": {
+          "200": 432
+        },
+        "elapsedSeconds": {
+          "mean": 0.0072071812337962966,
+          "p95": 0.014205852,
+          "max": 0.184394077
+        },
+        "straddlingOrOutsideRecords": 1
+      },
+      "serverExceptions": {
+        "BrokenPipeError": 6,
+        "ConnectionResetError": 0,
+        "Traceback": 6
+      },
+      "resource": {
+        "samples": 139,
+        "cpuIdleMeanPercent": 38.55797101449275,
+        "cpuWaitMaxPercent": 3.0,
+        "swapInMax": 2780,
+        "swapOutMax": 12
+      },
+      "cleanupBridgesAbsent": true
+    },
+    {
+      "case": "impaired",
+      "sourceRevision": "5c5b55683b69e81cc3f9948311df614947b2e11f",
+      "modelSha256": "5581d323b33c6a5fe6bc10cc012496118a1d412c31037dee8a5b1a41d8b71d01",
+      "status": "PASS",
+      "measurementSeconds": 120,
+      "wallClockSeconds": 138.640730339,
+      "overheadSeconds": 18.640730338999987,
+      "sourceCounts": {
+        "iot1": 119,
+        "iot2": 119,
+        "iot3": 119,
+        "iot4": 119,
+        "gw": 119,
+        "service_A": 119
+      },
+      "completedServiceAggregates": 19,
+      "discardedTailSources": 5,
+      "acceptedUpdatesPerStream": {
+        "gw": 15,
+        "iot1": 17,
+        "iot2": 16,
+        "iot3": 13,
+        "iot4": 14,
+        "service_A": 16
+      },
+      "decisions": 105,
+      "repeatedDecisions": 89,
+      "currentState": {
+        "TN": 81,
+        "FP": 9,
+        "FN": 12,
+        "TP": 3,
+        "precision": 0.25,
+        "recall": 0.2,
+        "F1": 0.2222222222222222,
+        "FPR": 0.1
+      },
+      "sourceWindow": {
+        "TN": 87,
+        "FP": 0,
+        "FN": 0,
+        "TP": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "F1": 1.0,
+        "FPR": 0.0
+      },
+      "attackEvent": {
+        "totalAttackEvents": 1,
+        "detectedAttackEvents": 1,
+        "sourceCovered": true,
+        "availableAttributableDecisions": 18,
+        "outcome": "active",
+        "firstDetectionSeconds": 12.621065181,
+        "firstDetectionDecisionEndMonotonicNs": 62380379664099,
+        "firstDetectionAggregateId": "live-w6-v1-impaired-a01:service_A:w6:3",
+        "sourceFeatureReadyOpportunitySeconds": 3.327101491,
+        "missReason": null,
+        "horizonEndMonotonicNs": 62427758598918,
+        "completedAggregateHorizonComplete": true
+      },
+      "classificationEligibleAttackEvent": {
+        "totalAttackEvents": 1,
+        "detectedAttackEvents": 1,
+        "sourceCovered": true,
+        "availableAttributableDecisions": 12,
+        "outcome": "active",
+        "firstDetectionSeconds": 12.621065181,
+        "firstDetectionDecisionEndMonotonicNs": 62380379664099,
+        "firstDetectionAggregateId": "live-w6-v1-impaired-a01:service_A:w6:3",
+        "sourceFeatureReadyOpportunitySeconds": 3.327101491,
+        "missReason": null,
+        "horizonEndMonotonicNs": 62427758598918,
+        "completedAggregateHorizonComplete": true
+      },
+      "availability": 0.8974358974358975,
+      "decisionAgeSeconds": {
+        "mean": 12.328694214609524,
+        "max": 20.487597264,
+        "p95": 16.339748328
+      },
+      "readAgeSeconds": {
+        "mean": 12.086094808552382,
+        "max": 20.149711708,
+        "p95": 16.099692915
+      },
+      "serviceDelivery": {
+        "queued": 16,
+        "accepted": 16,
+        "configured_drop": 2,
+        "unscheduled_at_horizon": 1
+      },
+      "realizedConfiguredServiceLoss": 0.1111111111111111,
+      "acceptedAllStreamPayloadBytes": 118113,
+      "observerReadIntervalSeconds": {
+        "min": 0.842156312,
+        "median": 0.9982678635,
+        "max": 1.155897967
+      },
+      "publicationCadenceSeconds": {
+        "min": 5.989120801,
+        "median": 5.998080923,
+        "max": 11.999983931
+      },
+      "realizedSelectionToReleaseSeconds": {
+        "min": 2.35850084,
+        "median": 2.5575247435,
+        "max": 2.733301615
+      },
+      "withinMeasurementHTTP": {
+        "count": 432,
+        "outcomes": {
+          "ok": 432
+        },
+        "httpStatusCounts": {
+          "200": 432
+        },
+        "elapsedSeconds": {
+          "mean": 0.0062009011643518516,
+          "p95": 0.009459788,
+          "max": 0.162497112
+        },
+        "straddlingOrOutsideRecords": 1
+      },
+      "serverExceptions": {
+        "BrokenPipeError": 5,
+        "ConnectionResetError": 0,
+        "Traceback": 5
+      },
+      "resource": {
+        "samples": 139,
+        "cpuIdleMeanPercent": 40.64492753623188,
+        "cpuWaitMaxPercent": 4.0,
+        "swapInMax": 44,
+        "swapOutMax": 64
+      },
+      "cleanupBridgesAbsent": true
+    }
+  ],
+  "limitations": [
+    "Four controlled checks, not final research results.",
+    "Synchronization phase and host resource contention affect realized timing.",
+    "Repeated inference retained.",
+    "A valid missed event is retained; no trial requires successful detection or service disruption."
+  ],
+  "preservation": {
+    "status": "PASS",
+    "selection_sha256": "ff008f74b7acae746f9da7dac06bdac9a15c029bb691843b317b4e3c808b0e1c",
+    "selectedModelSha256": "5581d323b33c6a5fe6bc10cc012496118a1d412c31037dee8a5b1a41d8b71d01",
+    "historicalModelSha256": "b78a8b7cd6a2a935f0caf47198733857dc10fc5a5abdb4a65f80732fe217bc16",
+    "frozenAnalysisFilesUnchanged": 390,
+    "permittedParityRawFilesUnchanged": 45,
+    "heldoutRawFilesOpened": 0,
+    "runtimeCodeRevision": "5c5b55683b69e81cc3f9948311df614947b2e11f",
+    "runtimeCodeUnchangedSinceLiveTrials": true,
+    "runtimeSourceSha256": {
+      "integration.py": "6086d083232d9f907909638452ab85da4006c006e9e20902dd9df958c8ec5c33",
+      "pipeline.py": "3084cf8a6f002c7c60b1ce2fa6f42ab105f85060d22114d8e123cd1d7781410e",
+      "live_rf_w6.py": "7798eb9c3e5c8ab1aa935330ae4adfe41c5d84cd7bf7e1ce00ecf455431da387",
+      "detector_client.py": "ca2e3e16d02e6a5fbd3e1e17fe8fa2d2bbc3fbe4b05ee4c234cdd3a9531dcc15",
+      "detector_worker.py": "1b6b23af85b20ec619b2da798fd13dd6b104b9109e81ed42b4037fa94daa14e9",
+      "topology.py": "5ca43210405c4a1eff5c35b445554abf4990e17d4002ace14f51baf060111269",
+      "http_telemetry.py": "7145a899b0d6ef19dfdd6828fbf8e58233a279858a97fd0995d4ae26366b7791",
+      "workloads.py": "2831221d68f83ab575919ee0d53ebfba17aa3faf2cb351cc9e3b1cc9bf2b81c2",
+      "controlled_live_w6.py": "50b528916a5237b4a55d938aaf495f88c60ffac083fccae0480ba6737a702159",
+      "evaluate_live_w6.py": "5cc1b61cec5145b0af01311a0beb6084b604c6593f4b15d95a63b92d1741723f",
+      "evaluate_experiment.py": "082d5c3b6934dd51c5ba6e91cb3c9273f8576df49c75afa76465ab0b01e955c3"
+    },
+    "syntaxPythonFiles": 57,
+    "leftoverExperimentProcesses": [],
+    "preservedPreflightFailureLogSha256": "03cfab0aa8df81eb7f7c0ad8168b895d8ec341068df35f54d8aa1d90c99efc02"
+  }
+}
