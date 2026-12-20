@@ -70,7 +70,7 @@ def plot(inputs,output):
            ('end_to_end_offline_event_recall','#175a8a','All-event offline recall')]
     for key,color,label in items:series(ax,key,color,label)
     if all(r['source_window_coverage']==r['end_to_end_offline_event_recall'] for r in rows):
-        ax.text(.02,.83,'Coverage and all-event recall coincide here.',transform=ax.transAxes,fontsize=8)
+        ax.text(.98,.05,'Coverage and all-event recall coincide here.',transform=ax.transAxes,ha='right',fontsize=8)
     legend_candidates(ax,[Line2D([],[],color=color,label=label) for _,color,label in items]);save(fig,'event-recall')
     fig,ax=base('Offline reconstructed detection-opportunity delay','Median delay (s), detected events only',False)
     series(ax,'median_window_end_delay_seconds','#175a8a','Window end')
