@@ -1,0 +1,198 @@
+{
+  "policy": {
+    "schema": "eece499-sync-campaign-v1",
+    "modelContract": {
+      "modelSha256": "5581d323b33c6a5fe6bc10cc012496118a1d412c31037dee8a5b1a41d8b71d01",
+      "selectionSha256": "ff008f74b7acae746f9da7dac06bdac9a15c029bb691843b317b4e3c808b0e1c",
+      "schemaId": "http-rf-w6-v1",
+      "nominalWindowSeconds": 6,
+      "sourceObservationCount": 6,
+      "featureNames": [
+        "active_http_connections",
+        "incomplete_http_requests",
+        "max_incomplete_age_seconds",
+        "accepted_connections_per_window",
+        "completed_requests_per_window"
+      ],
+      "featureUnits": [
+        "connections",
+        "requests",
+        "seconds",
+        "count/actual window",
+        "count/actual window"
+      ],
+      "threshold": 0.5,
+      "thresholdTieClass": 0,
+      "aggregation": "six consecutive nominal-one-second source observations; actual durations retained"
+    },
+    "conditions": [
+      {
+        "conditionId": "B0",
+        "intervalSeconds": 6,
+        "delaySeconds": 0,
+        "loss": 0
+      },
+      {
+        "conditionId": "I12",
+        "intervalSeconds": 12,
+        "delaySeconds": 0,
+        "loss": 0
+      },
+      {
+        "conditionId": "I18",
+        "intervalSeconds": 18,
+        "delaySeconds": 0,
+        "loss": 0
+      },
+      {
+        "conditionId": "I24",
+        "intervalSeconds": 24,
+        "delaySeconds": 0,
+        "loss": 0
+      },
+      {
+        "conditionId": "D1",
+        "intervalSeconds": 6,
+        "delaySeconds": 1,
+        "loss": 0
+      },
+      {
+        "conditionId": "D2",
+        "intervalSeconds": 6,
+        "delaySeconds": 2,
+        "loss": 0
+      },
+      {
+        "conditionId": "D5",
+        "intervalSeconds": 6,
+        "delaySeconds": 5,
+        "loss": 0
+      },
+      {
+        "conditionId": "L10",
+        "intervalSeconds": 6,
+        "delaySeconds": 0,
+        "loss": 0.1
+      },
+      {
+        "conditionId": "L20",
+        "intervalSeconds": 6,
+        "delaySeconds": 0,
+        "loss": 0.2
+      },
+      {
+        "conditionId": "L30",
+        "intervalSeconds": 6,
+        "delaySeconds": 0,
+        "loss": 0.3
+      }
+    ],
+    "workloads": {
+      "normal": {
+        "mode": "normal",
+        "connections": null,
+        "holdSeconds": null
+      },
+      "slow": {
+        "mode": "legitimate-slow",
+        "connections": 4,
+        "holdSeconds": 15
+      },
+      "low": {
+        "mode": "attack",
+        "connections": 2,
+        "holdSeconds": 15
+      },
+      "medium": {
+        "mode": "attack",
+        "connections": 6,
+        "holdSeconds": 15
+      },
+      "high": {
+        "mode": "attack",
+        "connections": 10,
+        "holdSeconds": 15
+      }
+    },
+    "measuredDurationSeconds": 180,
+    "sourceIntervalSeconds": 1,
+    "observerIntervalSeconds": 1,
+    "horizonSeconds": 60,
+    "headerIntervalSeconds": 2,
+    "warmupMinimumSeconds": 48,
+    "phaseFractions": [
+      0.125,
+      0.625,
+      0.375,
+      0.875
+    ],
+    "phaseRule": "A + ceil(48/T)*T + phaseFraction*T; A is integration measurement/scheduler origin, not topology or source origin",
+    "actualPhaseRule": "((actual first emission - A) mod T)/T; record previous/next real service selections separately",
+    "onsetPlanningAllowanceSeconds": 3,
+    "publicationPlanningAllowanceSeconds": 3,
+    "latePhase": "Record actual phase and deviations; do not exclude an otherwise valid missed event or retime the attack",
+    "durationRule": "15 s common approved main workload; prospective 6/10/15 s diversity remains dataset evidence, not another campaign sweep",
+    "seedRule": "62000 + 100*categoryIndex(normal,slow,low,medium,high) + 10*repetition; four per-stream offsets remain disjoint across repetitions; matched across conditions",
+    "orderRule": "Seeded shuffle within repetition blocks, ORDER_SEED + repetition; fallback keeps full relative order for r1/r2",
+    "fullRepetitions": 4,
+    "fallbackRepetitions": 2,
+    "mainExecutionAuthorized": false,
+    "pilotStatistics": "Six fixed technical trials, separate IDs; excluded from all final campaign statistics",
+    "resourceStops": {
+      "minimumFreeDiskBytes": 2147483648,
+      "minimumAvailableMemoryBytes": 268435456,
+      "sustainedLowMemorySeconds": 15,
+      "sampleSeconds": 1
+    },
+    "retryRule": "Stop on unexpected technical failure; preserve immutable events; explicit new attempt only, never silently retry",
+    "planRecommendationRule": "Use runtime only: full if 200*pilot mean wall time*1.20 fits a reserved 14 h window; otherwise assess 100-trial fallback. Never select by detector outcomes."
+  },
+  "policySha256": "ada97d3bcb08b1a8a5e3a14b4db48416249000c3c8ed255a52f53fc3eb9a66ad",
+  "sourceRevision": "d69aad39af51d2b4c373b1438caefdb5fa05caf7",
+  "sourceStartingRevision": "1f4bf8ce4034329fb410a6930f572609bb22e587",
+  "sourceSha256": {
+    "integration.py": "9e77f4d7f663f4816d44dcad9a4af065cc072295ccf41bc5d943ea54b0946bf3",
+    "pipeline.py": "3084cf8a6f002c7c60b1ce2fa6f42ab105f85060d22114d8e123cd1d7781410e",
+    "live_rf_w6.py": "7798eb9c3e5c8ab1aa935330ae4adfe41c5d84cd7bf7e1ce00ecf455431da387",
+    "detector_client.py": "ca2e3e16d02e6a5fbd3e1e17fe8fa2d2bbc3fbe4b05ee4c234cdd3a9531dcc15",
+    "detector_worker.py": "1b6b23af85b20ec619b2da798fd13dd6b104b9109e81ed42b4037fa94daa14e9",
+    "http_telemetry.py": "7145a899b0d6ef19dfdd6828fbf8e58233a279858a97fd0995d4ae26366b7791",
+    "topology.py": "5ca43210405c4a1eff5c35b445554abf4990e17d4002ace14f51baf060111269",
+    "workloads.py": "2831221d68f83ab575919ee0d53ebfba17aa3faf2cb351cc9e3b1cc9bf2b81c2",
+    "evaluate_live_w6.py": "5cc1b61cec5145b0af01311a0beb6084b604c6593f4b15d95a63b92d1741723f",
+    "evaluate_experiment.py": "082d5c3b6934dd51c5ba6e91cb3c9273f8576df49c75afa76465ab0b01e955c3",
+    "controlled_live_w6.py": "50b528916a5237b4a55d938aaf495f88c60ffac083fccae0480ba6737a702159",
+    "collection_contract.py": "dd3dfd567de9fa39da78bddfa75ae1f670995ee1c1bbb6794362f7a63b939787",
+    "collection_audit.py": "c84b1efb5f829618aadbb6fd219d4daa058b067076b0c69f7210ff633e49c323",
+    "prospective_collect.py": "e246762e123712774932377dabce8dcf15580de3b30fdf3a105dc959f4b8d20e",
+    "prospective_batch.py": "e029ef6ca32bfe562a34710827913c89b2fb1ce42aa8f9534ae9c3d918e0611b",
+    "sync_campaign_contract.py": "594d0316e565ebce35f46c1f6bedd4ffd48d93a4e2f23144222471db0a1d1611",
+    "sync_campaign_pilot.py": "19f222cf69635aaa819112ea5f0aba3c6a3b349edfeccb0ff054b3dbc6e5cc62",
+    "sync_campaign_analysis.py": "9f8485c7d4cfef8ac402426e43f840a118c09227fe994e6cb7b15efb18511b10"
+  },
+  "planCounts": {
+    "full": 200,
+    "fallback": 100,
+    "pilot": 6
+  },
+  "pilotOnlyExecutionAuthorized": true,
+  "previousMeasuredOverheadSeconds": 18.416923451,
+  "availableVMWindowHours": [
+    12,
+    14
+  ],
+  "modelEnvironment": {
+    "interpreter": "/home/roua-hc/EECE499/eece499-testbed/.venv-ml/bin/python",
+    "versions": {
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "sklearn": "1.9.1",
+      "numpy": "2.5.4",
+      "joblib": "1.6.0"
+    }
+  },
+  "hostname": "roua-hc-VMware-Virtual-Platform",
+  "bootId": "c841b458-bbba-4763-baf8-a895a5b5b361",
+  "output": "/home/roua-hc/EECE499/sync-campaign-design-pilot-v1",
+  "createdUTC": "2026-12-20T17:23:07.623545+00:00",
+  "createdUnixNs": 1797787387623566324
+}

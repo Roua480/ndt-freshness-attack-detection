@@ -1,0 +1,2321 @@
+{
+  "status": "PASS",
+  "designSealSha256": "0d6ac1e9e5a2ed603553751bc73c00a618ed27bf88763faafd7746ff1759e1dd",
+  "pilotTrials": 6,
+  "mainTrialsExecuted": 0,
+  "results": [
+    {
+      "trialId": "syncpilot-v1-B0-normal-r01",
+      "category": "normal",
+      "conditionId": "B0",
+      "planned": {
+        "trialId": "syncpilot-v1-B0-normal-r01",
+        "purpose": "technical-pilot-only",
+        "category": "normal",
+        "repetition": 1,
+        "phaseFraction": 0.125,
+        "seed": 62010,
+        "measuredDurationSeconds": 180,
+        "sourceIntervalSeconds": 1,
+        "observerIntervalSeconds": 1,
+        "horizonSeconds": 60,
+        "headerIntervalSeconds": 2,
+        "conditionId": "B0",
+        "intervalSeconds": 6,
+        "delaySeconds": 0,
+        "loss": 0,
+        "mode": "normal",
+        "connections": null,
+        "holdSeconds": null,
+        "plannedOnsetOffsetSeconds": 48.75,
+        "fullOrder": 41,
+        "templateMainTrialId": "syncmain-v1-B0-normal-r01",
+        "pilotOrder": 1
+      },
+      "phase": {
+        "originMonotonicNs": 65549971092595,
+        "plannedReferenceMonotonicNs": 65598721092595,
+        "plannedPhaseFraction": 0.125,
+        "actualAttackPhase": null,
+        "reason": "Normal control has no attack onset"
+      },
+      "schedulerOriginMonotonicNs": 65549971092595,
+      "topologyToMeasurementStartSeconds": 1.445847075,
+      "sourceCounts": {
+        "iot1": 179,
+        "iot2": 179,
+        "iot3": 179,
+        "iot4": 179,
+        "gw": 179,
+        "service_A": 179
+      },
+      "independentAggregateComparisons": 29,
+      "tail": {
+        "trial_id": "syncpilot-v1-B0-normal-r01-a01",
+        "split": "validation",
+        "category": "normal",
+        "nominal_window_s": 6,
+        "source_observations": 179,
+        "complete_groups": 29,
+        "classifier_rows": 29,
+        "closure_excluded_groups": 0,
+        "incomplete_tail_observations": 5,
+        "tail_sequence_ids": [
+          174,
+          175,
+          176,
+          177,
+          178
+        ],
+        "tail_duration_ns": 4971745007,
+        "source_coverage_ns": 178639919031
+      },
+      "sourcePositiveEligibleGroups": 0,
+      "sourceOperationalOpportunityGroups": 0,
+      "firstSourceOpportunitySeconds": null,
+      "availableOperationalDecisionOpportunities": 0,
+      "staleAttackWindowFalsePositives": 0,
+      "serviceDelivery": {
+        "queued": 28,
+        "accepted": 28,
+        "unscheduled_at_horizon": 1
+      },
+      "acceptanceRatios": {
+        "acceptedPerCompleted": 0.9655172413793104,
+        "acceptedPerSelected": 1.0,
+        "acceptedPerQueued": 1.0
+      },
+      "realizedConfiguredLoss": 0.0,
+      "realizedSelectionToReleaseSeconds": {
+        "n": 28,
+        "min": 0.310719878,
+        "median": 0.4391541625,
+        "mean": 0.4576789421785714,
+        "max": 0.783220189,
+        "p95": 0.702214568
+      },
+      "confirmedPublicationIntervalsSeconds": {
+        "n": 27,
+        "min": 5.532950723,
+        "median": 6.00367487,
+        "mean": 5.991878654,
+        "max": 6.420084774,
+        "p95": 6.290174452
+      },
+      "observerIntervalsSeconds": {
+        "n": 176,
+        "min": 0.815536181,
+        "median": 1.0014691475,
+        "mean": 1.000074515846591,
+        "max": 1.141888345,
+        "p95": 1.09973272
+      },
+      "achievedDecisionsPerMeasuredSecond": 0.9277777777777778,
+      "evaluation": {
+        "runId": "syncpilot-v1-B0-normal-r01-a01",
+        "mode": "normal",
+        "config": {
+          "duration": 180.0,
+          "sample_interval": 1.0,
+          "update_interval": 6.0,
+          "read_interval": 1.0,
+          "delay": 0.0,
+          "loss": 0.0,
+          "seed": 62010,
+          "run_id": "syncpilot-v1-B0-normal-r01-a01",
+          "ditto": true,
+          "service_window_observations": 6
+        },
+        "modelSha256": "5581d323b33c6a5fe6bc10cc012496118a1d412c31037dee8a5b1a41d8b71d01",
+        "currentState": {
+          "TN": 167,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0,
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "FPR": 0.0
+        },
+        "sourceWindow": {
+          "TN": 167,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0,
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "FPR": 0.0
+        },
+        "sourceWindowExcludedClosureDecisions": 0,
+        "attackEvent": {
+          "outcome": "not_applicable",
+          "totalAttackEvents": 0,
+          "detectedAttackEvents": 0,
+          "firstDetectionSeconds": null
+        },
+        "classificationEligibleAttackEvent": {
+          "outcome": "not_applicable",
+          "totalAttackEvents": 0,
+          "detectedAttackEvents": 0,
+          "firstDetectionSeconds": null
+        },
+        "serviceReadAttempts": 177,
+        "decisions": 167,
+        "repeatedSnapshotDecisions": 139,
+        "availability": 0.943502824858757,
+        "unavailableReadOutcomes": {
+          "uninitialized": 10
+        },
+        "decisionAgeSeconds": {
+          "mean": 9.526924963868263,
+          "max": 12.825224814,
+          "p95": 12.711711002
+        },
+        "readAgeSeconds": {
+          "mean": 9.319071393520957,
+          "max": 12.501036261,
+          "p95": 12.459782961
+        },
+        "completedServiceAggregates": 29,
+        "sourceServiceObservations": 179,
+        "discardedIncompleteSourceObservations": 5,
+        "selectedServiceAggregates": 28,
+        "acceptedServiceAggregates": 28,
+        "serviceDelivery": {
+          "queued": 28,
+          "accepted": 28,
+          "unscheduled_at_horizon": 1
+        },
+        "acceptedPerCompletedAggregate": 0.9655172413793104,
+        "acceptedPerSelectedAggregate": 1.0,
+        "realizedConfiguredLoss": 0.0,
+        "acceptedServicePayloadBytes": 46940,
+        "acceptedAllStreamPayloadBytes": 225339,
+        "payloadMetric": "Accepted JSON payload volume; not total network bandwidth",
+        "elapsedSeconds": 180.237527338,
+        "timing": "Actual live NDT detection latency uses decision completion; source-feature-ready opportunity is a separate offline lower-stage timestamp"
+      },
+      "legitimateHTTP": {
+        "outcomes": {
+          "ok": 650
+        },
+        "statusCodes": {
+          "200": 650
+        },
+        "elapsedSeconds": {
+          "n": 650,
+          "min": 0.001774143,
+          "median": 0.0038889445,
+          "mean": 0.005225316569230769,
+          "max": 0.1622047,
+          "p95": 0.008659054
+        }
+      },
+      "resources": {
+        "samples": 201,
+        "minimumAvailableMemoryBytes": 883130368,
+        "minimumFreeDiskBytes": 40818364416,
+        "maximumSwapUsedBytes": 1719951360,
+        "cpuActivePercent": 55.336950314106225,
+        "swapInPages": 323,
+        "swapOutPages": 92
+      },
+      "knownClosureExceptions": {
+        "BrokenPipeError": 0,
+        "ConnectionResetError": 0,
+        "tracebacks": 0
+      },
+      "measuredSeconds": 180,
+      "wallClockSeconds": 200.578354073,
+      "overheadSeconds": 20.578354073000014,
+      "topology": {
+        "clients": [
+          {
+            "name": "iot1",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.11/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "iot2",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.12/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "iot3",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.13/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "iot4",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.14/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "atk",
+            "role": "attacker_reserved",
+            "subset": "A",
+            "ip": "10.10.1.200/24",
+            "default_route": "10.10.1.1"
+          }
+        ],
+        "gateway": {
+          "name": "gw",
+          "role": "router",
+          "subset": "A",
+          "interfaces": [
+            {
+              "name": "gw-eth0",
+              "ip": "10.10.1.1/24"
+            },
+            {
+              "name": "gw-eth1",
+              "ip": "10.10.2.1/24"
+            }
+          ]
+        },
+        "victim": {
+          "name": "victim",
+          "role": "application_server",
+          "subset": "A",
+          "ip": "10.10.2.10/24",
+          "default_route": "10.10.2.1"
+        },
+        "switches": [
+          {
+            "name": "s1",
+            "role": "access_switch"
+          },
+          {
+            "name": "s2",
+            "role": "server_segment_switch"
+          }
+        ],
+        "links": [
+          {
+            "a": "iot1",
+            "b": "s1"
+          },
+          {
+            "a": "iot2",
+            "b": "s1"
+          },
+          {
+            "a": "iot3",
+            "b": "s1"
+          },
+          {
+            "a": "iot4",
+            "b": "s1"
+          },
+          {
+            "a": "atk",
+            "b": "s1"
+          },
+          {
+            "a": "gw",
+            "a_interface": "gw-eth0",
+            "b": "s1"
+          },
+          {
+            "a": "gw",
+            "a_interface": "gw-eth1",
+            "b": "s2"
+          },
+          {
+            "a": "victim",
+            "b": "s2"
+          }
+        ]
+      },
+      "horizonComplete": true,
+      "mainStatisticsExcluded": true
+    },
+    {
+      "trialId": "syncpilot-v1-B0-medium-r01",
+      "category": "medium",
+      "conditionId": "B0",
+      "planned": {
+        "trialId": "syncpilot-v1-B0-medium-r01",
+        "purpose": "technical-pilot-only",
+        "category": "medium",
+        "repetition": 1,
+        "phaseFraction": 0.125,
+        "seed": 62310,
+        "measuredDurationSeconds": 180,
+        "sourceIntervalSeconds": 1,
+        "observerIntervalSeconds": 1,
+        "horizonSeconds": 60,
+        "headerIntervalSeconds": 2,
+        "conditionId": "B0",
+        "intervalSeconds": 6,
+        "delaySeconds": 0,
+        "loss": 0,
+        "mode": "attack",
+        "connections": 6,
+        "holdSeconds": 15,
+        "plannedOnsetOffsetSeconds": 48.75,
+        "fullOrder": 28,
+        "templateMainTrialId": "syncmain-v1-B0-medium-r01",
+        "pilotOrder": 2
+      },
+      "phase": {
+        "originMonotonicNs": 65747380507551,
+        "plannedOnsetMonotonicNs": 65796130507551,
+        "actualOnsetMonotonicNs": 65796308079131,
+        "actualClosureMonotonicNs": 65811312878424,
+        "plannedPhaseFraction": 0.125,
+        "actualPhaseFraction": 0.15459526333333334,
+        "onsetLatenessSeconds": 0.17757158,
+        "onsetPlanningAllowanceExceeded": false,
+        "plannedPhaseBin": 0,
+        "actualPhaseBin": 0,
+        "partiallyRealizedWorkload": false,
+        "secondsSincePreviousActualServiceSelection": 0.913221414,
+        "secondsUntilNextActualServiceSelection": 5.090832644
+      },
+      "schedulerOriginMonotonicNs": 65747380507551,
+      "topologyToMeasurementStartSeconds": 1.306589342,
+      "sourceCounts": {
+        "iot1": 179,
+        "iot2": 179,
+        "iot3": 179,
+        "iot4": 179,
+        "gw": 179,
+        "service_A": 179
+      },
+      "independentAggregateComparisons": 29,
+      "tail": {
+        "trial_id": "syncpilot-v1-B0-medium-r01-a01",
+        "split": "validation",
+        "category": "medium",
+        "nominal_window_s": 6,
+        "source_observations": 179,
+        "complete_groups": 29,
+        "classifier_rows": 28,
+        "closure_excluded_groups": 1,
+        "incomplete_tail_observations": 5,
+        "tail_sequence_ids": [
+          174,
+          175,
+          176,
+          177,
+          178
+        ],
+        "tail_duration_ns": 4992520535,
+        "source_coverage_ns": 178660024582
+      },
+      "sourcePositiveEligibleGroups": 2,
+      "sourceOperationalOpportunityGroups": 3,
+      "firstSourceOpportunitySeconds": 5.174490542,
+      "availableOperationalDecisionOpportunities": 18,
+      "staleAttackWindowFalsePositives": 9,
+      "serviceDelivery": {
+        "queued": 28,
+        "accepted": 28,
+        "unscheduled_at_horizon": 1
+      },
+      "acceptanceRatios": {
+        "acceptedPerCompleted": 0.9655172413793104,
+        "acceptedPerSelected": 1.0,
+        "acceptedPerQueued": 1.0
+      },
+      "realizedConfiguredLoss": 0.0,
+      "realizedSelectionToReleaseSeconds": {
+        "n": 28,
+        "min": 0.341554069,
+        "median": 0.495673256,
+        "mean": 0.4971203412857143,
+        "max": 0.721090129,
+        "p95": 0.660616186
+      },
+      "confirmedPublicationIntervalsSeconds": {
+        "n": 27,
+        "min": 5.794565748,
+        "median": 5.987934542,
+        "mean": 6.006016422037037,
+        "max": 6.344513197,
+        "p95": 6.332345357
+      },
+      "observerIntervalsSeconds": {
+        "n": 176,
+        "min": 0.72132649,
+        "median": 1.0004033475,
+        "mean": 1.0010084317954546,
+        "max": 1.241629666,
+        "p95": 1.083174014
+      },
+      "achievedDecisionsPerMeasuredSecond": 0.9277777777777778,
+      "evaluation": {
+        "runId": "syncpilot-v1-B0-medium-r01-a01",
+        "mode": "attack",
+        "config": {
+          "duration": 180.0,
+          "sample_interval": 1.0,
+          "update_interval": 6.0,
+          "read_interval": 1.0,
+          "delay": 0.0,
+          "loss": 0.0,
+          "seed": 62310,
+          "run_id": "syncpilot-v1-B0-medium-r01-a01",
+          "ditto": true,
+          "service_window_observations": 6
+        },
+        "modelSha256": "5581d323b33c6a5fe6bc10cc012496118a1d412c31037dee8a5b1a41d8b71d01",
+        "currentState": {
+          "TN": 143,
+          "FP": 9,
+          "FN": 12,
+          "TP": 3,
+          "precision": 0.25,
+          "recall": 0.2,
+          "F1": 0.2222222222222222,
+          "FPR": 0.05921052631578947
+        },
+        "sourceWindow": {
+          "TN": 149,
+          "FP": 0,
+          "FN": 0,
+          "TP": 12,
+          "precision": 1.0,
+          "recall": 1.0,
+          "F1": 1.0,
+          "FPR": 0.0
+        },
+        "sourceWindowExcludedClosureDecisions": 6,
+        "attackEvent": {
+          "totalAttackEvents": 1,
+          "detectedAttackEvents": 1,
+          "sourceCovered": true,
+          "availableAttributableDecisions": 18,
+          "outcome": "active",
+          "firstDetectionSeconds": 12.267119765,
+          "firstDetectionDecisionEndMonotonicNs": 65808575198896,
+          "firstDetectionAggregateId": "syncpilot-v1-B0-medium-r01-a01:service_A:w6:8",
+          "sourceFeatureReadyOpportunitySeconds": 5.174490542,
+          "missReason": null,
+          "horizonEndMonotonicNs": 65856308079131,
+          "completedAggregateHorizonComplete": true
+        },
+        "classificationEligibleAttackEvent": {
+          "totalAttackEvents": 1,
+          "detectedAttackEvents": 1,
+          "sourceCovered": true,
+          "availableAttributableDecisions": 12,
+          "outcome": "active",
+          "firstDetectionSeconds": 12.267119765,
+          "firstDetectionDecisionEndMonotonicNs": 65808575198896,
+          "firstDetectionAggregateId": "syncpilot-v1-B0-medium-r01-a01:service_A:w6:8",
+          "sourceFeatureReadyOpportunitySeconds": 5.174490542,
+          "missReason": null,
+          "horizonEndMonotonicNs": 65856308079131,
+          "completedAggregateHorizonComplete": true
+        },
+        "serviceReadAttempts": 177,
+        "decisions": 167,
+        "repeatedSnapshotDecisions": 139,
+        "availability": 0.943502824858757,
+        "unavailableReadOutcomes": {
+          "uninitialized": 10
+        },
+        "decisionAgeSeconds": {
+          "mean": 9.61675343521557,
+          "max": 12.501545936,
+          "p95": 12.301472101
+        },
+        "readAgeSeconds": {
+          "mean": 9.378901602107785,
+          "max": 12.199462784,
+          "p95": 11.974531799
+        },
+        "completedServiceAggregates": 29,
+        "sourceServiceObservations": 179,
+        "discardedIncompleteSourceObservations": 5,
+        "selectedServiceAggregates": 28,
+        "acceptedServiceAggregates": 28,
+        "serviceDelivery": {
+          "queued": 28,
+          "accepted": 28,
+          "unscheduled_at_horizon": 1
+        },
+        "acceptedPerCompletedAggregate": 0.9655172413793104,
+        "acceptedPerSelectedAggregate": 1.0,
+        "realizedConfiguredLoss": 0.0,
+        "acceptedServicePayloadBytes": 46958,
+        "acceptedAllStreamPayloadBytes": 225203,
+        "payloadMetric": "Accepted JSON payload volume; not total network bandwidth",
+        "elapsedSeconds": 180.245064277,
+        "timing": "Actual live NDT detection latency uses decision completion; source-feature-ready opportunity is a separate offline lower-stage timestamp"
+      },
+      "legitimateHTTP": {
+        "outcomes": {
+          "ok": 650
+        },
+        "statusCodes": {
+          "200": 650
+        },
+        "elapsedSeconds": {
+          "n": 650,
+          "min": 0.001736962,
+          "median": 0.004253657,
+          "mean": 0.0056228096092307694,
+          "max": 0.122398251,
+          "p95": 0.009727528
+        }
+      },
+      "resources": {
+        "samples": 198,
+        "minimumAvailableMemoryBytes": 883830784,
+        "minimumFreeDiskBytes": 40811208704,
+        "maximumSwapUsedBytes": 1719996416,
+        "cpuActivePercent": 56.04209681119523,
+        "swapInPages": 9,
+        "swapOutPages": 8
+      },
+      "knownClosureExceptions": {
+        "BrokenPipeError": 6,
+        "ConnectionResetError": 0,
+        "tracebacks": 6
+      },
+      "measuredSeconds": 180,
+      "wallClockSeconds": 197.49984471,
+      "overheadSeconds": 17.49984470999999,
+      "topology": {
+        "clients": [
+          {
+            "name": "iot1",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.11/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "iot2",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.12/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "iot3",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.13/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "iot4",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.14/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "atk",
+            "role": "attacker_reserved",
+            "subset": "A",
+            "ip": "10.10.1.200/24",
+            "default_route": "10.10.1.1"
+          }
+        ],
+        "gateway": {
+          "name": "gw",
+          "role": "router",
+          "subset": "A",
+          "interfaces": [
+            {
+              "name": "gw-eth0",
+              "ip": "10.10.1.1/24"
+            },
+            {
+              "name": "gw-eth1",
+              "ip": "10.10.2.1/24"
+            }
+          ]
+        },
+        "victim": {
+          "name": "victim",
+          "role": "application_server",
+          "subset": "A",
+          "ip": "10.10.2.10/24",
+          "default_route": "10.10.2.1"
+        },
+        "switches": [
+          {
+            "name": "s1",
+            "role": "access_switch"
+          },
+          {
+            "name": "s2",
+            "role": "server_segment_switch"
+          }
+        ],
+        "links": [
+          {
+            "a": "iot1",
+            "b": "s1"
+          },
+          {
+            "a": "iot2",
+            "b": "s1"
+          },
+          {
+            "a": "iot3",
+            "b": "s1"
+          },
+          {
+            "a": "iot4",
+            "b": "s1"
+          },
+          {
+            "a": "atk",
+            "b": "s1"
+          },
+          {
+            "a": "gw",
+            "a_interface": "gw-eth0",
+            "b": "s1"
+          },
+          {
+            "a": "gw",
+            "a_interface": "gw-eth1",
+            "b": "s2"
+          },
+          {
+            "a": "victim",
+            "b": "s2"
+          }
+        ]
+      },
+      "horizonComplete": true,
+      "mainStatisticsExcluded": true
+    },
+    {
+      "trialId": "syncpilot-v1-B0-slow-r02",
+      "category": "slow",
+      "conditionId": "B0",
+      "planned": {
+        "trialId": "syncpilot-v1-B0-slow-r02",
+        "purpose": "technical-pilot-only",
+        "category": "slow",
+        "repetition": 2,
+        "phaseFraction": 0.625,
+        "seed": 62120,
+        "measuredDurationSeconds": 180,
+        "sourceIntervalSeconds": 1,
+        "observerIntervalSeconds": 1,
+        "horizonSeconds": 60,
+        "headerIntervalSeconds": 2,
+        "conditionId": "B0",
+        "intervalSeconds": 6,
+        "delaySeconds": 0,
+        "loss": 0,
+        "mode": "legitimate-slow",
+        "connections": 4,
+        "holdSeconds": 15,
+        "plannedOnsetOffsetSeconds": 51.75,
+        "fullOrder": 69,
+        "templateMainTrialId": "syncmain-v1-B0-slow-r02",
+        "pilotOrder": 3
+      },
+      "phase": {
+        "originMonotonicNs": 65943943645852,
+        "plannedOnsetMonotonicNs": 65995693645852,
+        "actualOnsetMonotonicNs": 65995859986303,
+        "actualClosureMonotonicNs": 66010864740037,
+        "plannedPhaseFraction": 0.625,
+        "actualPhaseFraction": 0.6527234085,
+        "onsetLatenessSeconds": 0.166340451,
+        "onsetPlanningAllowanceExceeded": false,
+        "plannedPhaseBin": 2,
+        "actualPhaseBin": 2,
+        "partiallyRealizedWorkload": false,
+        "secondsSincePreviousActualServiceSelection": 3.901544916,
+        "secondsUntilNextActualServiceSelection": 2.085751084
+      },
+      "schedulerOriginMonotonicNs": 65943943645852,
+      "topologyToMeasurementStartSeconds": 1.218129656,
+      "sourceCounts": {
+        "iot1": 179,
+        "iot2": 179,
+        "iot3": 179,
+        "iot4": 179,
+        "gw": 179,
+        "service_A": 179
+      },
+      "independentAggregateComparisons": 29,
+      "tail": {
+        "trial_id": "syncpilot-v1-B0-slow-r02-a01",
+        "split": "validation",
+        "category": "slow",
+        "nominal_window_s": 6,
+        "source_observations": 179,
+        "complete_groups": 29,
+        "classifier_rows": 29,
+        "closure_excluded_groups": 0,
+        "incomplete_tail_observations": 5,
+        "tail_sequence_ids": [
+          174,
+          175,
+          176,
+          177,
+          178
+        ],
+        "tail_duration_ns": 4936106352,
+        "source_coverage_ns": 178518714075
+      },
+      "sourcePositiveEligibleGroups": 0,
+      "sourceOperationalOpportunityGroups": 0,
+      "firstSourceOpportunitySeconds": null,
+      "availableOperationalDecisionOpportunities": 0,
+      "staleAttackWindowFalsePositives": 0,
+      "serviceDelivery": {
+        "queued": 28,
+        "accepted": 28,
+        "unscheduled_at_horizon": 1
+      },
+      "acceptanceRatios": {
+        "acceptedPerCompleted": 0.9655172413793104,
+        "acceptedPerSelected": 1.0,
+        "acceptedPerQueued": 1.0
+      },
+      "realizedConfiguredLoss": 0.0,
+      "realizedSelectionToReleaseSeconds": {
+        "n": 28,
+        "min": 0.328245735,
+        "median": 0.391121708,
+        "mean": 0.41187681792857145,
+        "max": 0.609425617,
+        "p95": 0.548200566
+      },
+      "confirmedPublicationIntervalsSeconds": {
+        "n": 27,
+        "min": 5.899610319,
+        "median": 5.999236433,
+        "mean": 6.007032747740741,
+        "max": 6.170883334,
+        "p95": 6.127044684
+      },
+      "observerIntervalsSeconds": {
+        "n": 176,
+        "min": 0.725124731,
+        "median": 0.999241351,
+        "mean": 1.000258005375,
+        "max": 1.2699347,
+        "p95": 1.080853968
+      },
+      "achievedDecisionsPerMeasuredSecond": 0.9277777777777778,
+      "evaluation": {
+        "runId": "syncpilot-v1-B0-slow-r02-a01",
+        "mode": "legitimate-slow",
+        "config": {
+          "duration": 180.0,
+          "sample_interval": 1.0,
+          "update_interval": 6.0,
+          "read_interval": 1.0,
+          "delay": 0.0,
+          "loss": 0.0,
+          "seed": 62120,
+          "run_id": "syncpilot-v1-B0-slow-r02-a01",
+          "ditto": true,
+          "service_window_observations": 6
+        },
+        "modelSha256": "5581d323b33c6a5fe6bc10cc012496118a1d412c31037dee8a5b1a41d8b71d01",
+        "currentState": {
+          "TN": 167,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0,
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "FPR": 0.0
+        },
+        "sourceWindow": {
+          "TN": 167,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0,
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "FPR": 0.0
+        },
+        "sourceWindowExcludedClosureDecisions": 0,
+        "attackEvent": {
+          "outcome": "not_applicable",
+          "totalAttackEvents": 0,
+          "detectedAttackEvents": 0,
+          "firstDetectionSeconds": null
+        },
+        "classificationEligibleAttackEvent": {
+          "outcome": "not_applicable",
+          "totalAttackEvents": 0,
+          "detectedAttackEvents": 0,
+          "firstDetectionSeconds": null
+        },
+        "serviceReadAttempts": 177,
+        "decisions": 167,
+        "repeatedSnapshotDecisions": 139,
+        "availability": 0.943502824858757,
+        "unavailableReadOutcomes": {
+          "uninitialized": 9,
+          "outside_measurement": 1
+        },
+        "decisionAgeSeconds": {
+          "mean": 9.444307269449101,
+          "max": 12.335757184,
+          "p95": 12.004477077
+        },
+        "readAgeSeconds": {
+          "mean": 9.221610924431138,
+          "max": 11.898608371,
+          "p95": 11.752841041
+        },
+        "completedServiceAggregates": 29,
+        "sourceServiceObservations": 179,
+        "discardedIncompleteSourceObservations": 5,
+        "selectedServiceAggregates": 28,
+        "acceptedServiceAggregates": 28,
+        "serviceDelivery": {
+          "queued": 28,
+          "accepted": 28,
+          "unscheduled_at_horizon": 1
+        },
+        "acceptedPerCompletedAggregate": 0.9655172413793104,
+        "acceptedPerSelectedAggregate": 1.0,
+        "realizedConfiguredLoss": 0.0,
+        "acceptedServicePayloadBytes": 46847,
+        "acceptedAllStreamPayloadBytes": 224617,
+        "payloadMetric": "Accepted JSON payload volume; not total network bandwidth",
+        "elapsedSeconds": 180.358608489,
+        "timing": "Actual live NDT detection latency uses decision completion; source-feature-ready opportunity is a separate offline lower-stage timestamp"
+      },
+      "legitimateHTTP": {
+        "outcomes": {
+          "ok": 646
+        },
+        "statusCodes": {
+          "200": 646
+        },
+        "elapsedSeconds": {
+          "n": 646,
+          "min": 0.001798374,
+          "median": 0.004172884,
+          "mean": 0.006791237815789474,
+          "max": 0.260851378,
+          "p95": 0.01044594
+        }
+      },
+      "resources": {
+        "samples": 198,
+        "minimumAvailableMemoryBytes": 878231552,
+        "minimumFreeDiskBytes": 40804012032,
+        "maximumSwapUsedBytes": 1720147968,
+        "cpuActivePercent": 58.182451253481894,
+        "swapInPages": 37,
+        "swapOutPages": 27
+      },
+      "knownClosureExceptions": {
+        "BrokenPipeError": 0,
+        "ConnectionResetError": 0,
+        "tracebacks": 0
+      },
+      "measuredSeconds": 180,
+      "wallClockSeconds": 196.778459343,
+      "overheadSeconds": 16.77845934300001,
+      "topology": {
+        "clients": [
+          {
+            "name": "iot1",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.11/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "iot2",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.12/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "iot3",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.13/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "iot4",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.14/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "atk",
+            "role": "attacker_reserved",
+            "subset": "A",
+            "ip": "10.10.1.200/24",
+            "default_route": "10.10.1.1"
+          }
+        ],
+        "gateway": {
+          "name": "gw",
+          "role": "router",
+          "subset": "A",
+          "interfaces": [
+            {
+              "name": "gw-eth0",
+              "ip": "10.10.1.1/24"
+            },
+            {
+              "name": "gw-eth1",
+              "ip": "10.10.2.1/24"
+            }
+          ]
+        },
+        "victim": {
+          "name": "victim",
+          "role": "application_server",
+          "subset": "A",
+          "ip": "10.10.2.10/24",
+          "default_route": "10.10.2.1"
+        },
+        "switches": [
+          {
+            "name": "s1",
+            "role": "access_switch"
+          },
+          {
+            "name": "s2",
+            "role": "server_segment_switch"
+          }
+        ],
+        "links": [
+          {
+            "a": "iot1",
+            "b": "s1"
+          },
+          {
+            "a": "iot2",
+            "b": "s1"
+          },
+          {
+            "a": "iot3",
+            "b": "s1"
+          },
+          {
+            "a": "iot4",
+            "b": "s1"
+          },
+          {
+            "a": "atk",
+            "b": "s1"
+          },
+          {
+            "a": "gw",
+            "a_interface": "gw-eth0",
+            "b": "s1"
+          },
+          {
+            "a": "gw",
+            "a_interface": "gw-eth1",
+            "b": "s2"
+          },
+          {
+            "a": "victim",
+            "b": "s2"
+          }
+        ]
+      },
+      "horizonComplete": true,
+      "mainStatisticsExcluded": true
+    },
+    {
+      "trialId": "syncpilot-v1-I24-medium-r02",
+      "category": "medium",
+      "conditionId": "I24",
+      "planned": {
+        "trialId": "syncpilot-v1-I24-medium-r02",
+        "purpose": "technical-pilot-only",
+        "category": "medium",
+        "repetition": 2,
+        "phaseFraction": 0.625,
+        "seed": 62320,
+        "measuredDurationSeconds": 180,
+        "sourceIntervalSeconds": 1,
+        "observerIntervalSeconds": 1,
+        "horizonSeconds": 60,
+        "headerIntervalSeconds": 2,
+        "conditionId": "I24",
+        "intervalSeconds": 24,
+        "delaySeconds": 0,
+        "loss": 0,
+        "mode": "attack",
+        "connections": 6,
+        "holdSeconds": 15,
+        "plannedOnsetOffsetSeconds": 63.0,
+        "fullOrder": 64,
+        "templateMainTrialId": "syncmain-v1-I24-medium-r02",
+        "pilotOrder": 4
+      },
+      "phase": {
+        "originMonotonicNs": 66141684897511,
+        "plannedOnsetMonotonicNs": 66204684897511,
+        "actualOnsetMonotonicNs": 66204826283356,
+        "actualClosureMonotonicNs": 66219829244457,
+        "plannedPhaseFraction": 0.625,
+        "actualPhaseFraction": 0.630891076875,
+        "onsetLatenessSeconds": 0.141385845,
+        "onsetPlanningAllowanceExceeded": false,
+        "plannedPhaseBin": 2,
+        "actualPhaseBin": 2,
+        "partiallyRealizedWorkload": false,
+        "secondsSincePreviousActualServiceSelection": 15.133687816,
+        "secondsUntilNextActualServiceSelection": 8.876697685
+      },
+      "schedulerOriginMonotonicNs": 66141684897511,
+      "topologyToMeasurementStartSeconds": 1.121463627,
+      "sourceCounts": {
+        "iot1": 179,
+        "iot2": 179,
+        "iot3": 179,
+        "iot4": 179,
+        "gw": 179,
+        "service_A": 179
+      },
+      "independentAggregateComparisons": 29,
+      "tail": {
+        "trial_id": "syncpilot-v1-I24-medium-r02-a01",
+        "split": "validation",
+        "category": "medium",
+        "nominal_window_s": 6,
+        "source_observations": 179,
+        "complete_groups": 29,
+        "classifier_rows": 28,
+        "closure_excluded_groups": 1,
+        "incomplete_tail_observations": 5,
+        "tail_sequence_ids": [
+          174,
+          175,
+          176,
+          177,
+          178
+        ],
+        "tail_duration_ns": 5002814568,
+        "source_coverage_ns": 178666686406
+      },
+      "sourcePositiveEligibleGroups": 3,
+      "sourceOperationalOpportunityGroups": 3,
+      "firstSourceOpportunitySeconds": 2.912146686,
+      "availableOperationalDecisionOpportunities": 24,
+      "staleAttackWindowFalsePositives": 18,
+      "serviceDelivery": {
+        "scheduling_superseded": 21,
+        "queued": 7,
+        "accepted": 7,
+        "unscheduled_at_horizon": 1
+      },
+      "acceptanceRatios": {
+        "acceptedPerCompleted": 0.2413793103448276,
+        "acceptedPerSelected": 1.0,
+        "acceptedPerQueued": 1.0
+      },
+      "realizedConfiguredLoss": 0.0,
+      "realizedSelectionToReleaseSeconds": {
+        "n": 7,
+        "min": 0.34462352,
+        "median": 0.365328344,
+        "mean": 0.3966114242857143,
+        "max": 0.498412377,
+        "p95": 0.498412377
+      },
+      "confirmedPublicationIntervalsSeconds": {
+        "n": 6,
+        "min": 23.832383289,
+        "median": 23.996681700499998,
+        "mean": 23.977301774833332,
+        "max": 24.096422203,
+        "p95": 24.096422203
+      },
+      "observerIntervalsSeconds": {
+        "n": 177,
+        "min": 0.876674815,
+        "median": 0.999898039,
+        "mean": 1.0005751081412428,
+        "max": 1.174059326,
+        "p95": 1.034550754
+      },
+      "achievedDecisionsPerMeasuredSecond": 0.8666666666666667,
+      "evaluation": {
+        "runId": "syncpilot-v1-I24-medium-r02-a01",
+        "mode": "attack",
+        "config": {
+          "duration": 180.0,
+          "sample_interval": 1.0,
+          "update_interval": 24.0,
+          "read_interval": 1.0,
+          "delay": 0.0,
+          "loss": 0.0,
+          "seed": 62320,
+          "run_id": "syncpilot-v1-I24-medium-r02-a01",
+          "ditto": true,
+          "service_window_observations": 6
+        },
+        "modelSha256": "5581d323b33c6a5fe6bc10cc012496118a1d412c31037dee8a5b1a41d8b71d01",
+        "currentState": {
+          "TN": 123,
+          "FP": 18,
+          "FN": 9,
+          "TP": 6,
+          "precision": 0.25,
+          "recall": 0.4,
+          "F1": 0.3076923076923077,
+          "FPR": 0.1276595744680851
+        },
+        "sourceWindow": {
+          "TN": 132,
+          "FP": 0,
+          "FN": 0,
+          "TP": 24,
+          "precision": 1.0,
+          "recall": 1.0,
+          "F1": 1.0,
+          "FPR": 0.0
+        },
+        "sourceWindowExcludedClosureDecisions": 0,
+        "attackEvent": {
+          "totalAttackEvents": 1,
+          "detectedAttackEvents": 1,
+          "sourceCovered": true,
+          "availableAttributableDecisions": 24,
+          "outcome": "active",
+          "firstDetectionSeconds": 9.644248973,
+          "firstDetectionDecisionEndMonotonicNs": 66214470532329,
+          "firstDetectionAggregateId": "syncpilot-v1-I24-medium-r02-a01:service_A:w6:10",
+          "sourceFeatureReadyOpportunitySeconds": 2.912146686,
+          "missReason": null,
+          "horizonEndMonotonicNs": 66264826283356,
+          "completedAggregateHorizonComplete": true
+        },
+        "classificationEligibleAttackEvent": {
+          "totalAttackEvents": 1,
+          "detectedAttackEvents": 1,
+          "sourceCovered": true,
+          "availableAttributableDecisions": 24,
+          "outcome": "active",
+          "firstDetectionSeconds": 9.644248973,
+          "firstDetectionDecisionEndMonotonicNs": 66214470532329,
+          "firstDetectionAggregateId": "syncpilot-v1-I24-medium-r02-a01:service_A:w6:10",
+          "sourceFeatureReadyOpportunitySeconds": 2.912146686,
+          "missReason": null,
+          "horizonEndMonotonicNs": 66264826283356,
+          "completedAggregateHorizonComplete": true
+        },
+        "serviceReadAttempts": 178,
+        "decisions": 156,
+        "repeatedSnapshotDecisions": 149,
+        "availability": 0.8764044943820225,
+        "unavailableReadOutcomes": {
+          "uninitialized": 22
+        },
+        "decisionAgeSeconds": {
+          "mean": 17.79774452878846,
+          "max": 29.798541782,
+          "p95": 28.775027709
+        },
+        "readAgeSeconds": {
+          "mean": 17.588699415698716,
+          "max": 29.579653681,
+          "p95": 28.577891613
+        },
+        "completedServiceAggregates": 29,
+        "sourceServiceObservations": 179,
+        "discardedIncompleteSourceObservations": 5,
+        "selectedServiceAggregates": 7,
+        "acceptedServiceAggregates": 7,
+        "serviceDelivery": {
+          "scheduling_superseded": 21,
+          "queued": 7,
+          "accepted": 7,
+          "unscheduled_at_horizon": 1
+        },
+        "acceptedPerCompletedAggregate": 0.2413793103448276,
+        "acceptedPerSelectedAggregate": 1.0,
+        "realizedConfiguredLoss": 0.0,
+        "acceptedServicePayloadBytes": 11761,
+        "acceptedAllStreamPayloadBytes": 54932,
+        "payloadMetric": "Accepted JSON payload volume; not total network bandwidth",
+        "elapsedSeconds": 180.228908718,
+        "timing": "Actual live NDT detection latency uses decision completion; source-feature-ready opportunity is a separate offline lower-stage timestamp"
+      },
+      "legitimateHTTP": {
+        "outcomes": {
+          "ok": 652
+        },
+        "statusCodes": {
+          "200": 652
+        },
+        "elapsedSeconds": {
+          "n": 652,
+          "min": 0.001601305,
+          "median": 0.0041235675,
+          "mean": 0.005997192440184049,
+          "max": 0.209978236,
+          "p95": 0.00871245
+        }
+      },
+      "resources": {
+        "samples": 198,
+        "minimumAvailableMemoryBytes": 856862720,
+        "minimumFreeDiskBytes": 40798093312,
+        "maximumSwapUsedBytes": 1720201216,
+        "cpuActivePercent": 51.625416123896365,
+        "swapInPages": 24,
+        "swapOutPages": 19
+      },
+      "knownClosureExceptions": {
+        "BrokenPipeError": 6,
+        "ConnectionResetError": 0,
+        "tracebacks": 6
+      },
+      "measuredSeconds": 180,
+      "wallClockSeconds": 197.630058167,
+      "overheadSeconds": 17.630058166999987,
+      "topology": {
+        "clients": [
+          {
+            "name": "iot1",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.11/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "iot2",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.12/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "iot3",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.13/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "iot4",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.14/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "atk",
+            "role": "attacker_reserved",
+            "subset": "A",
+            "ip": "10.10.1.200/24",
+            "default_route": "10.10.1.1"
+          }
+        ],
+        "gateway": {
+          "name": "gw",
+          "role": "router",
+          "subset": "A",
+          "interfaces": [
+            {
+              "name": "gw-eth0",
+              "ip": "10.10.1.1/24"
+            },
+            {
+              "name": "gw-eth1",
+              "ip": "10.10.2.1/24"
+            }
+          ]
+        },
+        "victim": {
+          "name": "victim",
+          "role": "application_server",
+          "subset": "A",
+          "ip": "10.10.2.10/24",
+          "default_route": "10.10.2.1"
+        },
+        "switches": [
+          {
+            "name": "s1",
+            "role": "access_switch"
+          },
+          {
+            "name": "s2",
+            "role": "server_segment_switch"
+          }
+        ],
+        "links": [
+          {
+            "a": "iot1",
+            "b": "s1"
+          },
+          {
+            "a": "iot2",
+            "b": "s1"
+          },
+          {
+            "a": "iot3",
+            "b": "s1"
+          },
+          {
+            "a": "iot4",
+            "b": "s1"
+          },
+          {
+            "a": "atk",
+            "b": "s1"
+          },
+          {
+            "a": "gw",
+            "a_interface": "gw-eth0",
+            "b": "s1"
+          },
+          {
+            "a": "gw",
+            "a_interface": "gw-eth1",
+            "b": "s2"
+          },
+          {
+            "a": "victim",
+            "b": "s2"
+          }
+        ]
+      },
+      "horizonComplete": true,
+      "mainStatisticsExcluded": true
+    },
+    {
+      "trialId": "syncpilot-v1-L30-medium-r04",
+      "category": "medium",
+      "conditionId": "L30",
+      "planned": {
+        "trialId": "syncpilot-v1-L30-medium-r04",
+        "purpose": "technical-pilot-only",
+        "category": "medium",
+        "repetition": 4,
+        "phaseFraction": 0.875,
+        "seed": 62340,
+        "measuredDurationSeconds": 180,
+        "sourceIntervalSeconds": 1,
+        "observerIntervalSeconds": 1,
+        "horizonSeconds": 60,
+        "headerIntervalSeconds": 2,
+        "conditionId": "L30",
+        "intervalSeconds": 6,
+        "delaySeconds": 0,
+        "loss": 0.3,
+        "mode": "attack",
+        "connections": 6,
+        "holdSeconds": 15,
+        "plannedOnsetOffsetSeconds": 53.25,
+        "fullOrder": 161,
+        "templateMainTrialId": "syncmain-v1-L30-medium-r04",
+        "pilotOrder": 5
+      },
+      "phase": {
+        "originMonotonicNs": 66338860121931,
+        "plannedOnsetMonotonicNs": 66392110121931,
+        "actualOnsetMonotonicNs": 66392264830398,
+        "actualClosureMonotonicNs": 66407271616981,
+        "plannedPhaseFraction": 0.875,
+        "actualPhaseFraction": 0.9007847445,
+        "onsetLatenessSeconds": 0.154708467,
+        "onsetPlanningAllowanceExceeded": false,
+        "plannedPhaseBin": 3,
+        "actualPhaseBin": 3,
+        "partiallyRealizedWorkload": false,
+        "secondsSincePreviousActualServiceSelection": 5.391126791,
+        "secondsUntilNextActualServiceSelection": 0.60635623
+      },
+      "schedulerOriginMonotonicNs": 66338860121931,
+      "topologyToMeasurementStartSeconds": 0.986161973,
+      "sourceCounts": {
+        "iot1": 179,
+        "iot2": 179,
+        "iot3": 179,
+        "iot4": 179,
+        "gw": 179,
+        "service_A": 179
+      },
+      "independentAggregateComparisons": 29,
+      "tail": {
+        "trial_id": "syncpilot-v1-L30-medium-r04-a01",
+        "split": "validation",
+        "category": "medium",
+        "nominal_window_s": 6,
+        "source_observations": 179,
+        "complete_groups": 29,
+        "classifier_rows": 28,
+        "closure_excluded_groups": 1,
+        "incomplete_tail_observations": 5,
+        "tail_sequence_ids": [
+          174,
+          175,
+          176,
+          177,
+          178
+        ],
+        "tail_duration_ns": 4985053513,
+        "source_coverage_ns": 178608506479
+      },
+      "sourcePositiveEligibleGroups": 3,
+      "sourceOperationalOpportunityGroups": 4,
+      "firstSourceOpportunitySeconds": 0.680380943,
+      "availableOperationalDecisionOpportunities": 18,
+      "staleAttackWindowFalsePositives": 10,
+      "serviceDelivery": {
+        "queued": 15,
+        "accepted": 15,
+        "configured_drop": 13,
+        "unscheduled_at_horizon": 1
+      },
+      "acceptanceRatios": {
+        "acceptedPerCompleted": 0.5172413793103449,
+        "acceptedPerSelected": 0.5357142857142857,
+        "acceptedPerQueued": 1.0
+      },
+      "realizedConfiguredLoss": 0.4642857142857143,
+      "realizedSelectionToReleaseSeconds": {
+        "n": 15,
+        "min": 0.281747649,
+        "median": 0.389013255,
+        "mean": 0.4103662750666667,
+        "max": 0.729192605,
+        "p95": 0.729192605
+      },
+      "confirmedPublicationIntervalsSeconds": {
+        "n": 14,
+        "min": 5.877049148,
+        "median": 11.7785805415,
+        "mean": 11.571832091928572,
+        "max": 23.944319297,
+        "p95": 23.944319297
+      },
+      "observerIntervalsSeconds": {
+        "n": 176,
+        "min": 0.76815594,
+        "median": 1.001340941,
+        "mean": 1.000390237778409,
+        "max": 1.234191777,
+        "p95": 1.111990779
+      },
+      "achievedDecisionsPerMeasuredSecond": 0.9277777777777778,
+      "evaluation": {
+        "runId": "syncpilot-v1-L30-medium-r04-a01",
+        "mode": "attack",
+        "config": {
+          "duration": 180.0,
+          "sample_interval": 1.0,
+          "update_interval": 6.0,
+          "read_interval": 1.0,
+          "delay": 0.0,
+          "loss": 0.3,
+          "seed": 62340,
+          "run_id": "syncpilot-v1-L30-medium-r04-a01",
+          "ditto": true,
+          "service_window_observations": 6
+        },
+        "modelSha256": "5581d323b33c6a5fe6bc10cc012496118a1d412c31037dee8a5b1a41d8b71d01",
+        "currentState": {
+          "TN": 142,
+          "FP": 10,
+          "FN": 13,
+          "TP": 2,
+          "precision": 0.16666666666666666,
+          "recall": 0.13333333333333333,
+          "F1": 0.14814814814814814,
+          "FPR": 0.06578947368421052
+        },
+        "sourceWindow": {
+          "TN": 149,
+          "FP": 0,
+          "FN": 0,
+          "TP": 12,
+          "precision": 1.0,
+          "recall": 1.0,
+          "F1": 1.0,
+          "FPR": 0.0
+        },
+        "sourceWindowExcludedClosureDecisions": 6,
+        "attackEvent": {
+          "totalAttackEvents": 1,
+          "detectedAttackEvents": 1,
+          "sourceCovered": true,
+          "availableAttributableDecisions": 18,
+          "outcome": "active",
+          "firstDetectionSeconds": 13.921976222,
+          "firstDetectionDecisionEndMonotonicNs": 66406186806620,
+          "firstDetectionAggregateId": "syncpilot-v1-L30-medium-r04-a01:service_A:w6:9",
+          "sourceFeatureReadyOpportunitySeconds": 6.714624126,
+          "missReason": null,
+          "horizonEndMonotonicNs": 66452264830398,
+          "completedAggregateHorizonComplete": true
+        },
+        "classificationEligibleAttackEvent": {
+          "totalAttackEvents": 1,
+          "detectedAttackEvents": 1,
+          "sourceCovered": true,
+          "availableAttributableDecisions": 12,
+          "outcome": "active",
+          "firstDetectionSeconds": 13.921976222,
+          "firstDetectionDecisionEndMonotonicNs": 66406186806620,
+          "firstDetectionAggregateId": "syncpilot-v1-L30-medium-r04-a01:service_A:w6:9",
+          "sourceFeatureReadyOpportunitySeconds": 6.714624126,
+          "missReason": null,
+          "horizonEndMonotonicNs": 66452264830398,
+          "completedAggregateHorizonComplete": true
+        },
+        "serviceReadAttempts": 177,
+        "decisions": 167,
+        "repeatedSnapshotDecisions": 152,
+        "availability": 0.943502824858757,
+        "unavailableReadOutcomes": {
+          "uninitialized": 10
+        },
+        "decisionAgeSeconds": {
+          "mean": 13.73763539920958,
+          "max": 30.243280453,
+          "p95": 24.283570948
+        },
+        "readAgeSeconds": {
+          "mean": 13.498610576538923,
+          "max": 29.893176274,
+          "p95": 23.977588199
+        },
+        "completedServiceAggregates": 29,
+        "sourceServiceObservations": 179,
+        "discardedIncompleteSourceObservations": 5,
+        "selectedServiceAggregates": 28,
+        "acceptedServiceAggregates": 15,
+        "serviceDelivery": {
+          "queued": 15,
+          "accepted": 15,
+          "configured_drop": 13,
+          "unscheduled_at_horizon": 1
+        },
+        "acceptedPerCompletedAggregate": 0.5172413793103449,
+        "acceptedPerSelectedAggregate": 0.5357142857142857,
+        "realizedConfiguredLoss": 0.4642857142857143,
+        "acceptedServicePayloadBytes": 25182,
+        "acceptedAllStreamPayloadBytes": 145681,
+        "payloadMetric": "Accepted JSON payload volume; not total network bandwidth",
+        "elapsedSeconds": 180.576067594,
+        "timing": "Actual live NDT detection latency uses decision completion; source-feature-ready opportunity is a separate offline lower-stage timestamp"
+      },
+      "legitimateHTTP": {
+        "outcomes": {
+          "ok": 652
+        },
+        "statusCodes": {
+          "200": 652
+        },
+        "elapsedSeconds": {
+          "n": 652,
+          "min": 0.001725704,
+          "median": 0.0044946045,
+          "mean": 0.005884953061349694,
+          "max": 0.127777391,
+          "p95": 0.010092821
+        }
+      },
+      "resources": {
+        "samples": 198,
+        "minimumAvailableMemoryBytes": 842551296,
+        "minimumFreeDiskBytes": 40791494656,
+        "maximumSwapUsedBytes": 1720369152,
+        "cpuActivePercent": 56.420796665122744,
+        "swapInPages": 18,
+        "swapOutPages": 58
+      },
+      "knownClosureExceptions": {
+        "BrokenPipeError": 6,
+        "ConnectionResetError": 0,
+        "tracebacks": 6
+      },
+      "measuredSeconds": 180,
+      "wallClockSeconds": 197.34784334,
+      "overheadSeconds": 17.347843339999997,
+      "topology": {
+        "clients": [
+          {
+            "name": "iot1",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.11/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "iot2",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.12/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "iot3",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.13/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "iot4",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.14/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "atk",
+            "role": "attacker_reserved",
+            "subset": "A",
+            "ip": "10.10.1.200/24",
+            "default_route": "10.10.1.1"
+          }
+        ],
+        "gateway": {
+          "name": "gw",
+          "role": "router",
+          "subset": "A",
+          "interfaces": [
+            {
+              "name": "gw-eth0",
+              "ip": "10.10.1.1/24"
+            },
+            {
+              "name": "gw-eth1",
+              "ip": "10.10.2.1/24"
+            }
+          ]
+        },
+        "victim": {
+          "name": "victim",
+          "role": "application_server",
+          "subset": "A",
+          "ip": "10.10.2.10/24",
+          "default_route": "10.10.2.1"
+        },
+        "switches": [
+          {
+            "name": "s1",
+            "role": "access_switch"
+          },
+          {
+            "name": "s2",
+            "role": "server_segment_switch"
+          }
+        ],
+        "links": [
+          {
+            "a": "iot1",
+            "b": "s1"
+          },
+          {
+            "a": "iot2",
+            "b": "s1"
+          },
+          {
+            "a": "iot3",
+            "b": "s1"
+          },
+          {
+            "a": "iot4",
+            "b": "s1"
+          },
+          {
+            "a": "atk",
+            "b": "s1"
+          },
+          {
+            "a": "gw",
+            "a_interface": "gw-eth0",
+            "b": "s1"
+          },
+          {
+            "a": "gw",
+            "a_interface": "gw-eth1",
+            "b": "s2"
+          },
+          {
+            "a": "victim",
+            "b": "s2"
+          }
+        ]
+      },
+      "horizonComplete": true,
+      "mainStatisticsExcluded": true
+    },
+    {
+      "trialId": "syncpilot-v1-D5-medium-r03",
+      "category": "medium",
+      "conditionId": "D5",
+      "planned": {
+        "trialId": "syncpilot-v1-D5-medium-r03",
+        "purpose": "technical-pilot-only",
+        "category": "medium",
+        "repetition": 3,
+        "phaseFraction": 0.375,
+        "seed": 62330,
+        "measuredDurationSeconds": 180,
+        "sourceIntervalSeconds": 1,
+        "observerIntervalSeconds": 1,
+        "horizonSeconds": 60,
+        "headerIntervalSeconds": 2,
+        "conditionId": "D5",
+        "intervalSeconds": 6,
+        "delaySeconds": 5,
+        "loss": 0,
+        "mode": "attack",
+        "connections": 6,
+        "holdSeconds": 15,
+        "plannedOnsetOffsetSeconds": 50.25,
+        "fullOrder": 102,
+        "templateMainTrialId": "syncmain-v1-D5-medium-r03",
+        "pilotOrder": 6
+      },
+      "phase": {
+        "originMonotonicNs": 66533598526770,
+        "plannedOnsetMonotonicNs": 66583848526770,
+        "actualOnsetMonotonicNs": 66583981151541,
+        "actualClosureMonotonicNs": 66598986631949,
+        "plannedPhaseFraction": 0.375,
+        "actualPhaseFraction": 0.3971041285,
+        "onsetLatenessSeconds": 0.132624771,
+        "onsetPlanningAllowanceExceeded": false,
+        "plannedPhaseBin": 1,
+        "actualPhaseBin": 1,
+        "partiallyRealizedWorkload": false,
+        "secondsSincePreviousActualServiceSelection": 2.373454062,
+        "secondsUntilNextActualServiceSelection": 3.627423201
+      },
+      "schedulerOriginMonotonicNs": 66533598526770,
+      "topologyToMeasurementStartSeconds": 1.116766065,
+      "sourceCounts": {
+        "iot1": 179,
+        "iot2": 179,
+        "iot3": 179,
+        "iot4": 179,
+        "gw": 179,
+        "service_A": 179
+      },
+      "independentAggregateComparisons": 29,
+      "tail": {
+        "trial_id": "syncpilot-v1-D5-medium-r03-a01",
+        "split": "validation",
+        "category": "medium",
+        "nominal_window_s": 6,
+        "source_observations": 179,
+        "complete_groups": 29,
+        "classifier_rows": 28,
+        "closure_excluded_groups": 1,
+        "incomplete_tail_observations": 5,
+        "tail_sequence_ids": [
+          174,
+          175,
+          176,
+          177,
+          178
+        ],
+        "tail_duration_ns": 5011902914,
+        "source_coverage_ns": 178514169958
+      },
+      "sourcePositiveEligibleGroups": 2,
+      "sourceOperationalOpportunityGroups": 3,
+      "firstSourceOpportunitySeconds": 3.67340997,
+      "availableOperationalDecisionOpportunities": 18,
+      "staleAttackWindowFalsePositives": 12,
+      "serviceDelivery": {
+        "queued": 28,
+        "accepted": 28,
+        "unscheduled_at_horizon": 1
+      },
+      "acceptanceRatios": {
+        "acceptedPerCompleted": 0.9655172413793104,
+        "acceptedPerSelected": 1.0,
+        "acceptedPerQueued": 1.0
+      },
+      "realizedConfiguredLoss": 0.0,
+      "realizedSelectionToReleaseSeconds": {
+        "n": 28,
+        "min": 5.330609935,
+        "median": 5.3569630305,
+        "mean": 5.375273445035714,
+        "max": 5.500547703,
+        "p95": 5.4550582
+      },
+      "confirmedPublicationIntervalsSeconds": {
+        "n": 27,
+        "min": 5.851311623,
+        "median": 5.992221584,
+        "mean": 5.996218579592592,
+        "max": 6.216295597,
+        "p95": 6.101040031
+      },
+      "observerIntervalsSeconds": {
+        "n": 176,
+        "min": 0.865037617,
+        "median": 1.002090578,
+        "mean": 0.9999765136306819,
+        "max": 1.141536066,
+        "p95": 1.061345951
+      },
+      "achievedDecisionsPerMeasuredSecond": 0.9055555555555556,
+      "evaluation": {
+        "runId": "syncpilot-v1-D5-medium-r03-a01",
+        "mode": "attack",
+        "config": {
+          "duration": 180.0,
+          "sample_interval": 1.0,
+          "update_interval": 6.0,
+          "read_interval": 1.0,
+          "delay": 5.0,
+          "loss": 0.0,
+          "seed": 62330,
+          "run_id": "syncpilot-v1-D5-medium-r03-a01",
+          "ditto": true,
+          "service_window_observations": 6
+        },
+        "modelSha256": "5581d323b33c6a5fe6bc10cc012496118a1d412c31037dee8a5b1a41d8b71d01",
+        "currentState": {
+          "TN": 136,
+          "FP": 12,
+          "FN": 15,
+          "TP": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "F1": 0.0,
+          "FPR": 0.08108108108108109
+        },
+        "sourceWindow": {
+          "TN": 145,
+          "FP": 0,
+          "FN": 0,
+          "TP": 12,
+          "precision": 1.0,
+          "recall": 1.0,
+          "F1": 1.0,
+          "FPR": 0.0
+        },
+        "sourceWindowExcludedClosureDecisions": 6,
+        "attackEvent": {
+          "totalAttackEvents": 1,
+          "detectedAttackEvents": 1,
+          "sourceCovered": true,
+          "availableAttributableDecisions": 18,
+          "outcome": "late",
+          "firstDetectionSeconds": 15.481903548,
+          "firstDetectionDecisionEndMonotonicNs": 66599463055089,
+          "firstDetectionAggregateId": "syncpilot-v1-D5-medium-r03-a01:service_A:w6:8",
+          "sourceFeatureReadyOpportunitySeconds": 3.67340997,
+          "missReason": null,
+          "horizonEndMonotonicNs": 66643981151541,
+          "completedAggregateHorizonComplete": true
+        },
+        "classificationEligibleAttackEvent": {
+          "totalAttackEvents": 1,
+          "detectedAttackEvents": 1,
+          "sourceCovered": true,
+          "availableAttributableDecisions": 12,
+          "outcome": "late",
+          "firstDetectionSeconds": 15.481903548,
+          "firstDetectionDecisionEndMonotonicNs": 66599463055089,
+          "firstDetectionAggregateId": "syncpilot-v1-D5-medium-r03-a01:service_A:w6:8",
+          "sourceFeatureReadyOpportunitySeconds": 3.67340997,
+          "missReason": null,
+          "horizonEndMonotonicNs": 66643981151541,
+          "completedAggregateHorizonComplete": true
+        },
+        "serviceReadAttempts": 177,
+        "decisions": 163,
+        "repeatedSnapshotDecisions": 135,
+        "availability": 0.9209039548022598,
+        "unavailableReadOutcomes": {
+          "uninitialized": 14
+        },
+        "decisionAgeSeconds": {
+          "mean": 14.313484131472393,
+          "max": 16.917719072,
+          "p95": 16.835786777
+        },
+        "readAgeSeconds": {
+          "mean": 14.102786200153375,
+          "max": 16.700194959,
+          "p95": 16.635238088
+        },
+        "completedServiceAggregates": 29,
+        "sourceServiceObservations": 179,
+        "discardedIncompleteSourceObservations": 5,
+        "selectedServiceAggregates": 28,
+        "acceptedServiceAggregates": 28,
+        "serviceDelivery": {
+          "queued": 28,
+          "accepted": 28,
+          "unscheduled_at_horizon": 1
+        },
+        "acceptedPerCompletedAggregate": 0.9655172413793104,
+        "acceptedPerSelectedAggregate": 1.0,
+        "realizedConfiguredLoss": 0.0,
+        "acceptedServicePayloadBytes": 46952,
+        "acceptedAllStreamPayloadBytes": 225218,
+        "payloadMetric": "Accepted JSON payload volume; not total network bandwidth",
+        "elapsedSeconds": 180.331186373,
+        "timing": "Actual live NDT detection latency uses decision completion; source-feature-ready opportunity is a separate offline lower-stage timestamp"
+      },
+      "legitimateHTTP": {
+        "outcomes": {
+          "ok": 650
+        },
+        "statusCodes": {
+          "200": 650
+        },
+        "elapsedSeconds": {
+          "n": 650,
+          "min": 0.001687198,
+          "median": 0.0040259455,
+          "mean": 0.006048646486153846,
+          "max": 0.21300277,
+          "p95": 0.009266992
+        }
+      },
+      "resources": {
+        "samples": 195,
+        "minimumAvailableMemoryBytes": 838070272,
+        "minimumFreeDiskBytes": 40784441344,
+        "maximumSwapUsedBytes": 1720647680,
+        "cpuActivePercent": 56.16474215409674,
+        "swapInPages": 24,
+        "swapOutPages": 143
+      },
+      "knownClosureExceptions": {
+        "BrokenPipeError": 6,
+        "ConnectionResetError": 0,
+        "tracebacks": 6
+      },
+      "measuredSeconds": 180,
+      "wallClockSeconds": 194.614557853,
+      "overheadSeconds": 14.614557853000008,
+      "topology": {
+        "clients": [
+          {
+            "name": "iot1",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.11/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "iot2",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.12/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "iot3",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.13/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "iot4",
+            "role": "iot_device",
+            "subset": "A",
+            "ip": "10.10.1.14/24",
+            "default_route": "10.10.1.1"
+          },
+          {
+            "name": "atk",
+            "role": "attacker_reserved",
+            "subset": "A",
+            "ip": "10.10.1.200/24",
+            "default_route": "10.10.1.1"
+          }
+        ],
+        "gateway": {
+          "name": "gw",
+          "role": "router",
+          "subset": "A",
+          "interfaces": [
+            {
+              "name": "gw-eth0",
+              "ip": "10.10.1.1/24"
+            },
+            {
+              "name": "gw-eth1",
+              "ip": "10.10.2.1/24"
+            }
+          ]
+        },
+        "victim": {
+          "name": "victim",
+          "role": "application_server",
+          "subset": "A",
+          "ip": "10.10.2.10/24",
+          "default_route": "10.10.2.1"
+        },
+        "switches": [
+          {
+            "name": "s1",
+            "role": "access_switch"
+          },
+          {
+            "name": "s2",
+            "role": "server_segment_switch"
+          }
+        ],
+        "links": [
+          {
+            "a": "iot1",
+            "b": "s1"
+          },
+          {
+            "a": "iot2",
+            "b": "s1"
+          },
+          {
+            "a": "iot3",
+            "b": "s1"
+          },
+          {
+            "a": "iot4",
+            "b": "s1"
+          },
+          {
+            "a": "atk",
+            "b": "s1"
+          },
+          {
+            "a": "gw",
+            "a_interface": "gw-eth0",
+            "b": "s1"
+          },
+          {
+            "a": "gw",
+            "a_interface": "gw-eth1",
+            "b": "s2"
+          },
+          {
+            "a": "victim",
+            "b": "s2"
+          }
+        ]
+      },
+      "horizonComplete": true,
+      "mainStatisticsExcluded": true
+    }
+  ],
+  "sourceAggregateComparisons": 174,
+  "allActualHorizonsComplete": true,
+  "meanWallSeconds": 197.40818624766666,
+  "totalPilotWallSeconds": 1184.449117486,
+  "runtimeEstimates": {
+    "full": {
+      "trials": 200,
+      "estimatedWallHours": 10.967121458203705,
+      "with20PercentReserveHours": 13.160545749844445
+    },
+    "fallback": {
+      "trials": 100,
+      "estimatedWallHours": 5.483560729101852,
+      "with20PercentReserveHours": 6.580272874922223
+    }
+  },
+  "recommendation": "full, provided a continuous 14-hour window is reserved",
+  "selectionBasis": "Runtime only; never detection outcomes",
+  "inputSha256": {
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/actual-phase.json": "7c4d93b93c3c1c116080fa649a6ed60d433f159d7d3310a794ed431fdb26617e",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/resource-before.json": "8d2ebf77e73c0f702cbb94f39151613677ca3213338b9ffda825744f27dcf721",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/resources.jsonl": "fdd3598f86d6a77494f3c9c1c7a55dab0a279e2bdfffcc8865264ac586b25763",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/evaluation.invalid.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/evaluation.json": "fefe152a4a0c9a2c90f1c484c80281ea1a703118131e8b5489d8da0ee05f7122",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/console.log": "eade57e0c1ac2deb929076bfdfbd3880003e37012eca7514118935f6db382422",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/pilot-result.json": "81a3365e0adff0836638074a4c336357c1779a6d9e827f51b716465b665c5e5c",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/evaluation-console.log": "db854b34aa2655f0fdb4c4722c28f96c21d1be41f3ea83f820ddfe6295295ed7",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/attempt.json": "225ee6335b6d2f44cb9500b70aeeaefd2266555073555b1c4b2987474d2a5df8",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/command.json": "7265b9864da534a7637229dbc687e66b789f680063231416605c4f96732df912",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/planned-timing.json": "e62e74ae5ae496710d60dfe7846b94ee53724af649bf0c663b642557d0cb5dc7",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/run/timing-origin.json": "d6c0e0eeb1bc5f8bb8de4eb46811bdc2f180a2e15c752b4d6080b8078e100d3d",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/run/dataset-trial.json": "ab4d04349ce1c991c4567109e1f4743aff525a73aca0a0b11ce4dcf9088b1d65",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/run/iot1-benign.jsonl": "c0ce030d108ab5fc9764a388d1f1e70938776a9277440f4f030736fc93fdb420",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/run/collector.jsonl": "adc8293fb7f68a10c549b44b95683702924fe171ef06fff7988e651c25e1cd44",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/run/service-aggregates.jsonl": "c02f1024e85f18c8714bfa80f6672699c1185c2a78744357edfb3b227efdea08",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/run/iot2-benign.jsonl": "e8e988b4f84b497c1c6aa6fda0c703dcd97c11c7c7f617bafde6fb492dca8f3f",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/run/twin-reads.jsonl": "dc1506609b5d902a31e960317dab4c141268008ffb622509bd00e2546d2056ed",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/run/iot3-benign.jsonl": "2713779eb90b94c0f30ba7285fdf82e4dca96b20a9f1d92119a50c37d572bf7e",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/run/runtime-manifest.json": "875afef46fa451f5a4e1450c82a9d05fdab7056af50c19a4700911acb50dbc56",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/run/http-status.json": "110bdf203ac536a20be540b89dff9b1b82bfeaf709cedbecdf58f901e7a6aeba",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/run/benign-server.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/run/iot4-benign.jsonl": "7f7bd2b844324b18922436425af2e8dd4735a0e653d3f954a497a1a76f370f86",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/run/delivery.jsonl": "e2a36647e8d5064b708d228cfc84bc02776d036be91cbfbb4216230b3719abba",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/run/integration-results.json": "6683b82e900dd4030a6ce913633e56a1a7a13877049d666733b6143124d69586",
+    "pilot-attempts/syncpilot-v1-B0-normal-r01/a01/run/integration-manifest.json": "d5bea1945c84655c42765201cd8327d4be5190ff3485bcfff1cdf8604e2212f8",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/workload-output.jsonl": "4e7625af6be734d842f340e63256b5f499b695e2ac7d04f6b7f0c7138aa08255",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/actual-phase.json": "d898914946a3e113b03138e5b99cd54baac24c52c30d31fd6329e624942293db",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/resource-before.json": "3920162676abdab40716b091522cb617d615c186b21c1faae43222c31870f769",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/resources.jsonl": "400be0d01924108eba66d1c7e5389e3191164fc705c84cde2f1b027fc44a1ae8",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/evaluation.invalid.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/evaluation.json": "227c8c59a9562887927a31398f6ef6b6d5ce96db0588ecf8d7713d9bb1fe8c9c",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/console.log": "0d3fb54f73d850458bb062c51166a33989ed8c18e76be5323c3f9533992a8a04",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/pilot-result.json": "cc3709f4d2ad0e27080daa1cd5d2e939f44ef84b129be4fe0fe37fed684ae6dd",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/evaluation-console.log": "66101ce97a53c1c1f8cca3199e5a0e9ac7e57a35e69fbcddbabe002afdc73010",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/attempt.json": "119a2c489e565f77410f5a50255111162d843f91ae394ba3c9d81043ea25d633",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/command.json": "383cfdad6db2dce8efe76c4bdf921e7e46029576c3c2c7add263b5524cb4b570",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/planned-timing.json": "9b4de6168c17994c337d08267d056509f8c358d962da8b33dec540ca9fdcfbe1",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/run/timing-origin.json": "41c9a3608f6fc29731a477f92bd192782e12f4d66ce6d7472ba3c5168db94322",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/run/dataset-trial.json": "df5d8dc25559f59e474af5208e74db0221d72d6d71d8daa66c246cf7bb1064d2",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/run/iot1-benign.jsonl": "2833336410121a638cfa7f23329c490cf03e81a50f84e759348ef5344f57384f",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/run/collector.jsonl": "b0a9bda1e749d91426fb159f4ce7cbd6609fd0dce529289dd8e3b24e227798bd",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/run/service-aggregates.jsonl": "0cf803315204ccdc19bc2e79113a48dfdadb341432f274506d03fe951b7c0a67",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/run/iot2-benign.jsonl": "2d5bfa54f33518f2e3008ae71cb9c85aebab79f2f667bf25124083ed0848850f",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/run/twin-reads.jsonl": "2252cc729256757af8aedc842b55fe150e313582022c4ff7631eb8f8f157c983",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/run/iot3-benign.jsonl": "9e9c7d626ac50900ad631010bd7096a056e511f755c8ac01165ead7f71052cd5",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/run/runtime-manifest.json": "949f82e15aefc87c1db69f61a4874ac48056455fa76d8909ea20a348151db262",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/run/http-status.json": "f34eda84b23a38fe0b2fc5c6aea641bede11fa3887f480e17dee86d802b72e7a",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/run/benign-server.log": "e300b0ea0c1ab071cf43c152135b8fa60b0ad5fa64b97692a39a7f46aed471dd",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/run/probe-ground-truth.json": "bb411f15cc640321450b8650ff67110b297652a001806f0eeda95b9c5df5df26",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/run/iot4-benign.jsonl": "21921b4eb60db1f5e5ffc14edc9b55d87a96f67300459d6a12cad56293b6c35a",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/run/delivery.jsonl": "75a73ce56351b353b54db0b4a720a03b6a16db26f0f9d29d23769bb90a907cb2",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/run/integration-results.json": "ea93ed2df6eb0e22517add62a446926d38e049d4a7eb6feb195b6dece8ca2d15",
+    "pilot-attempts/syncpilot-v1-B0-medium-r01/a01/run/integration-manifest.json": "1c07b8240c2ff969f61f6a56683ab2d98ddcc91adc6c96630f65bb8f0dcd4b5f",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/workload-output.jsonl": "305c5590c5ceb84181638552c2b50cf535c517fe532f7b556a6611f561245c3f",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/actual-phase.json": "57d370aa993c21e8499f350235e3008bc0e44e1dce56da3f9a54da82234bc0d6",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/resource-before.json": "85afddf8580cc91f7d8f287e064600fd6018ebd0761b34c8d48b3f3f20681031",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/resources.jsonl": "42fe00dd78e837155188053b500190ec116223b95b15205f1deaf3dcfffa66c9",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/evaluation.invalid.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/evaluation.json": "6900a5f3ed79c0a7b7c173705776027ef05c00e24c0476b322383df5e3500f0f",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/console.log": "0e7b461b7a897b9f53fdfe9fa4b63d1879cbd75b38643a3d5183dc7c956691d6",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/pilot-result.json": "f81b8e50138ab6b5c8a3f286204c0bca84855c20f1091b16d48ec92c9b313b56",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/evaluation-console.log": "e0b2217169d2df3fc097043d098225147a730706fe20651290f91c994a3a991a",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/attempt.json": "76efcd1698ea6f8567965650cb72c17d4b31acb80c4505747e43ac1f95a428d9",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/command.json": "ca0ef542ebb34fc9aac55868a99944d0d343d93821160ab581b6273c6451d919",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/planned-timing.json": "d4182dc7c6f980aa7e90acf3bd8b2679643e8beeb30c8c682398627cb16f86ae",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/run/timing-origin.json": "0e9e0603d0c387a458ada5c12d6cf61a612a0d29775958b0f25ab9017371548d",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/run/dataset-trial.json": "11e7578b75a1687d05afff9f73f398cced51a71b54a9e3f1f247e16c59ed8f9b",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/run/iot1-benign.jsonl": "de28bb244049a5c10f0b0cf8ede6996785afeaac63de758e28f26cd56d5e23b5",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/run/collector.jsonl": "a9bb61b6ac8decd0b21108756f9121a9880d62128c4653eaa0f03806b61937cc",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/run/service-aggregates.jsonl": "c07caaa58d0a8336921ab656d429ec33ba8395cb97093bbdb99bbe40bf1eec31",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/run/iot2-benign.jsonl": "691c00ff7f63318cb3360e201dba68703ea422a4fbd813e80a15c3eff0bde0ea",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/run/twin-reads.jsonl": "0441ad0cdd3a19a101155fd6201570082fab87ccd41043db8403f64215032ec9",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/run/iot3-benign.jsonl": "695f9fb094770a80a5a08d42d0ad57b904f1eb1308c62bbf7d806cbb9bf75df0",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/run/runtime-manifest.json": "42b6255ab77b77fec2b7ce68746c0c01ca4482a69758c303634e514447a8e234",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/run/http-status.json": "1990110020df7679d5f62badbedab3d2d54a4eb76651f703135c9015d72a3eac",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/run/benign-server.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/run/probe-ground-truth.json": "91eda4c3192f7e6990b346160d8bf21c913b8eda44558ab5092eca2b801801e1",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/run/iot4-benign.jsonl": "3292c4bbeaf1241861a1fac2d19c6e48b3aa248043e497bae4ff6335014f4719",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/run/delivery.jsonl": "d5ec3404a4b0a63c038b136254aac4daeae5d3df612bbc944b2d5a6433cd4255",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/run/integration-results.json": "910b4875b2d75ab45bf4a6af13c42bb03f38cd0f84c418eddd967a9e6a7f041a",
+    "pilot-attempts/syncpilot-v1-B0-slow-r02/a01/run/integration-manifest.json": "d96e0e7b4956899f2fe1fd3b8b36044b61b0a5750b7fecdd86839c8133fc887d",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/workload-output.jsonl": "3c2da4747cbfdc0444c49766461889ee48399f5aa730d476d7ed6d37ccb9347b",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/actual-phase.json": "686df9c35f6d1b5a854e7369d3293cb5de5a26e8a99b7b2b23806d8a1ce8f932",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/resource-before.json": "2fe441f3fb815751e4d0f63373486e8f7025308956e5ad9f8cdc80caff8c9f8b",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/resources.jsonl": "30512cccc349d42a6e6fb06e266191d80d67322f0a92b3feb242c819c420da28",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/evaluation.invalid.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/evaluation.json": "4075448d4aca41847006ba67d47d30b5d9bac7248292faf44d01d43581b2ed73",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/console.log": "78c72e5c9b1c9477a5687c90288b6147e630dcc5a73c2a0cd3ec8a4860e9d835",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/pilot-result.json": "f8a97a5bf17c424fc1bb575a10c6c7d703a27d1a77bc423dedf4c7c75e544450",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/evaluation-console.log": "c6376b6fd4a69a23e36756814dad3548b2a54b7384681612a2d26541815c7946",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/attempt.json": "ea22130c263d24c93f5abaf14b6aa9bf2811f7f7e536ae9457c857fcda37dd14",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/command.json": "9aa94752e51e1780a2caeccd84d0c33ab1196f37b73c7c79724645bc16b4b89b",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/planned-timing.json": "e346e53d05f73a8db88df2afbaf3c297a4cd55852ea46d02054e76c150713aea",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/run/timing-origin.json": "607fc037317442d4420bbb0a37b28fbe27c94a0a7f237b7e0292ab4e33f40bab",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/run/dataset-trial.json": "397accc4fca2c753f8dab7f23c5c128180bc14affc821c32b365efb2c7c84c33",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/run/iot1-benign.jsonl": "51b4df879ccc1cbcc8d84311ee3abc6ca0c7815f99f60e9d141e0c284af7eabe",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/run/collector.jsonl": "e2cbf09ca7585ca765408f3bd94241acda92715085c133ddd097aa3b3b7ab99d",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/run/service-aggregates.jsonl": "38a9a0f3563398c00b1657bc9fc5dfd3c650744c121babfe5bc39fed4a96e8a9",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/run/iot2-benign.jsonl": "feff1d6c3c4dd6802b81acd82f3ff8fbb22312d177889d38a8cadac68923e62e",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/run/twin-reads.jsonl": "160e4b335637ec83281d46b763deb4ce0813b98baccbf949d8a9a195566b27de",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/run/iot3-benign.jsonl": "39462e0dd2145f1be38971524a4f159907e55433096733b5efdfb0e2e6e0b462",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/run/runtime-manifest.json": "8d65c7f4a79ce79abdd8d61b8a0bb21df039aa128c1c9372dac6e103c3a77d17",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/run/http-status.json": "a3714e3a6b0d12380a4f6a75cfd42415f8dbe566f27e34d23106ee3327be26d5",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/run/benign-server.log": "b1ac7c62f353b7902320b584f49744bfa5235114769db0e1bfc93c0331e159c2",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/run/probe-ground-truth.json": "7e7050895d85abeab02d1a30f8dfc8adb42ff4e58eea8754654644176281f363",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/run/iot4-benign.jsonl": "0dd10f5a93e7749c4a5b09d1fd6db5c732c1cea0052fc3e36cda994be74bbbe2",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/run/delivery.jsonl": "88ac30c99c1aa5e6c3f356bf9a3c282585b6627526fd6aa17855ede77775d2ed",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/run/integration-results.json": "0ab32d40b4ed620e142ffc172672eea25668645a425e261fc6d6370cf15a2e30",
+    "pilot-attempts/syncpilot-v1-I24-medium-r02/a01/run/integration-manifest.json": "46f255307f67408d6e453958e52ead2dcb8f4920c2cad5b0ebfcca927b1f9382",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/workload-output.jsonl": "e149e881236701c6f092b5e91191c4ca0c128d92328dce94619dd28224687b37",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/actual-phase.json": "6c55a855d100b85747f2d12093016ec0f67f4601aa7b3a6cfe7fc016b90b0a8f",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/resource-before.json": "ba1cf020ba64915efda86c2d08f8899a9ac2a3cd4a4cf523293b9be5b1b333e4",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/resources.jsonl": "b0a425385a46551cc15df9f1c022d0dfcdbfacaf389640c8623e022ef31cd2f5",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/evaluation.invalid.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/evaluation.json": "7cd9a9c3ef71af425e78475d31f565d7f5100599a9831ef3c142215e2507a04e",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/console.log": "479037eafffdfb2a6769906dd650fad8a9957fab42f56cbdde8a2db0d3057b16",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/pilot-result.json": "e2b8b4fe46b3b9ce3feebd7f0f8513112b4b96b88f46170bdfdd683528d0fea2",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/evaluation-console.log": "aef1a8a7c6b22906695f098e8dfa1131766b42dfe1a728ffd31030eb1a99ad53",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/attempt.json": "d054f6050f3a4fa23efea7a2c67412e056c03da179b46f75567f62e52150abcf",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/command.json": "6dbc356b349dd6885b190f938492dcd129eae8db73341968e9178a477489160c",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/planned-timing.json": "7d9c1d39063eb62f6ec801ac945d415fd7d85a088040ba85b7f89d55d87b04c6",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/run/timing-origin.json": "2f644e9bbca80a3c9ab3609a7675b58b8c44eee9f7ee65276ff326f6b2cd3a5f",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/run/dataset-trial.json": "3c09d01d02ff2d11981b524cbdeb55665f57c2570e7a4081725dfaf6ddf11c1e",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/run/iot1-benign.jsonl": "6c9a0521042ba6ba1da7f9837649302b9a5ba7938b50b2b0a4921c3cf4803205",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/run/collector.jsonl": "9cc6f1e45ba9bdab5ee26bfeb6a19b1f9fb3b9ac8881000c15c1558d152c14d9",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/run/service-aggregates.jsonl": "89f8adc33957e9cd78b101d1f8e581350b86dcb593b624c31305f3198b96252c",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/run/iot2-benign.jsonl": "b8514535abde9e1bd67c365d92cd3ac6c6c5d7f782a61cd2209f580584ba137b",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/run/twin-reads.jsonl": "8f9947faa5a2c2ea370524fde9ccb9ea7e4426e4d75e9f47313346f966ad0d3a",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/run/iot3-benign.jsonl": "813d1ea376800b85075794fe5a4a6618f8d356275bccb14b4fbc724317b77613",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/run/runtime-manifest.json": "79145ccef8f1612f2ad2519d709281cc7d07f97237198559e430b4424b6251cf",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/run/http-status.json": "ec2e1d7163dbeb9cd88029dfa87a5114b30ce77640d03313351b40d6c4d606eb",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/run/benign-server.log": "04002f37c1a80e2974496cc425e433d3a77d7c6ae07dfc1019fa67787eb4aff7",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/run/probe-ground-truth.json": "6abff884feac50dd6e0f92eb9513613e1fcd6fb8ace5fa892db05fd32bca8a9f",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/run/iot4-benign.jsonl": "5be0ed0b0d21be2f334aa56af35830432228dc92b8fc261d0abc249839961f46",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/run/delivery.jsonl": "f28f8f6a76184797d2a6a9cf1e4ed6589304e664c3a8e21d71d5189e7685fd00",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/run/integration-results.json": "d0bc5c03326ef37519e7a75880ecc11d161893c5e5ee6ddd6586c2f21451b8a5",
+    "pilot-attempts/syncpilot-v1-L30-medium-r04/a01/run/integration-manifest.json": "f0229a516d784bcb64c52bb187b28d4341ebeef7256cf9266f49fc0c8affc35f",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/workload-output.jsonl": "ffb25127c0ee410b7ce2b2fe7e0a727a2cf7cfed3528f8b7e54d57c8bf322f94",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/actual-phase.json": "58c5d704b93982c9c2262921143aed4df7f21b8f934c101adb04c7c61f4aabae",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/resource-before.json": "8a5f53b821406833567fc9a27aa03ff5a9c2e7e30b417f9e4a1df303d9278f0f",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/resources.jsonl": "47c344ee3134ccbfdc024601e6be70112f870146fc7c499941926533f538c9a4",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/evaluation.invalid.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/evaluation.json": "30f210586f9e979002e773ddf1ba6c7c4abaaa3484a8e7e4faa30beb505ee977",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/console.log": "46c23eefe6f512bc78a3bcc14a683ea4f292d5ea917b88cf56ee56dd1ff944ff",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/pilot-result.json": "21cb32d93fbee730dbc856ae7846181b06569c21c43aeffab88269d38bc3bd36",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/evaluation-console.log": "5846347aa6d9697a18be2dc761c47b96d250ec65226cf40288527314d9be58e2",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/attempt.json": "2262e882aecde7d85bd9f74a7c2790dff26ce0bf0636c2e16a826e5d17cfccc0",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/command.json": "85de8866a28f03bb71656209629a12589a470553587934274c725d6b8783517b",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/planned-timing.json": "f1aca5190a399753f1dbe0a8ed36545832be1d87e2398fa8dadd7ebc92b6a69c",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/run/timing-origin.json": "2c9220a46cebdb23367f763b96f356d658f13a1e35209c7182513d0cfb1f9126",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/run/dataset-trial.json": "7bd703c5ca0be3c75e480b6d6e38367f0893291f3912993fc716c59b94c2fd48",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/run/iot1-benign.jsonl": "dfd2ce92aee2145946d10c6a1303345199b50bb91d6ea5586887f9a133b9f565",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/run/collector.jsonl": "6b86a4e8288e28857e1730207cb2aa3eea02a30853db218085b00ae1884b7bb7",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/run/service-aggregates.jsonl": "4ac2321ebe42b5c9a85f65a50230ece2206d63d5977e863f4426f4239e7e324a",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/run/iot2-benign.jsonl": "79943b88234f53753f01762ea0dfa9b28194f00743810858711b2ac41c411e2c",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/run/twin-reads.jsonl": "4ff98c661a2416aa15fc46df83fe29fea2cd3c8f1f75e38e37e380a9365d85ab",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/run/iot3-benign.jsonl": "873d0272f0bfbfa5e25e0de0b41ce40accd0f1e8122174e190702ceba3040da1",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/run/runtime-manifest.json": "e9b0bcf74f46d48ff33cadf09390b66f46c41135ef0fd10959949ec6dd0a36b5",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/run/http-status.json": "2db0df7368bc77afe089d37025eee6b38342695d34ba52093108f7c5db5ef5b9",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/run/benign-server.log": "ac253fe0f960efedba84488da040bd7424a7d68a935f374eab1432fb36374408",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/run/probe-ground-truth.json": "c15b72eabe606527511cd2431da71923bdc5e5a8af79210b93a6cfce2650ea78",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/run/iot4-benign.jsonl": "19ba003ed50884da79b6cddbcb4742f9598f604542c52dfb65db2f03ad8c5647",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/run/delivery.jsonl": "1b681e5e5b8939047fcc1718b1ada803f429b57c0712944d9ba9dcdaec85b0d0",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/run/integration-results.json": "4aa11fbe8a40696f4332cbe219150c72e474452aa5a9ef3e0ea8e37422d14f52",
+    "pilot-attempts/syncpilot-v1-D5-medium-r03/a01/run/integration-manifest.json": "8f9d204c7661ab650bd8a3d6d10ccbc44c063616f8e9d453f2a1e8f1320bf42c"
+  },
+  "technicalFailedAttempts": 0,
+  "phasePlanningAllowanceExceeded": 0,
+  "note": "Technical pilot only, one attack per treatment; no statistical synchronization-effect claim. All valid misses retained.",
+  "command": [
+    "sync_campaign_analysis.py",
+    "--directory",
+    "/home/roua-hc/EECE499/sync-campaign-design-pilot-v1"
+  ]
+}

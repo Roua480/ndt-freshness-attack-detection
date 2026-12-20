@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "driverWallSeconds": 1186.260590456,
+  "mainTrialsExecuted": 0,
+  "selectedPilotIds": [
+    "syncpilot-v1-B0-normal-r01",
+    "syncpilot-v1-B0-medium-r01",
+    "syncpilot-v1-B0-slow-r02",
+    "syncpilot-v1-I24-medium-r02",
+    "syncpilot-v1-L30-medium-r04",
+    "syncpilot-v1-D5-medium-r03"
+  ],
+  "sourceRevision": "d69aad39af51d2b4c373b1438caefdb5fa05caf7",
+  "bootId": "c841b458-bbba-4763-baf8-a895a5b5b361"
+}

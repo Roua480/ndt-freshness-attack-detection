@@ -1,0 +1,15 @@
+{
+  "schema": "sync-campaign-seal-v1",
+  "frozenUnixNs": 1797787387721761580,
+  "policySha256": "ada97d3bcb08b1a8a5e3a14b4db48416249000c3c8ed255a52f53fc3eb9a66ad",
+  "fileSha256": {
+    "main-fallback-ledger.jsonl": "b6fc97dc7d01d76ac79da91c4d2bc2df2479cc2b52f1e7ff7ddd3675e2f0b539",
+    "plot-specification.json": "f55a4699427c79410dc05497817ab2990d3649ab9aa7517f11fee7d388e9e3be",
+    "main-full-ledger.jsonl": "9b36c298f5c7aa56de365dd4029c881d6eaf109a3f85f0e78904ac065b38c19f",
+    "campaign-configuration.json": "7dc1b173f3ebf66014aef75730bcf21de328a776b19b45744e0e612ec7e05107",
+    "frozen-methodology.md": "2584a5094318f0a1f0bbef68c6ba225a961098c6209d76d815ea59cf230ae244",
+    "pilot-ledger.jsonl": "4f9dadd52c63bd8d6f183ed6a2758e0eeabf306fda56cdee9a692d3c86c2c0c0"
+  },
+  "mainExecutionAuthorized": false,
+  "immutability": "Exclusive files, fsync, mode 0444, SHA-256; not administrator-proof"
+}

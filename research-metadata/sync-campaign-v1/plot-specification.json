@@ -1,0 +1,62 @@
+{
+  "unitOfIndependence": "trial / matched repetition; never repeated read",
+  "sweeps": {
+    "interval": {
+      "conditions": [
+        "B0",
+        "I12",
+        "I18",
+        "I24"
+      ],
+      "x": [
+        6,
+        12,
+        18,
+        24
+      ]
+    },
+    "delay": {
+      "conditions": [
+        "B0",
+        "D1",
+        "D2",
+        "D5"
+      ],
+      "x": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "loss": {
+      "conditions": [
+        "B0",
+        "L10",
+        "L20",
+        "L30"
+      ],
+      "x": [
+        0,
+        0.1,
+        0.2,
+        0.3
+      ]
+    }
+  },
+  "panels": [
+    "active / active-or-late / missed event rate with denominator and descriptive Wilson 95% interval",
+    "conditional first decision-completion delay, median/IQR and detected/missed n; active/late separately",
+    "per-trial read/decision age mean/p95/max, median/IQR across trials",
+    "decision availability per logged read attempt, read/decision rate and gaps",
+    "current-state F1/FPR per category with per-trial points, pooled confusion counts as separately labeled view",
+    "eligible source-window F1/FPR and closure exclusions, not subtracted from current-state metrics",
+    "completed/selected/configured-drop/accepted/unscheduled aggregates and realized loss",
+    "all-six-stream accepted JSON volume and orchestration/runtime overhead",
+    "background full-response HTTP outcomes and elapsed times; foreground slow status-only outcomes separately"
+  ],
+  "baseline": "One shared B0 per category/repetition; reused in sweep plots, not counted as extra trials",
+  "scenarioPooling": "Prefer stratified categories; any pooled precision/F1 declares equal planned 5-category mix and actual decision denominators",
+  "delayMissing": "Null for missed events; no zero imputation",
+  "uncertainty": "Small pragmatic repetition counts, not a power guarantee; no per-read independence assumption or monotonicity assumption"
+}

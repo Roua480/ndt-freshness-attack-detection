@@ -1,0 +1,7 @@
+"trial","condition","category","wall_seconds","decisions","availability","mean_decision_age_seconds","event","live_delay_seconds","source_opportunity_seconds","accepted","realized_loss","http_ok"
+"syncpilot-v1-B0-normal-r01","B0","normal","200.578354073","167","0.943502824858757","9.526924963868263","not_applicable",,,"28","0","650"
+"syncpilot-v1-B0-medium-r01","B0","medium","197.49984471","167","0.943502824858757","9.61675343521557","active","12.267119765","5.174490542","28","0","650"
+"syncpilot-v1-B0-slow-r02","B0","slow","196.778459343","167","0.943502824858757","9.444307269449101","not_applicable",,,"28","0","646"
+"syncpilot-v1-I24-medium-r02","I24","medium","197.630058167","156","0.8764044943820225","17.79774452878846","active","9.644248973","2.912146686","7","0","652"
+"syncpilot-v1-L30-medium-r04","L30","medium","197.34784334","167","0.943502824858757","13.73763539920958","active","13.921976222","0.680380943","15","0.4642857142857143","652"
+"syncpilot-v1-D5-medium-r03","D5","medium","194.614557853","163","0.9209039548022598","14.313484131472393","late","15.481903548","3.67340997","28","0","650"
