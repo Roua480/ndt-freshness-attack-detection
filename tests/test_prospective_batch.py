@@ -11,7 +11,7 @@ from unittest.mock import patch
 from collection_contract import authorize_trial, validate_frozen_contract
 from prospective_collect import reserve_attempt, write_new
 from prospective_batch import (ROOT, Ledger, completed, frozen_inputs, run_batch,
-                               seal_trial, verify_evidence)
+                               seal_trial, verify_evidence, ResourceGuard)
 
 
 class FrozenTests(unittest.TestCase):
@@ -75,6 +75,31 @@ class LedgerTests(unittest.TestCase):
             self.assertEqual(p.stat().st_mode&0o777,0o700)
 
 
+class ResourceTests(unittest.TestCase):
+    def setUp(self):
+        self.limits=frozen_inputs(ROOT)[2]['resourceStops']
+        self.sample=dict(monotonicNs=0,oomKills=0,freeDiskBytes=10**10,availableMemoryBytes=10**9)
+
+    def test_brief_low_memory_recovers_but_sustained_stops(self):
+        guard=ResourceGuard(self.limits)
+        guard.check(dict(self.sample,availableMemoryBytes=1))
+        guard.check(dict(self.sample,monotonicNs=29*10**9,availableMemoryBytes=1))
+        guard.check(dict(self.sample,monotonicNs=30*10**9))
+        guard.check(dict(self.sample,monotonicNs=31*10**9,availableMemoryBytes=1))
+        with self.assertRaisesRegex(ValueError,'Sustained'):
+            guard.check(dict(self.sample,monotonicNs=61*10**9,availableMemoryBytes=1))
+
+    def test_disk_and_oom_fail_without_workload_or_model(self):
+        with self.assertRaisesRegex(ValueError,'disk'):
+            ResourceGuard(self.limits).check(dict(self.sample,freeDiskBytes=1))
+        guard=ResourceGuard(self.limits);guard.check(self.sample)
+        with self.assertRaisesRegex(ValueError,'OOM'):
+            guard.check(dict(self.sample,oomKills=1))
+
+    def test_high_cpu_is_recorded_not_a_performance_exclusion(self):
+        ResourceGuard(self.limits).check(dict(self.sample,cpuBusyPercent=100))
+
+
 class BatchTests(unittest.TestCase):
     def exercise(self,root,fail_identity=None,crash_finish=False):
         inputs=frozen_inputs(ROOT);calls=[]
@@ -95,6 +120,7 @@ class BatchTests(unittest.TestCase):
                patch('prospective_batch.ResourceWatch',Watch),
                patch('prospective_batch.execute_pilot',side_effect=fake_execute),
                patch('prospective_batch.audit_attempt',return_value={'valid':True}),
+               patch('prospective_batch.audit_resources',return_value={'fixture':True}),
                patch('prospective_batch.process_conflicts',return_value=([],[])),
                patch('prospective_batch.seal_trial'),
                patch('prospective_batch.audit_dataset',return_value={'complete':True}),

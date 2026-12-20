@@ -131,21 +131,16 @@ class ResourceWatch:
     def __enter__(self):
         def watch():
             try:
-                low_since=None;initial_oom=None
+                guard=ResourceGuard(self.limits)
                 with self.path.open('x',encoding='utf-8') as log:
                     while not self.stop.is_set():
                         sample=resource_sample(self.output)
                         log.write(json.dumps(sample)+'\n');log.flush()
-                        initial_oom=sample['oomKills'] if initial_oom is None else initial_oom
-                        now=sample['monotonicNs']/1e9
-                        low_since=(now if low_since is None else low_since) if sample['availableMemoryBytes']<self.limits['minimumAvailableMemoryBytes'] else None
-                        if sample['freeDiskBytes']<self.limits['minimumFreeDiskBytes']:
-                            raise RuntimeError('Free disk below frozen stop limit')
-                        if sample['oomKills']>initial_oom:
-                            raise RuntimeError('VM OOM-kill counter increased')
-                        if low_since is not None and now-low_since>=self.limits['sustainedLowMemorySeconds']:
-                            raise RuntimeError('Sustained low available memory')
+                        guard.check(sample)
                         self.stop.wait(self.limits['sampleSeconds'])
+                    final=resource_sample(self.output)
+                    log.write(json.dumps(final)+'\n');log.flush()
+                    guard.check(final)
             except Exception as exc:
                 self.failure=type(exc).__name__+': '+str(exc)
                 os.kill(os.getpid(),signal.SIGINT)
@@ -155,6 +150,37 @@ class ResourceWatch:
     def __exit__(self,*args):
         self.stop.set();self.thread.join(timeout=10)
         require(not self.thread.is_alive(),'Resource monitor did not stop')
+
+
+class ResourceGuard:
+    def __init__(self,limits):self.limits=limits;self.initial_oom=None;self.low_since=None
+
+    def check(self,sample):
+        self.initial_oom=sample['oomKills'] if self.initial_oom is None else self.initial_oom
+        now=sample['monotonicNs']/1e9
+        self.low_since=(now if self.low_since is None else self.low_since) if sample['availableMemoryBytes']<self.limits['minimumAvailableMemoryBytes'] else None
+        require(sample['freeDiskBytes']>=self.limits['minimumFreeDiskBytes'],'Free disk below frozen stop limit')
+        require(sample['oomKills']==self.initial_oom,'VM OOM-kill counter changed')
+        require(self.low_since is None or now-self.low_since<self.limits['sustainedLowMemorySeconds'],
+                'Sustained low available memory')
+
+
+def audit_resources(path,limits):
+    samples=[json.loads(x) for x in path.read_text().splitlines()]
+    require(len(samples)>=2,'Resource monitoring incomplete')
+    guard=ResourceGuard(limits)
+    for i,sample in enumerate(samples):
+        if i:require(samples[i-1]['monotonicNs']<sample['monotonicNs'],'Resource clock mismatch')
+        guard.check(sample)
+    ticks=samples[-1]['cpuTotalTicks']-samples[0]['cpuTotalTicks']
+    idle=samples[-1]['cpuIdleTicks']-samples[0]['cpuIdleTicks']
+    require(ticks>0 and 0<=idle<=ticks,'Invalid CPU counters')
+    return dict(samples=len(samples),minimumAvailableMemoryBytes=min(x['availableMemoryBytes'] for x in samples),
+                minimumFreeDiskBytes=min(x['freeDiskBytes'] for x in samples),
+                maximumSwapUsedBytes=max(x['swapUsedBytes'] for x in samples),
+                cpuActivePercent=100*(ticks-idle)/ticks,
+                swapInPages=samples[-1]['swapInPages']-samples[0]['swapInPages'],
+                swapOutPages=samples[-1]['swapOutPages']-samples[0]['swapOutPages'])
 
 
 def seal_trial(path,split):
@@ -187,6 +213,7 @@ def record_finish(output,ledger,spec,attempt,plan,rc,elapsed,resource_failure=No
         require(rc==0,'Collection runner returned nonzero')
         require(not resource_failure,str(resource_failure))
         summary=audit_attempt(path,spec,plan['sourceRevision'],plan['manifestSha256'])
+        summary['resources']=audit_resources(trial_root/f'{attempt}.resources.jsonl',plan['frozenContract']['resourceStops'])
         found,stale=process_conflicts()
         require(not found and not stale,'Cleanup left experiment processes/links')
     except Exception as exc:
@@ -232,6 +259,10 @@ def run_batch(root,output,expected_commit,retry_trial=None,retry_reason=None):
         (output/'audits').mkdir(exist_ok=True)
         ledger=Ledger(output/'ledger')
         specs={x['trialId']:x for x in manifest['trials']}
+        prospective=output/'prospective'
+        if prospective.exists():
+            require(all(x.is_dir() and x.name in specs for x in prospective.iterdir()),
+                    'Unplanned prospective identity or file')
         # Reconcile an interruption without ever re-executing a completed valid attempt.
         starts={(e['trialId'],e['attemptId']):e for e in ledger.events if e['kind']=='attempt_started'}
         ends={(e['trialId'],e['attemptId']) for e in ledger.events if e['kind']=='attempt_finished'}
@@ -295,6 +326,11 @@ def audit_dataset(output):
     ledger=Ledger(output/'ledger');done=completed(ledger)
     require(set(done)==set(plan['order']['trialIds']),'Dataset not complete')
     specs={x['trialId']:x for x in plan['manifest']['trials']}
+    require({p.name for p in (output/'prospective').iterdir()}==set(specs),'Unexpected dataset trial directory')
+    recorded={(e['trialId'],e['attemptId']) for e in ledger.events if e['kind']=='attempt_started'}
+    for trial in (output/'prospective').iterdir():
+        require(all((trial.name,p.name) in recorded for p in trial.iterdir() if p.is_dir()),
+                'Unledgered attempt directory')
     for identity,event in done.items():
         verify_evidence(output,event)
         spec=specs[identity]

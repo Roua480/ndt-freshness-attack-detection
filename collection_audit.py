@@ -6,6 +6,7 @@ import json
 import math
 from pathlib import Path
 import re
+import subprocess
 
 from collection_contract import collection_validity, require
 from http_telemetry import COUNTERS, GAUGES, http_observation
@@ -27,6 +28,10 @@ def audit_attempt(path, spec, commit, manifest_sha):
     require(context['manifestSha256'] == manifest_sha, 'Manifest provenance mismatch')
     require(context['provenance']['gitCommit'] == commit, 'Source revision mismatch')
     require(not context['provenance']['workingTreeStatus'], 'Dirty source at collection')
+    code=Path(__file__).resolve().parent
+    for name,sha in context['provenance']['sourceSha256'].items():
+        original=subprocess.check_output(['git','-C',str(code),'show',commit+':'+name])
+        require(hashlib.sha256(original).hexdigest()==sha,'Source-file provenance mismatch')
     config = read_json(path/'run/integration-manifest.json')
     require(config['randomForestEnabled'] is False, 'Detector must be disabled')
     require(all(config['config'][k] == v for k,v in
@@ -119,9 +124,14 @@ def audit_attempt(path, spec, commit, manifest_sha):
     require(events[-1]['status']=='finished' and events[-1]['collectionValid'], 'Incomplete/invalid attempt')
     require(not any(x['status']=='forced_cleanup' for x in events), 'Forced cleanup requires review')
     return dict(trialId=spec['trialId'],split=spec['split'],category=spec['category'],valid=True,
+                measurementStartMonotonicNs=start,measurementEndMonotonicNs=end,
                 measurementDurationNs=end-start,sourceObservationCount=len(service),streams=streams,
+                firstServiceAnchorMonotonicNs=service[0]['observationStartMonotonicNs'],
+                lastServiceEndMonotonicNs=service[-1]['observationEndMonotonicNs'],
                 sourceCoverageNs=service[-1]['observationEndMonotonicNs']-service[0]['observationStartMonotonicNs'],
                 workloadRealization=validity['workloadExecutionStatus'],workloadGroundTruthPresent=bool(truth),
+                workloadTimes=None if not truth else dict(startMonotonicNs=truth['actualStartMonotonicNs'],
+                    endMonotonicNs=truth['actualEndMonotonicNs'],opened=truth['opened'],closed=truth['closed']),
                 legitimateRequestOutcomes=requests,serverExceptionCounts=exceptions,
                 deliveryStatuses=statuses,readCount=len(reads),detectorExecuted=False,
                 note='Integrity only; no held-out classifier evaluation, feature selection or larger-window reconstruction')
