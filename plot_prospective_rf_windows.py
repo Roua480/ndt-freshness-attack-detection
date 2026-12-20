@@ -83,7 +83,7 @@ def plot(inputs,output):
                         xytext=(0,8),textcoords='offset points',ha='center',fontsize=7)
     legend_candidates(ax,[Line2D([],[],color='#175a8a',label='Window end − attack start'),
                           Line2D([],[],color='#d17b0f',linestyle=':',label='Feature available − attack start')])
-    ax.text(.02,.97,'Offline source opportunities; not live NDT latency',transform=ax.transAxes,va='top',fontsize=8)
+    ax.text(.98,.97,'Offline source opportunities; not live NDT latency',transform=ax.transAxes,va='top',ha='right',fontsize=8)
     save(fig,'offline-delay')
     with (output/'plot-data.csv').open('x',newline='',encoding='utf-8') as h:
         w=csv.DictWriter(h,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
