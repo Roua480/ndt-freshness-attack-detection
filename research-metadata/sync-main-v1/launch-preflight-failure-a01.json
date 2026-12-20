@@ -1,0 +1,17 @@
+{
+  "status": "PREFLIGHT_FAILED_BEFORE_CAMPAIGN_CREATION",
+  "failedSourceRevision": "28cb5c4596c8581c4552537ce3dfd4ddd835225c",
+  "cause": "Privileged launch attempted remote GitHub verification in root credential context",
+  "observedGitExitCode": 128,
+  "mainOutputDirectoryExists": false,
+  "serviceLoadState": "not-found",
+  "trialsStarted": 0,
+  "correction": "Drop only remote GitHub query to invoking SUDO_UID with its home and supplementary groups; disable credential prompts and impose 30-second timeout",
+  "testsPassed": 129,
+  "testsFailed": 0,
+  "testsSkipped": 0,
+  "ubuntuTestLog": "/home/roua-hc/EECE499/sync-main-unit-tests-a02.log",
+  "actualOrdinaryUserRemoteCheck": "PASS",
+  "frozenFullLedgerRows": 200,
+  "privilegedLivePath": "Pending next authorized launch; unit-tested but not yet exercised"
+}

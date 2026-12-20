@@ -12,6 +12,7 @@ import fcntl
 import hashlib
 import json
 import os
+import pwd
 from pathlib import Path
 import signal
 import shutil
@@ -47,6 +48,22 @@ def approved_rows(design=DESIGN):
 def environment_line(key,value):
     require(value and all(c not in value for c in ('\n','\r','\0')),'Missing/unsupported environment value: '+key)
     return key+'="'+value.replace('\\','\\\\').replace('"','\\"')+'"\n'
+
+
+def remote_revision():
+    """Read GitHub as the invoking researcher, never with root credentials."""
+    env=dict(os.environ,GIT_TERMINAL_PROMPT='0',GIT_ASKPASS='',SSH_ASKPASS='')
+    identity={}
+    if os.geteuid()==0:
+        uid=int(os.environ.get('SUDO_UID','0'))
+        require(uid>0,'Launch using sudo from the research user; root Git credentials are not used')
+        account=pwd.getpwuid(uid)
+        env.update(HOME=account.pw_dir,USER=account.pw_name,LOGNAME=account.pw_name)
+        identity=dict(user=uid,group=account.pw_gid,extra_groups=os.getgrouplist(account.pw_name,account.pw_gid))
+    response=subprocess.check_output(['git','-C',str(ROOT),'ls-remote','origin',
+        'refs/heads/codex/sync-campaign-design-pilot'],text=True,timeout=30,env=env,**identity)
+    require(len(response.split())==2,'Unexpected remote branch response')
+    return response.split()[0]
 
 
 def state(events,rows):
@@ -179,7 +196,7 @@ def launch(output):
     require(not git('status','--porcelain'),'Clean committed checkout required')
     subprocess.run(['git','-C',str(ROOT),'merge-base','--is-ancestor',START_REVISION,'HEAD'],check=True)
     revision=git('rev-parse','HEAD')
-    require(git('ls-remote','origin','refs/heads/codex/sync-campaign-design-pilot').split()[0]==revision,'GitHub and Ubuntu differ')
+    require(remote_revision()==revision,'GitHub and Ubuntu differ')
     require(model_environment()==config['modelEnvironment'],'ML environment changed since freeze')
     require(os.environ.get('DITTO_URL','http://localhost:8080')=='http://localhost:8080','Unexpected Ditto endpoint')
     require(os.environ.get('DITTO_SUBJECT')=='nginx:'+os.environ.get('DITTO_USERNAME',''),'Unexpected Ditto subject mapping')

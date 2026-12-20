@@ -4,7 +4,7 @@ import tempfile
 from pathlib import Path
 import unittest
 from unittest.mock import patch
-from sync_campaign_main import state,environment_line,progress,check_remaining_disk
+from sync_campaign_main import state,environment_line,progress,check_remaining_disk,remote_revision
 from sync_campaign_main_audit import summarize
 from sync_campaign_contract import build
 from sync_campaign_pilot import write_new
@@ -93,3 +93,31 @@ class MainCampaignTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             p=Path(td)/'attempt.json';write_new(p,{'original':True})
             with self.assertRaises(FileExistsError):write_new(p,{'replacement':True})
+
+    def test_privileged_remote_check_drops_to_research_identity(self):
+        from types import SimpleNamespace
+        account=SimpleNamespace(pw_dir='/home/research',pw_name='research',pw_gid=1000)
+        with patch('sync_campaign_main.os.geteuid',return_value=0), \
+             patch.dict('os.environ',{'SUDO_UID':'1000','HOME':'/root'}), \
+             patch('sync_campaign_main.pwd.getpwuid',return_value=account), \
+             patch('sync_campaign_main.os.getgrouplist',return_value=[1000]), \
+             patch('sync_campaign_main.subprocess.check_output',return_value='abc refs/heads/codex/sync-campaign-design-pilot\n') as command:
+            self.assertEqual(remote_revision(),'abc')
+            kw=command.call_args.kwargs
+            self.assertEqual((kw['user'],kw['group'],kw['env']['HOME']),(1000,1000,'/home/research'))
+            self.assertEqual(kw['env']['GIT_TERMINAL_PROMPT'],'0')
+            self.assertEqual(kw['timeout'],30)
+
+    def test_direct_root_launch_does_not_request_github_credentials(self):
+        with patch('sync_campaign_main.os.geteuid',return_value=0), \
+             patch.dict('os.environ',{'SUDO_UID':'0'}), \
+             patch('sync_campaign_main.subprocess.check_output') as command:
+            with self.assertRaisesRegex(ValueError,'root Git credentials'):remote_revision()
+            command.assert_not_called()
+
+    def test_ordinary_remote_check_remains_noninteractive(self):
+        with patch('sync_campaign_main.os.geteuid',return_value=1000), \
+             patch('sync_campaign_main.subprocess.check_output',return_value='abc refs/heads/codex/sync-campaign-design-pilot\n') as command:
+            self.assertEqual(remote_revision(),'abc')
+            self.assertNotIn('user',command.call_args.kwargs)
+            self.assertEqual(command.call_args.kwargs['env']['GIT_TERMINAL_PROMPT'],'0')
