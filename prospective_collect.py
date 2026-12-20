@@ -93,7 +93,8 @@ def provenance(root):
         return subprocess.check_output(['git', '-C', str(root), *args], text=True).strip()
     sources = ('topology.py', 'integration.py', 'pipeline.py', 'http_telemetry.py',
                'instrumented_http_server.py', 'workloads.py', 'collection_contract.py',
-               'prospective_collect.py', 'experiment_trial.py')
+               'prospective_collect.py', 'experiment_trial.py', 'prospective_batch.py',
+               'collection_audit.py')
     endpoint = urlsplit(os.environ.get('DITTO_URL', 'http://localhost:8080'))
     safe_endpoint = f'{endpoint.scheme}://{endpoint.hostname}' + (f':{endpoint.port}' if endpoint.port else '')
     return dict(gitCommit=git('rev-parse', 'HEAD'), branch=git('branch', '--show-current'),
@@ -107,7 +108,9 @@ def provenance(root):
                 clock='shared host monotonic_ns; boot ID identifies epoch')
 
 
-def execute_pilot(root, document, sha, spec, output, attempt):
+def execute_pilot(root, document, sha, spec, output, attempt, frozen_contract=None):
+    require(authorize_trial(document, spec['trialId'], execute=True,
+                            frozen_contract=frozen_contract) == spec, 'Trial authorization mismatch')
     require(os.geteuid() == 0, 'Mininet collection requires sudo -E in the research VM')
     require(all(os.environ.get(k) for k in ('DITTO_USERNAME', 'DITTO_PASSWORD', 'DITTO_SUBJECT')),
             'Ditto credentials/subject must already be configured; credentials are never logged')

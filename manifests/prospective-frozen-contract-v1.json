@@ -1,0 +1,56 @@
+{
+  "schema": "eece499-frozen-collection-v1",
+  "status": "frozen-stage-2b",
+  "manifestSha256": "de7c18e360d608c75c8d9305c75b960dc3c46f733909a0e7fde27d932614c219",
+  "manifestCanonicalSha256": "2cbc0e8d22a2a1384f406f55e694f2d35b3b902e9ea5579069ebd2f6e4d5daf2",
+  "baseline": {
+    "sampleSeconds": 1,
+    "updateSeconds": 1,
+    "readSeconds": 1,
+    "addedDelaySeconds": 0,
+    "updateLoss": 0,
+    "detectorEnabled": false
+  },
+  "candidatesSeconds": [
+    1,
+    3,
+    6,
+    8,
+    10,
+    15,
+    20,
+    25
+  ],
+  "exploratoryAboveSeconds": 10,
+  "orderSeed": 4992026,
+  "trialCount": 60,
+  "categoryCounts": {
+    "normal": 12,
+    "slow": 12,
+    "low": 12,
+    "medium": 12,
+    "high": 12
+  },
+  "splitCounts": {
+    "train": 30,
+    "validation": 15,
+    "test": 15
+  },
+  "resourceStops": {
+    "minimumFreeDiskBytes": 2147483648,
+    "minimumAvailableMemoryBytes": 268435456,
+    "sustainedLowMemorySeconds": 30,
+    "sampleSeconds": 5,
+    "oomKillIncrease": true
+  },
+  "limitations": [
+    "Actual observation durations are authoritative; nominal one-second sampling is not exact.",
+    "VM resource pressure and irregular sampling are operating limitations; CPU load alone does not invalidate a trial.",
+    "Closure-related BrokenPipeError records are retained separately from infrastructure failures.",
+    "Server-side completion counters do not prove client response receipt.",
+    "All valid actual attack events remain in event evaluation, even with zero eligible positive classification windows.",
+    "No service disruption has been demonstrated. No detection or disruption requirement applies to collection validity."
+  ],
+  "holdoutPolicy": "Test trial directories are root-owned mode 0700. Integrity audits only; no model development or selection.",
+  "retries": "No automatic retry. Explicit retry identity and reason required after failure; valid attempts are never repeated."
+}

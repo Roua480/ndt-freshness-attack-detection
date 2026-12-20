@@ -10,6 +10,7 @@ CATEGORIES = {'normal': ('normal', None), 'slow': ('legitimate-slow', 4),
 SPLITS = ['train'] * 6 + ['validation'] * 3 + ['test'] * 3
 HOLDS = [6, 10, 15] * 4
 ONSETS = [20, 27, 34, 41, 48, 55, 22, 37, 52, 24, 39, 54]
+FROZEN_CONTRACT_SHA256 = 'a785aeb558d4049b29b79cb817d320d10be3b38c4de7ddcc7aef660cff90ada7'
 
 
 def require(condition, message):
@@ -75,14 +76,23 @@ def load_manifest(path):
     return document, hashlib.sha256(raw).hexdigest()
 
 
-def authorize_trial(document, identity, execute=False):
+def authorize_trial(document, identity, execute=False, frozen_contract=None):
     matches = [r for r in document['trials'] if r['trialId'] == identity]
     require(len(matches) == 1, 'Trial not found exactly once')
     row = matches[0]
-    # Stage 2A deliberately has no override for the prospective holdout or collection.
     if execute:
-        require(document['purpose'] == 'pilot', 'Prospective execution is locked pending pilot review')
+        if document['purpose'] != 'pilot':
+            require(frozen_contract is not None, 'Prospective execution is locked without the frozen Stage 2B contract')
+            validate_frozen_contract(document, frozen_contract)
     return row.copy()
+
+
+def validate_frozen_contract(document, contract):
+    require(digest(contract) == FROZEN_CONTRACT_SHA256, 'Frozen contract changed')
+    validate_manifest(document)
+    require(document['purpose'] == 'prospective', 'Frozen authorization is prospective only')
+    require(digest(document) == contract['manifestCanonicalSha256'], 'Frozen manifest changed')
+    return contract
 
 
 def validate_observations(rows, run_id, start, end):
