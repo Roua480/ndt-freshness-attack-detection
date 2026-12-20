@@ -62,6 +62,9 @@ def event_result(attack, positives):
 
 def evaluate(root, model=None):
     manifest = load(root/'integration-manifest.json')
+    if 'primaryDetectorContract' in manifest:
+        from evaluate_live_w6 import evaluate as evaluate_primary
+        return evaluate_primary(root,model)
     meta = load(root/'dataset-trial.json')
     result = load(root/'integration-results.json')
     run = manifest['runId']
@@ -194,7 +197,7 @@ def main():
     p.add_argument('--fresh-reference', action='store_true')
     args = p.parse_args()
     model = None
-    if args.fresh_reference:
+    if args.fresh_reference and not any('primaryDetectorContract' in load(r/'integration-manifest.json') for r in args.runs):
         import joblib
         path = Path('models/frozen_detector/model.joblib')
         require(hashlib.sha256(path.read_bytes()).hexdigest() == MODEL_SHA, 'Frozen checksum mismatch')
@@ -204,7 +207,17 @@ def main():
     results, invalid = [], []
     for root in args.runs:
         try:
-            results.append(evaluate(root,model))
+            reference=model
+            if args.fresh_reference and 'primaryDetectorContract' in load(root/'integration-manifest.json'):
+                from live_rf_w6 import load_model
+                reference=load_model()
+            elif args.fresh_reference and reference is None:
+                import joblib
+                path=Path('models/frozen_detector/model.joblib')
+                require(hashlib.sha256(path.read_bytes()).hexdigest()==MODEL_SHA,'Frozen checksum mismatch')
+                bundle=joblib.load(path);require(list(bundle['features'])==FEATURES,'Unexpected frozen features')
+                reference=bundle['model']
+            results.append(evaluate(root,reference))
         except ValueError as exc:
             invalid.append(dict(trial=str(root), invalidationReason=str(exc)))
     require(len({r['runId'] for r in results}) == len(results), 'Duplicate trial IDs')
@@ -212,7 +225,7 @@ def main():
     args.output.write_text(json.dumps(results,indent=2,allow_nan=False)+'\n')
     args.output.with_suffix('.invalid.json').write_text(json.dumps(invalid,indent=2)+'\n')
     for r in results:
-        print(r['runId'], json.dumps({k:r[k] for k in ('currentState','attackEvent','falsePositiveTypes','serviceReadAttempts','decisions','unavailableReadOutcomes','availability','meanAgeSeconds')},allow_nan=False))
+        print(r['runId'], json.dumps({k:r[k] for k in ('currentState','attackEvent','serviceReadAttempts','decisions','unavailableReadOutcomes','availability')},allow_nan=False))
     print('Saved:',args.output)
 
 

@@ -195,6 +195,8 @@ def main(argv=None):
     parser.add_argument('--sample-interval', type=float, default=1)
     parser.add_argument('--update-interval', type=float, default=1)
     parser.add_argument('--read-interval', type=float, default=1)
+    parser.add_argument('--service-window-observations',type=int,choices=(1,6),default=None,
+                        help='Service grouping; enabled primary detector always requires six one-second sources.')
     parser.add_argument('--delay', type=float, default=0)
     parser.add_argument('--loss', type=float, default=0)
     parser.add_argument('--seed', type=int, default=42)
@@ -233,6 +235,8 @@ def main(argv=None):
                     update_interval=args.update_interval, read_interval=args.read_interval,
                     delay=args.delay, loss=args.loss, seed=args.seed,
                     run_id=args.run_id, ditto=args.ditto)
+        if args.service_window_observations is not None:
+            demo['service_window_observations']=args.service_window_observations
     try:
         return run(plan, directory.resolve(), args.smoke, demo)
     except (RuntimeError, ValueError) as exc:

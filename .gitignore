@@ -3,6 +3,7 @@
 venv/
 __pycache__/
 *.pyc
+models/primary_rf_w6/model.joblib
 
 # Credentials
 .env

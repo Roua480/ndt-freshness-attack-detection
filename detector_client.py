@@ -1,4 +1,6 @@
 import json
+import math
+import os
 import select
 import subprocess
 from pathlib import Path
@@ -8,7 +10,7 @@ class DetectorError(RuntimeError):
     """Fatal session failure; the trial must not reuse this session."""
 
 @contextmanager
-def detector_session(enabled):
+def detector_session(enabled,expected_contract=None):
     if not enabled:
         yield None
         return
@@ -17,7 +19,8 @@ def detector_session(enabled):
 
     proc = subprocess.Popen(
         [
-            str(root / ".venv-ml/bin/python"),
+            os.environ.get('EECE499_ML_PYTHON',str(root/'.venv-ml/bin/python') if (root/'.venv-ml/bin/python').exists()
+                           else str(root.parent/'eece499-testbed/.venv-ml/bin/python')),
             str(root / "detector_worker.py")
         ],
         stdin=subprocess.PIPE,
@@ -77,6 +80,8 @@ def detector_session(enabled):
 
         if not ready.get("ready"):
             raise RuntimeError("Detector initialization failed")
+        if expected_contract is not None and any(ready.get(k)!=v for k,v in expected_contract.items()):
+            raise DetectorError('Detector initialization contract mismatch')
 
         def predict(values):
             nonlocal failed
@@ -88,6 +93,13 @@ def detector_session(enabled):
                 response = receive(5)
                 if response.get('prediction') not in (0, 1) or 'attackScore' not in response:
                     raise DetectorError('Invalid detector response')
+                if not isinstance(response['attackScore'],(int,float)) or not math.isfinite(response['attackScore']) or not 0<=response['attackScore']<=1:
+                    raise DetectorError('Invalid detector probability')
+                if 'aggregateId' in values:
+                    for key in ('runId','streamId','sequenceId','aggregateId','sourceSequenceIds'):
+                        if response.get(key)!=values[key]:raise DetectorError('Detector response identity mismatch')
+                    if expected_contract and response.get('modelSha256')!=expected_contract['modelSha256']:
+                        raise DetectorError('Detector response model mismatch')
                 return response
             except Exception as exc:
                 failed = True

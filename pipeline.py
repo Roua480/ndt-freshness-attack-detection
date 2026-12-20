@@ -132,6 +132,8 @@ class DittoClient:
                      and stored.get('values') == payload['values'])
         return dict(status='accepted' if confirmed else 'write_unconfirmed',
                     confirmed=confirmed, acknowledgedMonotonicNs=ack,
+                    ingestionSentMonotonicNs=payload['ingestionSentMonotonicNs'],
+                    confirmedMonotonicNs=time.monotonic_ns(),
                     jsonPayloadBytes=len(json.dumps({'properties': payload}, allow_nan=False).encode()))
 
 
@@ -199,8 +201,15 @@ class DeliverySchedule:
     def offer(self, snapshot):
         stream = snapshot['streamId']
         old = self.latest.get(stream)
+        if old is not None and old['runId']!=snapshot['runId']:
+            raise ValueError('Delivery schedule cannot mix run epochs')
         if old is None or snapshot['sequenceId'] > old['sequenceId']:
             self.latest[stream] = copy.deepcopy(snapshot)
+            if old is not None and old['sequenceId']>self.selected.get(stream,-1):
+                return dict(streamId=stream,sequenceId=old['sequenceId'],
+                            aggregateId=old.get('aggregateId'),status='scheduling_superseded',
+                            supersededBySequenceId=snapshot['sequenceId'],offeredMonotonicNs=time.monotonic_ns())
+        return None
 
     def tick(self, now_ns):
         events = []
@@ -216,6 +225,8 @@ class DeliverySchedule:
                 event = dict(streamId=stream, sequenceId=seq, selectedMonotonicNs=now_ns,
                              scheduledOpportunityMonotonicNs=scheduled,
                              schedulingLatenessNs=now_ns-scheduled)
+                event.update({k:snapshot[k] for k in ('aggregateId','sourceSequenceIds','featureReadyMonotonicNs',
+                              'observationStartMonotonicNs','observationEndMonotonicNs','aggregateCompletedMonotonicNs') if k in snapshot})
                 if self.rng.random() < self.loss:
                     events.append(dict(event, status='configured_drop'))
                     continue

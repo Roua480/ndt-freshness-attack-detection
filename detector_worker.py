@@ -1,43 +1,23 @@
-import hashlib
 import json
 import math
 import sys
 from pathlib import Path
 
-import joblib
 import pandas as pd
+from live_rf_w6 import load_model,contract,validate_aggregate,FEATURES
 
-root = Path(__file__).resolve().parent
-path = root / "models/frozen_detector/model.joblib"
-
-expected = (
-    "b78a8b7cd6a2a935f0caf47198733857"
-    "dc10fc5a5abdb4a65f80732fe217bc16"
-)
-
-actual = hashlib.sha256(path.read_bytes()).hexdigest()
-
-if actual != expected:
-    raise RuntimeError("Frozen model checksum mismatch")
-
-saved = joblib.load(path)
-model = saved["model"]
-features = saved["features"]
-
-if len(features) != 5 or model.n_features_in_ != 5:
-    raise RuntimeError("Unexpected model inputs")
+model = load_model()
+features = FEATURES
 
 attack_index = list(model.classes_).index(1)
 
-print(json.dumps({
-    "ready": True,
-    "modelSha256": actual,
-    "features": features
-}), flush=True)
+print(json.dumps(dict(ready=True,**contract())), flush=True)
 
 for line in sys.stdin:
     try:
-        values = json.loads(line)
+        snapshot = json.loads(line)
+        validate_aggregate(snapshot)
+        values = snapshot['values']
 
         inputs = [float(values[f]) for f in features]
 
@@ -51,7 +31,9 @@ for line in sys.stdin:
 
         result = {
             "prediction": prediction,
-            "attackScore": score
+            "attackScore": score,
+            **{k:snapshot[k] for k in ('runId','streamId','sequenceId','aggregateId','sourceSequenceIds')},
+            'modelSha256':contract()['modelSha256']
         }
 
     except Exception as exc:
