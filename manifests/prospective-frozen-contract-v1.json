@@ -1,7 +1,7 @@
 {
   "schema": "eece499-frozen-collection-v1",
   "status": "frozen-stage-2b",
-  "manifestSha256": "de7c18e360d608c75c8d9305c75b960dc3c46f733909a0e7fde27d932614c219",
+  "manifestSha256": "eef835cf3025fda54cc772cb1aa461350e4a93ca9814ad3a6c0ba8278ed77c7d",
   "manifestCanonicalSha256": "2cbc0e8d22a2a1384f406f55e694f2d35b3b902e9ea5579069ebd2f6e4d5daf2",
   "baseline": {
     "sampleSeconds": 1,

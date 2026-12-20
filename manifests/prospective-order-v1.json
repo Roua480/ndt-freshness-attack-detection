@@ -1,7 +1,7 @@
 {
   "schema": "eece499-collection-order-v1",
   "seed": 4992026,
-  "manifestSha256": "de7c18e360d608c75c8d9305c75b960dc3c46f733909a0e7fde27d932614c219",
+  "manifestSha256": "eef835cf3025fda54cc772cb1aa461350e4a93ca9814ad3a6c0ba8278ed77c7d",
   "trialIds": [
     "prospective-v1-slow-05",
     "prospective-v1-low-08",

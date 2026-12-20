@@ -10,7 +10,7 @@ CATEGORIES = {'normal': ('normal', None), 'slow': ('legitimate-slow', 4),
 SPLITS = ['train'] * 6 + ['validation'] * 3 + ['test'] * 3
 HOLDS = [6, 10, 15] * 4
 ONSETS = [20, 27, 34, 41, 48, 55, 22, 37, 52, 24, 39, 54]
-FROZEN_CONTRACT_SHA256 = 'a785aeb558d4049b29b79cb817d320d10be3b38c4de7ddcc7aef660cff90ada7'
+FROZEN_CONTRACT_SHA256 = '09b02a0665a322980dec6e206258d4b82dac02183fadb02475354a9e17ff3ef8'
 
 
 def require(condition, message):
