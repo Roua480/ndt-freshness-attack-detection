@@ -5,7 +5,7 @@ pilot directory remains unchanged, including its original main-execution lock.
 The main runner writes a separate authorization referencing that seal and the
 exact 200-trial ledger. It cannot execute fallback or pilot rows.
 
-Output: /home/roua-hc/EECE499/sync-campaign-main-v1/
+Output: /home/roua-hc/EECE499/sync-campaign-main-v2/
 Use the existing checkout on codex/sync-campaign-design-pilot. Do not change
 source revision, model or packages while the service runs.
 
@@ -49,8 +49,8 @@ inspection and a trial-start record. No sudo password or credentials go in chat.
 Progress:
 
     python3 -B sync_campaign_main.py --status
-    systemctl status eece499-sync-main-v1.service --no-pager
-    tail -n 12 /home/roua-hc/EECE499/sync-campaign-main-v1/supervisor.log
+    systemctl status eece499-sync-main-v2.service --no-pager
+    tail -n 12 /home/roua-hc/EECE499/sync-campaign-main-v2/supervisor.log
 
 Progress and ETA depend only on execution times. Attempts use exclusive
 directories and immutable IDs. Each completed trial is independently audited
@@ -84,3 +84,6 @@ Preparation passed 126 non-attack tests, replayed all six pilots (174 exact
 aggregates), and preserved 166 pilot files plus historical frozen artifacts.
 Evidence: sync-main-preparation-v1/preparation-verification.json and
 sync-main-unit-tests-a01.log outside frozen datasets.
+
+
+Startup amendment: the first service launch failed Git ownership validation before any trial began. Its v1 authorization, persistence proof and logs are preserved. The v2 service performs local Git reads as the checkout owner, without global trust exceptions. The detached proof now verifies the complete execution startup context. All 131 tests passed; see sync-main-unit-tests-a03.log. No trials were retried, because no trial had started.

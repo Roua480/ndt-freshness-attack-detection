@@ -4,7 +4,7 @@ import tempfile
 from pathlib import Path
 import unittest
 from unittest.mock import patch
-from sync_campaign_main import state,environment_line,progress,check_remaining_disk,remote_revision
+from sync_campaign_main import state,environment_line,progress,check_remaining_disk,remote_revision,git
 from sync_campaign_main_audit import summarize
 from sync_campaign_contract import build
 from sync_campaign_pilot import write_new
@@ -121,3 +121,24 @@ class MainCampaignTests(unittest.TestCase):
             self.assertEqual(remote_revision(),'abc')
             self.assertNotIn('user',command.call_args.kwargs)
             self.assertEqual(command.call_args.kwargs['env']['GIT_TERMINAL_PROMPT'],'0')
+
+    def test_system_service_local_git_uses_checkout_owner_without_sudo_environment(self):
+        from types import SimpleNamespace
+        account=SimpleNamespace(pw_dir='/home/research',pw_name='research',pw_gid=1000)
+        with patch('sync_campaign_main.os.geteuid',return_value=0), \
+             patch('sync_campaign_main.ROOT') as root, \
+             patch.dict('os.environ',{},clear=True), \
+             patch('sync_campaign_main.pwd.getpwuid',return_value=account), \
+             patch('sync_campaign_main.os.getgrouplist',return_value=[1000]), \
+             patch('sync_campaign_main.subprocess.check_output',return_value='abc\n') as command:
+            root.stat.return_value.st_uid=1000
+            self.assertEqual(git('rev-parse','HEAD'),'abc')
+            kw=command.call_args.kwargs
+            self.assertEqual((kw['user'],kw['group'],kw['env']['HOME']),(1000,1000,'/home/research'))
+            self.assertNotIn('safe.directory',' '.join(command.call_args.args[0]))
+
+    def test_ordinary_local_git_keeps_user_identity(self):
+        with patch('sync_campaign_main.os.geteuid',return_value=1000), \
+             patch('sync_campaign_main.subprocess.check_output',return_value='abc\n') as command:
+            self.assertEqual(git('rev-parse','HEAD'),'abc')
+            self.assertNotIn('user',command.call_args.kwargs)

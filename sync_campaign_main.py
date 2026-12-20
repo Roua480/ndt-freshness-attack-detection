@@ -27,13 +27,13 @@ from prospective_collect import ground_truth,audit_requests
 from prospective_batch import Ledger,ResourceWatch,audit_resources
 from workloads import probe_code
 
-from sync_campaign_pilot import (ROOT,sha,load,records,write_new,git,verify_design,
+from sync_campaign_pilot import (ROOT,sha,load,records,write_new,verify_design,
                                  model_environment,actual_phase)
 
 DESIGN=ROOT.parent/'sync-campaign-design-pilot-v1'
-OUTPUT=ROOT.parent/'sync-campaign-main-v1'
-UNIT='eece499-sync-main-v1'
-ENV_FILE=Path('/run/eece499-sync-main-v1.env')
+OUTPUT=ROOT.parent/'sync-campaign-main-v2'
+UNIT='eece499-sync-main-v2'
+ENV_FILE=Path('/run/eece499-sync-main-v2.env')
 START_REVISION='c86ad6fd6570cd179e9787ce6a5237e2bab12059'
 NEW_SOURCES=('sync_campaign_main.py','sync_campaign_main_audit.py')
 
@@ -48,6 +48,19 @@ def approved_rows(design=DESIGN):
 def environment_line(key,value):
     require(value and all(c not in value for c in ('\n','\r','\0')),'Missing/unsupported environment value: '+key)
     return key+'="'+value.replace('\\','\\\\').replace('"','\\"')+'"\n'
+
+
+def git(*args):
+    """Read local provenance as the checkout owner, including inside systemd."""
+    identity={}
+    env=dict(os.environ,GIT_TERMINAL_PROMPT='0',GIT_ASKPASS='',SSH_ASKPASS='')
+    if os.geteuid()==0:
+        uid=ROOT.stat().st_uid
+        require(uid>0,'Expected a researcher-owned checkout')
+        account=pwd.getpwuid(uid)
+        env.update(HOME=account.pw_dir,USER=account.pw_name,LOGNAME=account.pw_name)
+        identity=dict(user=uid,group=account.pw_gid,extra_groups=os.getgrouplist(account.pw_name,account.pw_gid))
+    return subprocess.check_output(['git','-C',str(ROOT),*args],text=True,timeout=30,env=env,**identity).strip()
 
 
 def remote_revision():
@@ -176,14 +189,17 @@ def manager_properties(unit):
 
 def persistent_probe(output):
     proof=output/'persistence-proof.json'; name=UNIT+'-proof'
-    code="import json,os,time; from pathlib import Path; time.sleep(3); Path("+repr(str(proof))+ ").write_text(json.dumps(dict(pid=os.getpid(),ppid=os.getppid(),invocationId=os.environ.get('INVOCATION_ID'),cgroup=Path('/proc/self/cgroup').read_text(),completedUnixNs=time.time_ns())))"
+    code="import json,os,time; from pathlib import Path; from sync_campaign_main import verify_execution; verify_execution(Path("+repr(str(output))+")); time.sleep(3); Path("+repr(str(proof))+ ").write_text(json.dumps(dict(pid=os.getpid(),ppid=os.getppid(),invocationId=os.environ.get('INVOCATION_ID'),cgroup=Path('/proc/self/cgroup').read_text(),executionStartupVerified=True,completedUnixNs=time.time_ns())))"
     subprocess.run(['systemd-run','--unit',name,'--property=Type=exec','--property=RemainAfterExit=yes',
+                    '--property=WorkingDirectory='+str(ROOT),
+                    '--property=StandardOutput=append:'+str(output/'persistence-proof.log'),
+                    '--property=StandardError=append:'+str(output/'persistence-proof.log'),
                     '/usr/bin/python3','-B','-c',code],check=True)
     deadline=time.monotonic()+20
     while not proof.exists():
         require(time.monotonic()<deadline,'Detached persistence proof did not complete'); time.sleep(.2)
     p=load(proof); state=manager_properties(name)
-    require(p['ppid']==1 and p['invocationId'] and '/system.slice/'+name+'.service' in p['cgroup'] and state['Result']=='success','System-manager persistence proof failed')
+    require(p['ppid']==1 and p['invocationId'] and p['executionStartupVerified'] and '/system.slice/'+name+'.service' in p['cgroup'] and state['Result']=='success','System-manager persistence/startup proof failed')
     write_new(output/'persistence-verification.json',dict(status='PASS',proof=p,unit=state,
         mechanism='System-manager-owned cgroup and PPID 1 after systemd-run client exited; not an SSH/session child'),True)
     subprocess.run(['systemctl','stop',name],check=True)
@@ -194,7 +210,7 @@ def launch(output):
     require(output.absolute()==OUTPUT and not output.exists(),'Fresh fixed main output directory required; existing campaign requires reviewed resume')
     config,seal,rows=approved_rows()
     require(not git('status','--porcelain'),'Clean committed checkout required')
-    subprocess.run(['git','-C',str(ROOT),'merge-base','--is-ancestor',START_REVISION,'HEAD'],check=True)
+    git('merge-base','--is-ancestor',START_REVISION,'HEAD')
     revision=git('rev-parse','HEAD')
     require(remote_revision()==revision,'GitHub and Ubuntu differ')
     require(model_environment()==config['modelEnvironment'],'ML environment changed since freeze')
@@ -211,7 +227,6 @@ def launch(output):
     for name in ('main-full-ledger.jsonl','design-seal.json'):
         with (output/name).open('xb') as f:f.write((DESIGN/name).read_bytes());f.flush();os.fsync(f.fileno())
         (output/name).chmod(0o444)
-    persistent_probe(output)
     write_new(output/'execution-authorization.json',dict(schema='approved-sync-main-execution-v1',
         plan='full',approvedTrials=200,startingRevision=START_REVISION,executionRevision=revision,
         executionSourceSha256={name:sha(ROOT/name) for name in NEW_SOURCES},
@@ -219,6 +234,7 @@ def launch(output):
         authorizedUnixNs=time.time_ns(),authority='Explicit user approval of the frozen full campaign',
         noAutomaticRetries=True,stopOnTechnicalFailure=True,supervision='systemd system service; Restart=no; KillMode=control-group; sleep/idle inhibitor'),True)
     Ledger(output/'execution-ledger').append('main_authorized',authorizationSha256=sha(output/'execution-authorization.json'))
+    persistent_probe(output)
     start_service(output)
 
 

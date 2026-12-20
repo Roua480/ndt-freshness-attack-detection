@@ -1,0 +1,22 @@
+{
+  "status": "SERVICE_STARTUP_FAILED_BEFORE_FIRST_TRIAL",
+  "failedExecutionRevision": "66c6b3aba125014a704a95f9464ba4a4cdf12bc1",
+  "preservedOutput": "/home/roua-hc/EECE499/sync-campaign-main-v1",
+  "persistenceProof": "PASS",
+  "serviceResult": "exit-code",
+  "serviceExitStatus": 1,
+  "cause": "Git ownership validation under system-manager root context",
+  "attempted": 0,
+  "valid": 0,
+  "invalid": 0,
+  "incomplete": 0,
+  "correction": "Local Git provenance subprocess drops to checkout-owner uid/gid and home; systemd proof additionally validates full execution startup before trials",
+  "newOutput": "/home/roua-hc/EECE499/sync-campaign-main-v2",
+  "testsPassed": 131,
+  "testsFailed": 0,
+  "testsSkipped": 0,
+  "testLog": "/home/roua-hc/EECE499/sync-main-unit-tests-a03.log",
+  "globalGitTrustChanged": false,
+  "workloadSettingsChanged": false,
+  "privilegedProofStillRequired": true
+}
