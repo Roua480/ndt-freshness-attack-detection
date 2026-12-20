@@ -201,7 +201,8 @@ def compare(inputs,rf,output):
     require(input_before==frozen_files(inputs) and rf_before==frozen_files(rf),'Frozen reconstruction/RF artifacts changed')
     require(not guard.denied,'Forbidden file access attempted')
     write_csv(output/'lr-candidate-metrics.csv',candidate_rows)
-    write_csv(output/'comparative-summary.csv',summary_rows)
+    write_csv(output/'comparative-summary.csv',summary_rows,
+              sorted({key for row in summary_rows for key in row}))
     write_csv(output/'selected-category-metrics.csv',category_rows)
     # Nested witness evidence stays JSON; the flat event file carries first-detection fields.
     flat=[]
