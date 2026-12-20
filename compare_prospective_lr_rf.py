@@ -28,6 +28,10 @@ CS=(0.1,1.0,10.0)
 LR_PARAMS=dict(solver='lbfgs',l1_ratio=0.0,class_weight='balanced',random_state=499,max_iter=10000,tol=1e-8)
 
 
+def write_comparative_summary(path, rows):
+    write_csv(path,rows,sorted({key for row in rows for key in row}))
+
+
 class ComparisonGuard:
     def __init__(self,reconstruction,rf,output):
         self.reconstruction=reconstruction.resolve();self.rf=rf.resolve();self.output=output.resolve()
@@ -201,8 +205,7 @@ def compare(inputs,rf,output):
     require(input_before==frozen_files(inputs) and rf_before==frozen_files(rf),'Frozen reconstruction/RF artifacts changed')
     require(not guard.denied,'Forbidden file access attempted')
     write_csv(output/'lr-candidate-metrics.csv',candidate_rows)
-    write_csv(output/'comparative-summary.csv',summary_rows,
-              sorted({key for row in summary_rows for key in row}))
+    write_comparative_summary(output/'comparative-summary.csv',summary_rows)
     write_csv(output/'selected-category-metrics.csv',category_rows)
     # Nested witness evidence stays JSON; the flat event file carries first-detection fields.
     flat=[]

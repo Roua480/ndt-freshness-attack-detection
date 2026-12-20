@@ -1,10 +1,12 @@
 """Synthetic train-only/policy tests, never live workloads or held-out data."""
 import copy
+import csv
+import tempfile
 from pathlib import Path
 import unittest
 import numpy as np
 import pandas as pd
-from compare_prospective_lr_rf import FEATURES,ComparisonGuard,LR_PARAMS,pipeline
+from compare_prospective_lr_rf import FEATURES,ComparisonGuard,LR_PARAMS,pipeline,write_comparative_summary
 from lr_operational_policy import POLICY,operational_events
 
 NS=10**9
@@ -88,6 +90,16 @@ class OperationalTests(unittest.TestCase):
 
 
 class PipelineTests(unittest.TestCase):
+    def test_mixed_policy_csv_preserves_additional_horizon_fields(self):
+        rows=[dict(policy='A',detected=9),dict(policy='B',detected=9,incomplete_source_horizons=0)]
+        with tempfile.TemporaryDirectory() as root:
+            path=Path(root)/'summary.csv'
+            write_comparative_summary(path,rows)
+            with path.open() as stream:
+                actual=list(csv.DictReader(stream))
+        self.assertEqual(actual[0]['incomplete_source_horizons'],'')
+        self.assertEqual(actual[1]['incomplete_source_horizons'],'0')
+
     def test_scaler_fit_only_train_and_frozen_l2_order(self):
         X=pd.DataFrame(np.arange(50).reshape(10,5),columns=FEATURES,dtype=float);y=np.array([0,1]*5)
         model=pipeline(1.0);model.fit(X,y)
