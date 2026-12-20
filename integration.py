@@ -76,6 +76,14 @@ def run_demo(net, plan, directory, config):
     schedule = DeliverySchedule(int(config['update_interval']*1e9),
                                 int(config['delay']*1e9), config['loss'],
                                 config['seed'], next_due_ns=start_ns)
+    if use_w6:
+        # Expose the existing grid; never re-anchor it to a source group or attack.
+        with (directory/'timing-origin.json').open('x',encoding='utf-8') as timing:
+            json.dump(dict(runId=run_id,measurementStartMonotonicNs=start_ns,
+                           plannedMeasurementEndMonotonicNs=end_ns,
+                           synchronizationAnchorMonotonicNs=start_ns,
+                           updateIntervalNs=schedule.interval_ns,
+                           clock='shared host monotonic_ns'),timing)
 
     def sender():
         try:
