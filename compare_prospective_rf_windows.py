@@ -109,8 +109,8 @@ def forest_fingerprint(model):
     return h.hexdigest()
 
 
-def event_analysis(events,rows,predictions):
-    actual=[e for e in events if e['split']=='validation' and e['actual_attack_event']]
+def event_analysis(events,rows,predictions,split='validation'):
+    actual=[e for e in events if e['split']==split and e['actual_attack_event']]
     require(len(actual)==9 and len({e['trial_id'] for e in actual})==9,'Validation attack event count mismatch')
     output=[]
     for event in actual:

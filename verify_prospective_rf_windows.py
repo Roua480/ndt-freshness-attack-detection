@@ -57,9 +57,9 @@ def same_metrics(a,b):
         else:ensure(v==b[k],'Metric mismatch: '+k)
 
 
-def independent_events(events,rows,pred):
+def independent_events(events,rows,pred,split='validation'):
     result=[]
-    for event in [e for e in events if e['split']=='validation' and e['actual_attack_event']]:
+    for event in [e for e in events if e['split']==split and e['actual_attack_event']]:
         a,b=event['ground_truth']['actualStartMonotonicNs'],event['ground_truth']['actualEndMonotonicNs']
         matched=[(r,int(p)) for r,p in zip(rows,pred) if r['trial_id']==event['trial_id'] and int(r['label'])==1]
         ensure(all(int(r['window_start_ns'])<b and int(r['window_end_ns'])>a for r,p in matched),'Event overlap mismatch')

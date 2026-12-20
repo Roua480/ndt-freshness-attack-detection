@@ -47,9 +47,9 @@ def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def numeric(value):return type(value) in (int,float) and math.isfinite(value) and value>=0
 
 
-def load_source(raw,spec,event,hashes,accesses):
+def load_source(raw,spec,event,hashes,accesses,allowed_splits=ALLOWED_SPLITS):
     # Refuse test BEFORE constructing or accessing any trial raw path.
-    require(spec['split'] in ALLOWED_SPLITS,'Held-out raw access prohibited')
+    require(spec['split'] in allowed_splits,'Held-out raw access prohibited')
     trial=raw/'prospective'/spec['trialId']/event['attemptId']
     require(event['valid'] is True and event['evidencePath']==str(trial),'Accepted attempt mismatch')
     def read(relative,jsonl=False):
@@ -110,8 +110,8 @@ def validate_source(obs,baseline,run,start,end):
         old=dict(x['cumulativeCountersEnd'],statusMonotonicNs=x['sourceStatusEndMonotonicNs']);previous_end=b
 
 
-def aggregate(obs,spec,truth,context,width,collector_sha):
-    require(spec['split'] in ALLOWED_SPLITS,'Held-out reconstruction prohibited')
+def aggregate(obs,spec,truth,context,width,collector_sha,allowed_splits=ALLOWED_SPLITS):
+    require(spec['split'] in allowed_splits,'Held-out reconstruction prohibited')
     require(width in WINDOWS,'Unsupported candidate window')
     attack=truth if spec['mode']=='attack' else None
     rows=[]

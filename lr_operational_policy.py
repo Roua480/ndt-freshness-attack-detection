@@ -27,8 +27,8 @@ def augment_policy_a(records,summary):
     return out,result
 
 
-def operational_events(events,rows,predictions,sources,horizon_seconds=60):
-    actual=[e for e in events if e['split']=='validation' and e['actual_attack_event']]
+def operational_events(events,rows,predictions,sources,horizon_seconds=60,split='validation'):
+    actual=[e for e in events if e['split']==split and e['actual_attack_event']]
     if len(actual)!=9:raise ValueError('All nine validation attacks must remain present')
     output=[]
     for event in actual:

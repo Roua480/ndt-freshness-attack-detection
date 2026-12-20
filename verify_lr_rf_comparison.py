@@ -28,10 +28,10 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def digest(v):return hashlib.sha256(json.dumps(v,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
 
 
-def independent_b(events,groups,predictions,source):
+def independent_b(events,groups,predictions,source,split='validation'):
     result=[]
     for event in events:
-        if event['split']!='validation' or not event['actual_attack_event']:continue
+        if event['split']!=split or not event['actual_attack_event']:continue
         identity=event['trial_id'];truth=event['ground_truth'];a=truth['actualStartMonotonicNs'];b=truth['actualEndMonotonicNs'];deadline=a+60*10**9
         s=source[identity];obs=s['observations'];candidate=[];used=set();unrelated=unwitnessed=too_late=0
         trial=[g for g in groups if g['trial_id']==identity]
