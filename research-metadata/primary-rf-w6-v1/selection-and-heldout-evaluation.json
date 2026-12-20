@@ -1,0 +1,413 @@
+{
+  "schema": "primary-rf-w6-selection-and-heldout-metadata-v1",
+  "selection_sha256": "ff008f74b7acae746f9da7dac06bdac9a15c029bb691843b317b4e3c808b0e1c",
+  "model_sha256": "5581d323b33c6a5fe6bc10cc012496118a1d412c31037dee8a5b1a41d8b71d01",
+  "selection_created_utc": "2026-12-20T15:53:08.436308+00:00",
+  "selection_seal_unix_ns": 1797781988613783992,
+  "first_heldout_access_ns": 1797782044250988164,
+  "classifier": "RandomForestClassifier",
+  "nominal_window_s": 6,
+  "features": [
+    "active_http_connections",
+    "incomplete_http_requests",
+    "max_incomplete_age_seconds",
+    "accepted_connections_per_window",
+    "completed_requests_per_window"
+  ],
+  "feature_units": [
+    "connections",
+    "requests",
+    "seconds",
+    "count/actual window",
+    "count/actual window"
+  ],
+  "parameters": {
+    "n_estimators": 200,
+    "max_depth": 4,
+    "min_samples_leaf": 2,
+    "class_weight": "balanced",
+    "random_state": 499
+  },
+  "threshold": {
+    "attack_probability": 0.5,
+    "tie": "class 0",
+    "implementation": "unchanged sklearn RandomForestClassifier.predict"
+  },
+  "aggregation_policy": {
+    "schema": "prospective-window-reconstruction-v1",
+    "anchor": "first original service observation start",
+    "grouping": "W consecutive nominal-one-second observations, non-overlapping; not exact wall-clock bins",
+    "firstObservation": "retain shortened initial observation",
+    "tail": "discard incomplete trailing groups",
+    "durations": "preserve actual monotonic boundaries and durations; no interpolation, rounding or normalization",
+    "gauges": "final constituent observation",
+    "counts": "sum validated contiguous deltas; verify cumulative end minus start",
+    "label": "attack_start < window_end and attack_end > window_start; non-attack modes are benign",
+    "closure": "strict window_start < attack_end < window_end: retain in all-windows audit, exclude classifier CSV",
+    "split": "frozen trial-level assignments; train/validation only",
+    "features": [
+      "active_http_connections",
+      "incomplete_http_requests",
+      "max_incomplete_age_seconds",
+      "accepted_connections_per_window",
+      "completed_requests_per_window"
+    ],
+    "windows": [
+      1,
+      3,
+      6,
+      8,
+      10,
+      15,
+      20,
+      25
+    ],
+    "exploratoryAboveSeconds": 10,
+    "allActualAttackEvents": "retain independent event catalogue irrespective of eligible windows"
+  },
+  "aggregation_scope_override": "Apply the same frozen W=6 grouping/features/labels to test only; original train/validation-only tool defaults stay unchanged.",
+  "event_policy": {
+    "version": 1,
+    "horizon_seconds": 60,
+    "clock": "original shared monotonic_ns",
+    "A": "Classification-eligible source-positive groups; identical to prior RF analysis.",
+    "B": "All completed validation groups, including attack-closure-straddling groups.",
+    "association": [
+      "same validation trial",
+      "window_start < actual_attack_end and window_end > actual_attack_start",
+      "at least one constituent service sourceStatusEnd in [attack_start, attack_end), no later than window end, with incomplete_http_requests > 0",
+      "attack_start <= feature_available <= attack_start + 60 seconds"
+    ],
+    "timing": "First attributable prediction=1 ordered by feature_available, window_end, sample_id.",
+    "active": "feature_available < actual_attack_end",
+    "late": "actual_attack_end <= feature_available <= horizon_end",
+    "denominators": "All nine actual validation attacks; no event removed for zero opportunities or incomplete window coverage.",
+    "limits": [
+      "Witness verifies attack-period incomplete service activity, not causal responsibility for the model prediction.",
+      "Aggregated telemetry cannot identify the particular connection causing a prediction.",
+      "Measured/source/completed-window horizon coverage are reported separately.",
+      "No feature-ready offline delay is live NDT, polling, inference-completion or synchronization latency."
+    ]
+  },
+  "event_scope_override": "Same A/B algorithms and 60-second B horizon, split=test; all nine actual events retained.",
+  "source_revisions": {
+    "start": "0a029c6f0b9c136be14aaba749a2efa7cfe687cb",
+    "selection_tool": "dea734ee2e8342cd1384ed061dd108a7dd69b2e7",
+    "collection": "4422376d85b1278c5332c623222516696d6eae52",
+    "reconstruction": "eb6233e73d0a3ce072d7169ba58cd5cf8c37ac4e",
+    "RF": "f93429c5fc7ac20edcc3b4721c0b948f52359d16",
+    "LR_comparison": "a041c1713e52e3e8b5a22000cb3fd6788f0a3ed8"
+  },
+  "dataset_manifest_sha256": "eef835cf3025fda54cc772cb1aa461350e4a93ca9814ad3a6c0ba8278ed77c7d",
+  "heldout_trial_ids": [
+    "prospective-v1-high-10",
+    "prospective-v1-high-11",
+    "prospective-v1-high-12",
+    "prospective-v1-low-10",
+    "prospective-v1-low-11",
+    "prospective-v1-low-12",
+    "prospective-v1-medium-10",
+    "prospective-v1-medium-11",
+    "prospective-v1-medium-12",
+    "prospective-v1-normal-10",
+    "prospective-v1-normal-11",
+    "prospective-v1-normal-12",
+    "prospective-v1-slow-10",
+    "prospective-v1-slow-11",
+    "prospective-v1-slow-12"
+  ],
+  "accepted_attempts": {
+    "prospective-v1-slow-12": "a01",
+    "prospective-v1-slow-10": "a01",
+    "prospective-v1-normal-11": "a01",
+    "prospective-v1-low-10": "a01",
+    "prospective-v1-normal-10": "a01",
+    "prospective-v1-medium-10": "a01",
+    "prospective-v1-high-10": "a01",
+    "prospective-v1-high-12": "a01",
+    "prospective-v1-high-11": "a01",
+    "prospective-v1-low-11": "a01",
+    "prospective-v1-normal-12": "a01",
+    "prospective-v1-low-12": "a01",
+    "prospective-v1-medium-12": "a01",
+    "prospective-v1-slow-11": "a01",
+    "prospective-v1-medium-11": "a01"
+  },
+  "no_fit_or_reselection": true,
+  "LR_validation_preserved": true,
+  "verification": {
+    "status": "PASS",
+    "selection_predates_heldout_access": true,
+    "selection_sha256": "ff008f74b7acae746f9da7dac06bdac9a15c029bb691843b317b4e3c808b0e1c",
+    "first_evaluation_heldout_access_ns": 1797782044250988164,
+    "seal_unix_ns": 1797781988613783992,
+    "trials": 15,
+    "category_counts": {
+      "normal": 3,
+      "slow": 3,
+      "low": 3,
+      "medium": 3,
+      "high": 3
+    },
+    "attack_events": 9,
+    "independently_reconstructed_groups": 285,
+    "source_observations": 1785,
+    "discarded_tail_observations": 75,
+    "exact_features": [
+      "active_http_connections",
+      "incomplete_http_requests",
+      "max_incomplete_age_seconds",
+      "accepted_connections_per_window",
+      "completed_requests_per_window"
+    ],
+    "predictions_identical": true,
+    "probability_replay": {
+      "absolute_tolerance": 1e-14,
+      "relative_tolerance": 0,
+      "maximum_absolute_difference": 1.1102230246251565e-16,
+      "nonidentical_probability_count": 3,
+      "bitwise_identical": false,
+      "threshold_decisions_identical": true
+    },
+    "independent_metrics_match": true,
+    "policy_A_independently_recomputed": true,
+    "policy_B_independently_recomputed": true,
+    "misses_retained": true,
+    "raw_and_frozen_artifacts_unchanged": true,
+    "selected_model_unchanged": true,
+    "fit_calls": 0,
+    "other_models_evaluated": 0,
+    "command": [
+      "verify_frozen_heldout_precision.py",
+      "--selection-directory",
+      "/home/roua-hc/EECE499/prospective-heldout-rf-w6-v1"
+    ],
+    "verifier_sha256": "968ed0de28621648792da86d96b8cb3f58650b4e6bad5b2ff7c55d4db4eedd49"
+  },
+  "heldout_results": {
+    "schema": "eece499-independent-heldout-rf-w6-v1",
+    "selection_sha256": "ff008f74b7acae746f9da7dac06bdac9a15c029bb691843b317b4e3c808b0e1c",
+    "model_sha256": "5581d323b33c6a5fe6bc10cc012496118a1d412c31037dee8a5b1a41d8b71d01",
+    "independent_heldout": true,
+    "no_fit": true,
+    "no_model_or_window_reselection": true,
+    "features": [
+      "active_http_connections",
+      "incomplete_http_requests",
+      "max_incomplete_age_seconds",
+      "accepted_connections_per_window",
+      "completed_requests_per_window"
+    ],
+    "nominal_window_s": 6,
+    "test_trials": 15,
+    "category_trial_counts": {
+      "normal": 3,
+      "slow": 3,
+      "low": 3,
+      "medium": 3,
+      "high": 3
+    },
+    "actual_attack_events": 9,
+    "source_observations": 1785,
+    "all_completed_windows": 285,
+    "classification_eligible_windows": 276,
+    "closure_straddling_windows": 9,
+    "incomplete_tail_observations": 75,
+    "sample_metrics": {
+      "TP": 15,
+      "TN": 261,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "accuracy": 1.0,
+      "samples": 276,
+      "positive_samples": 15,
+      "negative_samples": 261,
+      "precision_defined": true,
+      "recall_defined": true,
+      "confusion_matrix": [
+        [
+          261,
+          0
+        ],
+        [
+          0,
+          15
+        ]
+      ]
+    },
+    "category_metrics": {
+      "normal": {
+        "TP": 0,
+        "TN": 57,
+        "FP": 0,
+        "FN": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "accuracy": 1.0,
+        "samples": 57,
+        "positive_samples": 0,
+        "negative_samples": 57,
+        "precision_defined": false,
+        "recall_defined": false,
+        "confusion_matrix": [
+          [
+            57,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "slow": {
+        "TP": 0,
+        "TN": 57,
+        "FP": 0,
+        "FN": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "accuracy": 1.0,
+        "samples": 57,
+        "positive_samples": 0,
+        "negative_samples": 57,
+        "precision_defined": false,
+        "recall_defined": false,
+        "confusion_matrix": [
+          [
+            57,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "low": {
+        "TP": 5,
+        "TN": 49,
+        "FP": 0,
+        "FN": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "accuracy": 1.0,
+        "samples": 54,
+        "positive_samples": 5,
+        "negative_samples": 49,
+        "precision_defined": true,
+        "recall_defined": true,
+        "confusion_matrix": [
+          [
+            49,
+            0
+          ],
+          [
+            0,
+            5
+          ]
+        ]
+      },
+      "medium": {
+        "TP": 5,
+        "TN": 49,
+        "FP": 0,
+        "FN": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "accuracy": 1.0,
+        "samples": 54,
+        "positive_samples": 5,
+        "negative_samples": 49,
+        "precision_defined": true,
+        "recall_defined": true,
+        "confusion_matrix": [
+          [
+            49,
+            0
+          ],
+          [
+            0,
+            5
+          ]
+        ]
+      },
+      "high": {
+        "TP": 5,
+        "TN": 49,
+        "FP": 0,
+        "FN": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "accuracy": 1.0,
+        "samples": 54,
+        "positive_samples": 5,
+        "negative_samples": 49,
+        "precision_defined": true,
+        "recall_defined": true,
+        "confusion_matrix": [
+          [
+            49,
+            0
+          ],
+          [
+            0,
+            5
+          ]
+        ]
+      }
+    },
+    "policy_A": {
+      "total_attack_events": 9,
+      "covered_attack_events": 9,
+      "zero_coverage_events": 0,
+      "detected_events": 9,
+      "source_window_coverage": 1.0,
+      "conditional_detector_event_recall": 1.0,
+      "end_to_end_offline_event_recall": 1.0,
+      "median_window_end_delay_seconds": 5.378168815,
+      "median_feature_available_delay_seconds": 5.378190815,
+      "delay_denominator_detected_events": 9,
+      "active_events": 9,
+      "late_events": 0,
+      "missed_events": 0
+    },
+    "policy_B": {
+      "total_attack_events": 9,
+      "covered_attack_events": 9,
+      "zero_coverage_events": 0,
+      "detected_events": 9,
+      "source_window_coverage": 1.0,
+      "conditional_detector_event_recall": 1.0,
+      "end_to_end_offline_event_recall": 1.0,
+      "active_events": 9,
+      "late_events": 0,
+      "missed_events": 0,
+      "median_window_end_delay_seconds": 5.378168815,
+      "median_feature_available_delay_seconds": 5.378190815,
+      "delay_denominator_detected_events": 9,
+      "incomplete_measurement_horizons": 0,
+      "incomplete_source_horizons": 0,
+      "incomplete_completed_window_horizons": 3,
+      "attacks_overlapping_discarded_tails": 0
+    },
+    "timing": "Offline reconstructed source feature-ready opportunity only; not live synchronization/inference latency"
+  },
+  "artifact_directory": "/home/roua-hc/EECE499/prospective-heldout-rf-w6-v1",
+  "original_replay_failure_preserved": true,
+  "live_deployment_performed": false
+}
