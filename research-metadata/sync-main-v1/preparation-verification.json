@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "pilotEvidenceReplay": [
+    {
+      "trialId": "syncpilot-v1-B0-normal-r01",
+      "status": "PASS",
+      "groups": 29
+    },
+    {
+      "trialId": "syncpilot-v1-B0-medium-r01",
+      "status": "PASS",
+      "groups": 29
+    },
+    {
+      "trialId": "syncpilot-v1-B0-slow-r02",
+      "status": "PASS",
+      "groups": 29
+    },
+    {
+      "trialId": "syncpilot-v1-I24-medium-r02",
+      "status": "PASS",
+      "groups": 29
+    },
+    {
+      "trialId": "syncpilot-v1-L30-medium-r04",
+      "status": "PASS",
+      "groups": 29
+    },
+    {
+      "trialId": "syncpilot-v1-D5-medium-r03",
+      "status": "PASS",
+      "groups": 29
+    }
+  ],
+  "exactAggregateComparisons": 174,
+  "frozenPilotFilesUnchanged": 166,
+  "historicalArtifactsUnchanged": true,
+  "syntaxFiles": 64,
+  "modelSha256": "5581d323b33c6a5fe6bc10cc012496118a1d412c31037dee8a5b1a41d8b71d01",
+  "tests": {
+    "passed": 126,
+    "failed": 0,
+    "skipped": 0,
+    "log": "/home/roua-hc/EECE499/sync-main-unit-tests-a01.log"
+  },
+  "noNewExperiments": true,
+  "heldoutObservationsRead": false
+}
