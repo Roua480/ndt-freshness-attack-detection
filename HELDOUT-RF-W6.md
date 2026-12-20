@@ -59,3 +59,22 @@ results do not revise selection. Offline feature-ready delays omit inference,
 polling, Ditto and synchronization effects. This stage does not deploy a model,
 change live observation generation or establish live detection latency. Stop for
 review before live integration or synchronization experiments.
+
+## Preserved strict replay failure and supplemental precision audit
+
+The first independent replay encountered a maximum 1.11e-16 probability
+difference (3/285 entries); every predicted class matched. Parallel tree-probability
+summation need not be bitwise identical. Its log/journal and the original frozen
+verifier are preserved unchanged. This is not a model/schema incompatibility.
+
+`verify_frozen_heldout_precision.py` is a separate supplemental replay, with an
+explicit `replay-amendment-v1.json` binding it to the unchanged pre-test selection
+SHA and its own code SHA. It uses absolute probability tolerance 1e-14 and zero
+relative tolerance, reports every numerical discrepancy, and still requires exact
+threshold decisions, predictions, metrics and event records. It writes a distinct
+a02 access journal. No original evaluation or model is rerun or changed. The
+supplemental command is:
+
+```sh
+"$ML" -B verify_frozen_heldout_precision.py --selection-directory "$OUT"
+```
