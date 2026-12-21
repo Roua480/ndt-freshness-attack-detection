@@ -74,7 +74,7 @@ def prepare(root,output,expected_rows):
     require(all(sha(root/n)==h for n,h in m['sourceSha256'].items() if n!='final_sync_campaign.py'),'Experimental implementation changed')
     index=len(list(output.glob('recovery-amendment-*.json')))+1
     require(index in (1,2,3),'No further replacements authorized')
-    target=TARGETS[index-1];expected=(9,42,128)[index-1];compatfile=f'recovery-compatibility-a{index:02}.json'
+    target=TARGETS[index-1];expected=(9,42,128)[index-1];compatfile='recovery-compatibility-a03-verified.json' if index==3 else f'recovery-compatibility-a{index:02}.json'
     compat=load(output/compatfile)
     require(compat['status']=='PASS' and compat['validTrialsReplayed']==expected and not compat['experimentalSemanticsChanged'],'Prior audits must pass')
     for e in compat['checks']:
