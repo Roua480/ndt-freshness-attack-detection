@@ -1,4 +1,4 @@
-"""Approved 150-trial LR/W1 campaign; reuse validated trial execution and auditing."""
+"""Sealed LR/W1 campaigns; --revised-200 selects the approved duration-balanced replacement."""
 import argparse,fcntl,json,math,os,random,signal,subprocess,sys,time,shutil,statistics
 from pathlib import Path
 from collections import Counter
@@ -8,6 +8,20 @@ UNIT='eece499-sync-lr-w1-final-v1'
 ENV=Path('/run/'+UNIT+'.env')
 START='394b144db260f1ffa448c22eac59c2b18bd873c1'
 MODEL='fe387eada9bab853811b1c63619f3a9ec0c6680d2f6f613598b93989d373ffa8'
+TRIAL_COUNT=150
+REPETITIONS=3
+REVISED=False
+PHASES=(1/6,.5,5/6)
+SEED_BASE=730000
+ORDER_SEED=4992619
+
+def use_revised_200():
+    """Explicit new campaign profile; the discontinued v1 output is never reused."""
+    global OUTPUT,UNIT,ENV,START,TRIAL_COUNT,REPETITIONS,REVISED,PHASES,SEED_BASE,ORDER_SEED
+    OUTPUT=ROOT.parent/'sync-campaign-lr-w1-final-v2';UNIT='eece499-sync-lr-w1-final-v2';ENV=Path('/run/'+UNIT+'.env')
+    START='58ba404752e646297a863602d2bd6a6ea19ffaf4'
+    TRIAL_COUNT=200;REPETITIONS=4;REVISED=True;PHASES=(.125,.625,.375,.875)
+    SEED_BASE=730000;ORDER_SEED=4992619  # Retain the approved seed rules; all executions/IDs are new.
 CATEGORIES=('normal','slow','low','medium','high')
 CONDITIONS=[('B0',1,0,0),('I2',2,0,0),('I3',3,0,0),('I4',4,0,0),
     ('D1',1,1,0),('D2',1,2,0),('D5',1,5,0),('L10',1,0,.1),('L20',1,0,.2),('L30',1,0,.3)]
@@ -32,22 +46,33 @@ def git(*a):
 
 def build():
     rows=[]
-    for rep in range(1,4):
+    for rep in range(1,REPETITIONS+1):
         block=[]
-        for cid,interval,delay,loss in CONDITIONS:
+        for condition_index,(cid,interval,delay,loss) in enumerate(CONDITIONS):
             for i,cat in enumerate(CATEGORIES):
                 mode='normal' if cat=='normal' else 'legitimate-slow' if cat=='slow' else 'attack'
-                count=None if cat=='normal' else (2,6,10)[rep-1] if cat=='slow' else dict(low=2,medium=6,high=10)[cat]
-                phase=(1/6,.5,5/6)[rep-1]
-                block.append(dict(trialId=f'synclr-final-v1-{cid}-{cat}-r{rep:02}',purpose='main-planned-only',
+                count=None if cat=='normal' else (2,6,10,6)[rep-1] if cat=='slow' else dict(low=2,medium=6,high=10)[cat]
+                phase=PHASES[rep-1]
+                # Opposite-phase pairs, counterbalanced across the ten conditions and attack loads.
+                hold=6 if REVISED and mode=='attack' and (rep-1)//2==(condition_index+i-2)%2 else 15
+                block.append(dict(trialId=f'synclr-final-v{2 if REVISED else 1}-{cid}-{cat}-r{rep:02}',purpose='main-planned-only',
                     conditionId=cid,category=cat,repetition=rep,mode=mode,connections=count,
-                    holdSeconds=None if mode=='normal' else 15,headerIntervalSeconds=2,seed=730000+100*i+10*rep,
+                    holdSeconds=None if mode=='normal' else hold,headerIntervalSeconds=2,seed=SEED_BASE+100*i+10*rep,
                     phaseFraction=phase,intervalSeconds=interval,delaySeconds=delay,loss=loss,
                     measuredDurationSeconds=180,sourceIntervalSeconds=1,observerIntervalSeconds=1,horizonSeconds=60,
                     plannedOnsetOffsetSeconds=math.ceil(48/interval)*interval+phase*interval))
-        random.Random(4992619+rep).shuffle(block);rows+=block
-    require(len({r['trialId'] for r in rows})==150,'Trial identities')
-    require(all(sum(r['conditionId']==c[0] and r['category']==k for r in rows)==3 for c in CONDITIONS for k in CATEGORIES),'Cell balance')
+        random.Random(ORDER_SEED+rep).shuffle(block);rows+=block
+    require(len({r['trialId'] for r in rows})==TRIAL_COUNT,'Trial identities')
+    require(all(sum(r['conditionId']==c[0] and r['category']==k for r in rows)==REPETITIONS for c in CONDITIONS for k in CATEGORIES),'Cell balance')
+    if REVISED:
+        for c in CONDITIONS:
+            for cat in ('low','medium','high'):
+                cell=[r for r in rows if r['conditionId']==c[0] and r['category']==cat]
+                require(Counter(r['holdSeconds'] for r in cell)=={6:2,15:2},'Attack duration balance')
+                require({r['phaseFraction'] for r in cell}==set(PHASES),'Cell phase balance')
+        for cat in ('low','medium','high'):
+            for p in PHASES:
+                require(Counter(r['holdSeconds'] for r in rows if r['category']==cat and r['phaseFraction']==p)=={6:5,15:5},'Across-condition duration/phase balance')
     require(all(r['plannedOnsetOffsetSeconds']+3+60+1+r['intervalSeconds']+r['delaySeconds']+3<=180 for r in rows),'Horizon')
     return rows
 
@@ -77,12 +102,27 @@ def prepare():
     revision=git('rev-parse','HEAD')
     require(git('ls-remote','origin','refs/heads/codex/revised-workload-methodology-v2').split()[0]==revision,'GitHub/Ubuntu differ')
     from live_rf_w6 import contract
-    OUTPUT.mkdir();rows=build()
-    m=dict(schema='approved-final-lr-w1-campaign-v1',authority='Explicit user approval of 150-trial corrected campaign',
+    rows=build();retired=None
+    if REVISED:
+        from prospective_batch import Ledger
+        from sync_campaign_main import state
+        old=ROOT.parent/'sync-campaign-lr-w1-final-v1';prior=load(old/'manifest.json')
+        events=Ledger(old/'execution-ledger').events;s=state(events,prior['trials'])
+        require(not s['incomplete'] and not s['invalid'] and any(e.get('status')=='PAUSED_AT_BOUNDARY' for e in events),'Prior campaign did not stop cleanly')
+        audited={e['trialId'] for e in events if e['kind']=='trial_audited'}
+        require(audited==s['valid'],'Prior completion not audited')
+        require({r['trialId'] for r in rows}.isdisjoint(r['trialId'] for r in prior['trials']),'Old/new trial IDs overlap')
+        retired=dict(path=str(old),status='DISCONTINUED_AT_COMPLETED_TRIAL_BOUNDARY',validAudited=len(audited),
+            invalid=0,incomplete=0,manifestSha256=sha(old/'manifest.json'),auditSha256=sha(old/'campaign-audit-01.json'),
+            excludedFromNewStatistics=True)
+    OUTPUT.mkdir()
+    m=dict(schema=f'approved-final-lr-w1-campaign-v{2 if REVISED else 1}',authority=f'Explicit user approval of {TRIAL_COUNT}-trial corrected campaign',
         sourceRevision=revision,sourceSha256={n:sha(ROOT/n) for n in SOURCES},modelSha256=MODEL,
         selectionSha256=contract()['selectionSha256'],contract=contract(),trials=rows,
-        seedRule='730000 + 100*categoryIndex + 10*repetition; matched blocks across conditions; independent executions',
-        orderSeed=4992619,measurementSeconds=180,horizonSeconds=60,detectorEnabled=True,
+        seedRule=f'{SEED_BASE} + 100*categoryIndex + 10*repetition; matched blocks across conditions; independent executions',
+        orderSeed=ORDER_SEED,measurementSeconds=180,horizonSeconds=60,detectorEnabled=True,
+        attackDurationRule='Two 6 s and two 15 s per attack-load/condition cell; opposite-phase pairs; alternate assignment by condition/load parity' if REVISED else '15 seconds',
+        phaseFractions=PHASES,statisticalInputs='Only this campaign output; discontinued campaign excluded',discontinuedCampaign=retired,
         impairmentScope='Application telemetry delivery only; no Mininet application-link impairment',
         falseAlerts='Report slow controls separately for full trial and active slow session',
         noAutomaticRetries=True,frozenUnixNs=time.time_ns())
@@ -93,7 +133,7 @@ def prepare():
     (OUTPUT/'main-full-ledger.jsonl').chmod(0o444)
     write(OUTPUT/'design-seal.json',dict(manifestSha256=sha(OUTPUT/'manifest.json'),ledgerSha256=sha(OUTPUT/'main-full-ledger.jsonl')))
     from prospective_batch import Ledger
-    Ledger(OUTPUT/'execution-ledger').append('campaign_authorized',manifestSha256=sha(OUTPUT/'manifest.json'),approvedTrials=150)
+    Ledger(OUTPUT/'execution-ledger').append('campaign_authorized',manifestSha256=sha(OUTPUT/'manifest.json'),approvedTrials=TRIAL_COUNT)
     verify();print('SEALED',OUTPUT,flush=True)
 
 def progress():
@@ -101,12 +141,12 @@ def progress():
     from prospective_batch import Ledger
     rows=load(OUTPUT/'manifest.json')['trials'];events=Ledger(OUTPUT/'execution-ledger').events;s=state(events,rows)
     audited={e['trialId'] for e in events if e['kind']=='trial_audited'}
-    mean=statistics.mean(e['wallClockSeconds'] for e in s['done'].values()) if s['done'] else 195.32279672475
-    eta=time.time()+(150-len(audited))*mean
+    mean=statistics.mean(e['wallClockSeconds'] for e in s['done'].values()) if s['done'] else 197.1 if REVISED else 195.32279672475
+    eta=time.time()+(TRIAL_COUNT-len(audited))*mean
     from datetime import datetime,timezone
-    return dict(planned=150,attempted=len(s['starts']),validAudited=len(audited),invalid=len(s['invalid']),
-        incomplete=len(s['incomplete']),currentTrials=sorted(s['incomplete']),remaining=150-len(audited),
-        estimatedRemainingHours=(150-len(audited))*mean/3600,estimatedCompletionUTC=datetime.fromtimestamp(eta,timezone.utc).isoformat(),
+    return dict(planned=TRIAL_COUNT,attempted=len(s['starts']),validAudited=len(audited),invalid=len(s['invalid']),
+        incomplete=len(s['incomplete']),currentTrials=sorted(s['incomplete']),remaining=TRIAL_COUNT-len(audited),
+        estimatedRemainingHours=(TRIAL_COUNT-len(audited))*mean/3600,estimatedCompletionUTC=datetime.fromtimestamp(eta,timezone.utc).isoformat(),
         terminalStatus=next((e['status'] for e in reversed(events) if e['kind']=='campaign_finished'),None))
 
 def preflight():
@@ -118,7 +158,7 @@ def preflight():
     for unit in ('docker','openvswitch-switch'):
         require(subprocess.run(['systemctl','is-active','--quiet',unit]).returncode==0,'Essential service inactive: '+unit)
     sizes=[sum(p.stat().st_size for p in case.rglob('*') if p.is_file()) for case in (ROOT.parent/'corrected-live-verification-v1').iterdir() if case.is_dir()]
-    projected=max(sizes)*150*3;require(shutil.disk_usage(OUTPUT).free>projected+2*2**30,'Projected disk reserve')
+    projected=max(sizes)*TRIAL_COUNT*3;require(shutil.disk_usage(OUTPUT).free>projected+2*2**30,'Projected disk reserve')
     subprocess.run([os.environ['EECE499_ML_PYTHON'],'-B','-c','from live_rf_w6 import load_model; load_model()'],cwd=ROOT,check=True)
     return dict(status='PASS',resources=before,projectedOutputBytes=projected,modelSha256=MODEL,
         credentialsPresent=True,credentialValuesLogged=False,hostRequirement='AC connected; VMware running; avoid screen-off freezing; do not suspend host')
@@ -138,7 +178,7 @@ def final_audit():
         for f in p.parent.rglob('*'):
             if f.is_file():hashes[f.relative_to(OUTPUT).as_posix()]=sha(f)
     write(OUTPUT/f'campaign-audit-{len(list(OUTPUT.glob("campaign-audit-*.json")))+1:02}.json',
-        dict(status='PASS' if len(results)==150 and not s['invalid'] else 'INCOMPLETE_OR_FAILED',counts=progress(),
+        dict(status='PASS' if len(results)==TRIAL_COUNT and not s['invalid'] else 'INCOMPLETE_OR_FAILED',counts=progress(),
             trials=results,modelSha256=MODEL,manifestSha256=sha(OUTPUT/'manifest.json'),inputSha256=hashes,
             note='Valid misses, late detections and false positives retained; repeated decisions are not independent trials'))
 
@@ -182,7 +222,10 @@ def launch(resume=False):
     from prospective_batch import Ledger
     events=Ledger(OUTPUT/'execution-ledger').events;s=state(events,rows)
     require(resume or not s['starts'],'Existing attempts require explicit --resume')
-    require(not s['invalid'] and not s['incomplete'] and len(s['valid'])<150,'Failed/incomplete/finished campaign requires review')
+    require(not s['invalid'] and not s['incomplete'] and len(s['valid'])<TRIAL_COUNT,'Failed/incomplete/finished campaign requires review')
+    if REVISED:
+        old=subprocess.run(['systemctl','show','eece499-sync-lr-w1-final-v1','-p','ActiveState'],capture_output=True,text=True).stdout.strip()
+        require(old not in ('ActiveState=active','ActiveState=activating','ActiveState=deactivating'),'Discontinued campaign is still active')
     current=subprocess.run(['systemctl','show',UNIT,'-p','ActiveState'],capture_output=True,text=True).stdout.strip()
     require(current not in ('ActiveState=active','ActiveState=activating','ActiveState=deactivating'),'Campaign already active')
     audits={e['trialId']:e for e in events if e['kind']=='trial_audited'}
@@ -196,7 +239,7 @@ def launch(resume=False):
         for key in ('DITTO_URL','DITTO_USERNAME','DITTO_PASSWORD','DITTO_SUBJECT','EECE499_ML_PYTHON','EECE499_CORRECTED_SELECTION','EECE499_MODEL_PATH'):
             f.write(environment_line(key,os.environ.get(key,'http://localhost:8080' if key=='DITTO_URL' else '')))
     proof=OUTPUT/f'persistence-proof-{index:02}.json'
-    code="from final_sync_campaign import *; verify(); write(Path("+repr(str(proof))+"),dict(ppid=os.getppid(),invocationId=os.environ.get('INVOCATION_ID'),cgroup=Path('/proc/self/cgroup').read_text()))"
+    code="from final_sync_campaign import *; "+('use_revised_200(); ' if REVISED else '')+"verify(); write(Path("+repr(str(proof))+"),dict(ppid=os.getppid(),invocationId=os.environ.get('INVOCATION_ID'),cgroup=Path('/proc/self/cgroup').read_text()))"
     subprocess.run(['systemd-run','--unit',UNIT+f'-proof-{index:02}','--wait','--property=Type=exec',
         '--property=WorkingDirectory='+str(ROOT),'--property=EnvironmentFile='+str(ENV),'/usr/bin/python3','-B','-c',code],check=True)
     p=load(proof);require(p['ppid']==1 and p['invocationId'] and '/system.slice/' in p['cgroup'],'System-manager persistence proof failed')
@@ -205,14 +248,15 @@ def launch(resume=False):
         '--property=EnvironmentFile='+str(ENV),'--property=StandardOutput=append:'+str(OUTPUT/'supervisor.log'),
         '--property=StandardError=append:'+str(OUTPUT/'supervisor.log'),
         '/usr/bin/systemd-inhibit','--what=sleep:idle','--mode=block','--why=EECE499 approved final campaign',
-        '/usr/bin/python3','-u','-B',str(ROOT/'final_sync_campaign.py'),'--execute'],check=True)
+        '/usr/bin/python3','-u','-B',str(ROOT/'final_sync_campaign.py'),'--execute',*(['--revised-200'] if REVISED else [])],check=True)
     p=manager_properties(UNIT);require(p['ActiveState']=='active' and int(p['MainPID'])>0,'Service startup failed')
-    print(json.dumps(dict(status='LAUNCHED',unit=UNIT,process=p,output=str(OUTPUT),estimatedHours=8.14,reserveHours=9.77),indent=2))
+    print(json.dumps(dict(status='LAUNCHED',unit=UNIT,process=p,output=str(OUTPUT),estimatedHours=TRIAL_COUNT*197.1/3600,reserveHours=TRIAL_COUNT*197.1*1.2/3600),indent=2))
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();g=p.add_mutually_exclusive_group(required=True)
     for k in ('prepare','launch','execute','status','audit'):g.add_argument('--'+k,action='store_true')
-    p.add_argument('--resume',action='store_true');a=p.parse_args()
+    p.add_argument('--resume',action='store_true');p.add_argument('--revised-200',action='store_true');a=p.parse_args()
+    if a.revised_200:use_revised_200()
     if a.prepare:prepare()
     elif a.launch:launch(a.resume)
     elif a.execute:raise SystemExit(execute())
