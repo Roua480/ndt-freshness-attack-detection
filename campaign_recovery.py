@@ -2,7 +2,7 @@
 import json,os
 from pathlib import Path
 TARGET='synclr-final-v2-D5-slow-r01'
-TARGETS=(TARGET,'synclr-final-v2-L10-low-r01')
+TARGETS=(TARGET,'synclr-final-v2-L10-low-r01','synclr-final-v2-L30-high-r03')
 ALLOWED_CHANGES={'final_sync_campaign.py','campaign_recovery.py','tests/test_campaign_recovery.py'}
 
 def require(ok,message):
@@ -73,8 +73,8 @@ def prepare(root,output,expected_rows):
     require(changed<=ALLOWED_CHANGES,'Changes exceed recovery-only scope')
     require(all(sha(root/n)==h for n,h in m['sourceSha256'].items() if n!='final_sync_campaign.py'),'Experimental implementation changed')
     index=len(list(output.glob('recovery-amendment-*.json')))+1
-    require(index in (1,2),'No further replacements authorized')
-    target=TARGETS[index-1];expected=(9,42)[index-1];compatfile=f'recovery-compatibility-a{index:02}.json'
+    require(index in (1,2,3),'No further replacements authorized')
+    target=TARGETS[index-1];expected=(9,42,128)[index-1];compatfile=f'recovery-compatibility-a{index:02}.json'
     compat=load(output/compatfile)
     require(compat['status']=='PASS' and compat['validTrialsReplayed']==expected and not compat['experimentalSemanticsChanged'],'Prior audits must pass')
     for e in compat['checks']:
@@ -83,7 +83,7 @@ def prepare(root,output,expected_rows):
     events=Ledger(output/'execution-ledger').events;s=recovery_state(events,m['trials'])
     require(s['invalid']==[target] and not s['incomplete'] and len(s['valid'])==expected,'Unexpected campaign state')
     failed=output/'main-attempts'/target/'a01'/'trial-result.json'
-    require(load(failed)['error']=='ValueError: Integration process returned failure','Unexpected failure')
+    require(load(failed)['error']==('ValueError: Integration stopped before timing/source initialization' if index==3 else 'ValueError: Integration process returned failure'),'Unexpected failure')
     sources=set(m['sourceSha256'])|{'campaign_recovery.py'}
     from sync_campaign_pilot import write_new
     write_new(output/f'recovery-amendment-{index:02}.json',dict(schema='approved-technical-replacement-v1',
@@ -92,7 +92,7 @@ def prepare(root,output,expected_rows):
         compatibilityFile=compatfile,compatibilitySha256=sha(output/compatfile),failedResultSha256=sha(failed),
         replacementTrialId=target,failedAttemptId='a01',replacementAttemptId='a02',experimentalSemanticsChanged=False,
         authority='Explicit user authorization to transparently replace the technical failure and resume',
-        reason='Technical timeout; second failure coincided with 28.5-second monitoring gap and reported screen-off. User confirms screen/sleep prevention applied. Preserve a01 invalid; unchanged timeout/validation policy' if index==2 else 'Actual Ditto GET timeouts; preserve a01 invalid'),True)
+        reason='Technical timeout; second failure coincided with 28.5-second monitoring gap and reported screen-off. User confirms screen/sleep prevention applied. Preserve a01 invalid; unchanged timeout/validation policy' if index==2 else 'Startup Thing-creation PUT timeout before measurement; preserve a01 invalid; unchanged request timeout and experiment' if index==3 else 'Actual Ditto GET timeouts; preserve a01 invalid'),True)
     verify_revision(root,output,m);print('RECOVERY SEALED',revision,flush=True)
 
 def authorize(output,ledger,manifest):
