@@ -14,6 +14,12 @@ UNITS=['connections','requests','seconds','count/actual window','count/actual wi
 COUNTERS=dict(accepted_connections_per_window='accepted_connections_total',completed_requests_per_window='completed_requests_total')
 SCHEMA='http-rf-w6-v1'
 PARAMETERS=dict(n_estimators=200,max_depth=4,min_samples_leaf=2,class_weight='balanced',random_state=499)
+WIDTH=6
+CORRECTED=None
+if os.environ.get('EECE499_CORRECTED_SELECTION'):
+    from corrected_live_contract import read_contract,SELECTION_SHA,MODEL_SHA
+    CORRECTED=read_contract(os.environ['EECE499_CORRECTED_SELECTION'],FEATURES,UNITS)
+    WIDTH=CORRECTED['nominal_window_s'];SCHEMA='http-corrected-lr-w1-v1'
 
 
 def require(ok,message):
@@ -22,17 +28,20 @@ def require(ok,message):
 
 def contract():
     return dict(modelSha256=MODEL_SHA,selectionSha256=SELECTION_SHA,schemaId=SCHEMA,
-                nominalWindowSeconds=6,sourceObservationCount=6,featureNames=FEATURES,featureUnits=UNITS,
-                threshold=0.5,thresholdTieClass=0,aggregation='six consecutive nominal-one-second source observations; actual durations retained')
+                nominalWindowSeconds=WIDTH,sourceObservationCount=WIDTH,featureNames=FEATURES,featureUnits=UNITS,
+                threshold=0.5,thresholdTieClass=0,aggregation=f'{WIDTH} consecutive nominal-one-second source observations; actual durations retained')
 
 
 def model_path():
-    return Path(os.environ.get('EECE499_MODEL_PATH',Path(__file__).parent/'models/primary_rf_w6/model.joblib'))
+    return Path(os.environ.get('EECE499_MODEL_PATH',CORRECTED['model_path'] if CORRECTED else Path(__file__).parent/'models/primary_rf_w6/model.joblib'))
 
 
 def load_model():
     import joblib
     path=model_path()
+    if CORRECTED:
+        from corrected_live_contract import load_selected
+        return load_selected(CORRECTED,FEATURES,path)
     require(hashlib.sha256(path.read_bytes()).hexdigest()==MODEL_SHA,'Selected RF W6 checksum mismatch')
     bundle=joblib.load(path);model=bundle['model']
     require(bundle['features']==FEATURES and bundle['window_seconds']==6,'RF feature/window schema mismatch')
@@ -46,8 +55,8 @@ def validate_aggregate(s):
     for key in ('schemaId','nominalWindowSeconds','sourceObservationCount','featureNames','featureUnits'):
         require(s.get(key)==contract()[key],'Aggregate contract mismatch: '+key)
     seq=s.get('sequenceId');ids=s.get('sourceSequenceIds')
-    require(type(seq) is int and seq>=0 and ids==list(range(seq*6,seq*6+6)),'Invalid aggregate/constituent identities')
-    require(s.get('aggregateId')==f"{s['runId']}:service_A:w6:{seq}",'Invalid aggregate identity')
+    require(type(seq) is int and seq>=0 and ids==list(range(seq*WIDTH,seq*WIDTH+WIDTH)),'Invalid aggregate/constituent identities')
+    require(s.get('aggregateId')==f"{s['runId']}:service_A:w{WIDTH}:{seq}",'Invalid aggregate identity')
     a,b=s['observationStartMonotonicNs'],s['observationEndMonotonicNs']
     require(type(a) is int and type(b) is int and a<b<=s['featureReadyMonotonicNs'],'Invalid aggregate timing')
     require(s['windowDurationNs']==b-a,'Aggregate duration mismatch')
@@ -81,14 +90,14 @@ class ServiceAggregator:
             require(type(before) is int and type(after) is int and 0<=before<=after and s['values'][feature]==after-before,'Counter reset/delta mismatch')
             if self.previous:require(before==self.previous['cumulativeCountersEnd'][counter],'Counter boundary discontinuity')
         self.pending.append(copy.deepcopy(s));self.previous=copy.deepcopy(s);self.next_source+=1
-        if len(self.pending)<6:return None
+        if len(self.pending)<WIDTH:return None
         first,last=self.pending[0],self.pending[-1];seq=self.next_aggregate
         values={f:last['values'][f] for f in FEATURES[:3]}
         for feature,counter in COUNTERS.items():
             values[feature]=sum(x['values'][feature] for x in self.pending)
             require(values[feature]==last['cumulativeCountersEnd'][counter]-first['cumulativeCountersStart'][counter],'Aggregate cumulative mismatch')
-        out=dict(runId=self.run_id,streamId='service_A',sequenceId=seq,aggregateId=f'{self.run_id}:service_A:w6:{seq}',
-            initialized=True,schemaId=SCHEMA,nominalWindowSeconds=6,sourceObservationCount=6,featureNames=FEATURES,featureUnits=UNITS,
+        out=dict(runId=self.run_id,streamId='service_A',sequenceId=seq,aggregateId=f'{self.run_id}:service_A:w{WIDTH}:{seq}',
+            initialized=True,schemaId=SCHEMA,nominalWindowSeconds=WIDTH,sourceObservationCount=WIDTH,featureNames=FEATURES,featureUnits=UNITS,
             sourceSequenceIds=[x['sequenceId'] for x in self.pending],
             observationStartMonotonicNs=first['observationStartMonotonicNs'],observationEndMonotonicNs=last['observationEndMonotonicNs'],
             windowDurationNs=last['observationEndMonotonicNs']-first['observationStartMonotonicNs'],

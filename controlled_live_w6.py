@@ -56,17 +56,23 @@ def preflight(root):
     return resource_state()
 
 
-def run(case,output):
+def run(case,output,corrected=False):
     started=time.monotonic_ns();root=Path(__file__).resolve().parent;before=preflight(root)
     spec=next(x for x in load(root/'manifests/pilot-v1.json')['trials'] if x['trialId']==CASES[case])
-    require(spec['durationSeconds']==120 and spec['onsetSeconds']==20 and spec['headerIntervalSeconds']==2,'Approved pilot contract changed')
+    if corrected:
+        from revised_workload_contract import manifest
+        category='normal' if case=='normal' else 'slow' if case=='slow' else 'medium'
+        identity=f'revised-pilot-v2-{category}-'+('01' if case=='normal' else '02')
+        spec=next(x for x in manifest('pilot')['trials'] if x['trialId']==identity)
+        require(spec['connections']==(None if case=='normal' else 6) and spec['holdSeconds']==(None if case=='normal' else 15),'Corrected pilot bounds changed')
+    require(spec['durationSeconds']==120 and (corrected or spec['onsetSeconds']==20) and spec['headerIntervalSeconds']==2,'Approved pilot contract changed')
     expected={'normal':(None,None),'slow':(4,15),'attack':(6,15),'impaired':(6,15)}
-    require((spec['connections'],spec['holdSeconds'])==expected[case],'Workload settings differ from approved pilot')
+    require(corrected or (spec['connections'],spec['holdSeconds'])==expected[case],'Workload settings differ from approved pilot')
     output=output.absolute();output.mkdir(parents=True,exist_ok=True)
-    path=output/case;path.mkdir(exist_ok=False);run_dir=path/'run';run_id=f'live-w6-v1-{case}-a01'
+    path=output/case;path.mkdir(exist_ok=False);run_dir=path/'run';run_id=f'live-{"corrected-v1" if corrected else "w6-v1"}-{case}-a01'
     delay,loss=(2,.2) if case=='impaired' else (0,0)
     command=['/usr/bin/python3','-B',str(root/'topology.py'),'--telemetry-demo','--ditto','--duration','120',
-        '--sample-interval','1','--service-window-observations','6','--update-interval','6','--read-interval','1',
+        '--sample-interval','1','--service-window-observations',str(contract()['sourceObservationCount']),'--update-interval',str(contract()['sourceObservationCount']),'--read-interval','1',
         '--delay',str(delay),'--loss',str(loss),'--seed',str(spec['seed']),'--run-id',run_id,'--output',str(run_dir)]
     write(path/'verification-plan.json',dict(case=case,approvedPilot=spec,command=command,contract=contract(),resourceBefore=before,
         sourceRevision=subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip(),
@@ -85,7 +91,7 @@ def run(case,output):
                     lines=(run_dir/'collector.jsonl').read_text().splitlines(keepends=True)
                     source=[r for r in (json.loads(line) for line in lines if line.endswith('\n')) if r.get('kind')=='observation' and r.get('streamId')=='service_A']
                 require(time.monotonic()<deadline,'Source startup exceeded 45 s');time.sleep(.1)
-            anchor=source[0]['observationStartMonotonicNs'];target=anchor+20*10**9
+            anchor=source[0]['observationStartMonotonicNs'];target=anchor+spec['onsetSeconds']*10**9
             while time.monotonic_ns()<target:
                 require(proc.poll() is None,'Integration stopped before workload');time.sleep(.02)
             if case!='normal':

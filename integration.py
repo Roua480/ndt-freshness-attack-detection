@@ -46,8 +46,8 @@ def run_demo(net, plan, directory, config):
         os.environ.get('EECE499_DETECTOR') == '1'
     )
     use_w6 = detector_enabled or config.get('service_window_observations') == 6
-    if detector_enabled and config.get('service_window_observations')==1:
-        raise ValueError('Primary detector cannot consume one-observation windows')
+    if detector_enabled and config.get('service_window_observations',6)!=contract()['sourceObservationCount']:
+        raise ValueError('Primary detector observation configuration mismatch')
     if use_w6 and (config['sample_interval'] != 1 or (detector_enabled and config['read_interval'] != 1)):
         raise ValueError('Frozen W6 requires nominal one-second source sampling and detector polling')
     aggregator = ServiceAggregator(run_id) if use_w6 else None
