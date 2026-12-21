@@ -3,6 +3,7 @@ import os
 import pwd
 import random
 import subprocess
+from collections import Counter
 from collection_contract import require
 
 CATEGORIES=('normal','slow','low','medium','high')
@@ -62,3 +63,21 @@ def validate_manifest_v2(document):
         require(slow==attack==set(COUNTS),'Connection count reveals class by construction')
     require(all(r['onsetSeconds']+60<120 and (r['connections'] is None or r['connections']<=10) for r in rows),'Bounds exceeded')
     return document
+
+
+def validate_delivery_accounting(observations,delivery,reported):
+    """Baseline scheduling skips are not losses; reject unexplained outcomes."""
+    counts=Counter(r['status'] for r in delivery)
+    allowed={'queued','accepted','cancelled_at_horizon','scheduling_superseded','unscheduled_at_horizon'}
+    require(dict(counts)==reported and set(counts)<=allowed,'Unexpected delivery outcome')
+    for stream in {r['streamId'] for r in observations}:
+        source={r['sequenceId'] for r in observations if r['streamId']==stream}
+        rows=[r for r in delivery if r['streamId']==stream]
+        c=Counter(r['status'] for r in rows)
+        require(all(r['sequenceId'] in source for r in rows),'Uncollected delivery identity')
+        require(len(source)==c['queued']+c['scheduling_superseded']+c['unscheduled_at_horizon'],'Source scheduling accounting mismatch')
+        queued={r['sequenceId'] for r in rows if r['status']=='queued'}
+        terminal=[r['sequenceId'] for r in rows if r['status'] in ('accepted','cancelled_at_horizon')]
+        require(len(queued)==c['queued'] and len(terminal)==len(set(terminal)) and set(terminal)==queued,'Queue terminal accounting mismatch')
+        skipped=[r['sequenceId'] for r in rows if r['status'] in ('scheduling_superseded','unscheduled_at_horizon')]
+        require(len(skipped)==len(set(skipped)) and not queued.intersection(skipped) and queued|set(skipped)==source,'Source scheduling partition mismatch')

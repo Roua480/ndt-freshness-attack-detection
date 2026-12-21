@@ -2,7 +2,7 @@
 import copy
 import unittest
 from collection_contract import authorize_trial,validate_manifest
-from revised_workload_contract import manifest,validate_manifest_v2,COUNTS
+from revised_workload_contract import manifest,validate_manifest_v2,COUNTS,validate_delivery_accounting
 from revised_workload_analysis import separation,phase_requests
 from live_rf_w6 import FEATURES
 
@@ -66,3 +66,13 @@ class RevisedWorkloadTests(unittest.TestCase):
         result=phase_requests(rows,0,10)
         self.assertEqual(result['successRate'],.5);self.assertEqual(result['timeoutRate'],.5)
         self.assertEqual(result['crossesPhaseEnd'],1)
+
+    def test_scheduling_skips_are_accounted_without_being_delivery_loss(self):
+        from collections import Counter
+        observations=[dict(streamId='service_A',sequenceId=i) for i in range(3)]
+        delivery=[dict(streamId='service_A',sequenceId=i,status=s) for i,s in
+                  ((0,'queued'),(0,'accepted'),(1,'scheduling_superseded'),(2,'unscheduled_at_horizon'))]
+        validate_delivery_accounting(observations,delivery,dict(Counter(r['status'] for r in delivery)))
+        for bad in (delivery[:-1],delivery+[delivery[1]],delivery+[dict(streamId='service_A',sequenceId=1,status='write_unconfirmed')]):
+            with self.assertRaises(ValueError):
+                validate_delivery_accounting(observations,bad,dict(Counter(r['status'] for r in bad)))

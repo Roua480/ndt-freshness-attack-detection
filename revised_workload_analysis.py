@@ -125,7 +125,7 @@ def phase_requests(rows,start,end):
 
 def analyse_pilots(output):
     rows=manifest('pilot')['trials'];ledger=Ledger(output/'pilot-execution-ledger')
-    finished={e['trialId']:e for e in ledger.events if e['kind']=='trial_finished'}
+    finished={e['trialId']:e for e in ledger.events if e['kind'] in ('trial_finished','trial_reaudit_passed')}
     require(set(finished)=={r['trialId'] for r in rows} and all(e['valid'] for e in finished.values()),'Pilot incomplete or failed; preserve evidence')
     features=[];trials=[];counts=[];hashes={}
     for spec in rows:
@@ -133,7 +133,8 @@ def analyse_pilots(output):
         from collection_audit import tree_hashes,audit_attempt
         seal=read_json(output/'pilot-seal.json')
         require(tree_hashes(path)==event['evidenceSha256'],'Pilot evidence hash changed')
-        audit=audit_attempt(path,spec,seal['sourceRevision'],sha(output/'pilot-manifest.json'))
+        context=read_json(path/'attempt.json')
+        audit=audit_attempt(path,spec,context['provenance']['gitCommit'],sha(output/'pilot-manifest.json'))
         result=read_json(root/'integration-results.json');context=read_json(path/'attempt.json')
         service=[r for r in records(root/'collector.jsonl') if r.get('kind')=='observation' and r.get('streamId')=='service_A']
         truth=read_json(root/'probe-ground-truth.json') if spec['mode']!='normal' else None

@@ -61,20 +61,61 @@ def prepare(output):
     print('FROZEN',output,'15 pilots; full collection locked')
 
 
-def execute(output):
+def prepare_amendment(output):
+    """Re-audit preserved normal data; never rerun it or rewrite old records."""
+    require(output==OUTPUT and not git_as_owner(ROOT,'status','--porcelain'),'Fixed output and clean committed source required')
+    events=Ledger(output/'pilot-execution-ledger').events
+    first=manifest('pilot')['trials'][0]
+    require(len(events)==2 and events[0]['kind']=='trial_started' and
+            events[1]['kind']=='trial_finished' and events[1]['valid'] is False and
+            events[1]['trialId']==first['trialId'] and
+            events[1]['reason']=='ValueError: Unexpected delivery outcome','Unexpected history; no automatic continuation')
+    seal=read_json(output/'pilot-seal.json');path=output/'pilot'/first['trialId']/'a01'
+    audit=audit_attempt(path,first,seal['sourceRevision'],hashlib.sha256((output/'pilot-manifest.json').read_bytes()).hexdigest())
+    audit['wallSeconds']=(events[1]['monotonicNs']-events[0]['monotonicNs'])/1e9
+    write_new(output/'normal-audit-supplement-a01.json',audit)
+    amendment=dict(schema='pilot-audit-amendment-a01',reason='Accept explained scheduling statuses with exact source/queue partitions',
+        sourceRevision=git_as_owner(ROOT,'rev-parse','HEAD'),
+        originalSealSha256=hashlib.sha256((output/'pilot-seal.json').read_bytes()).hexdigest(),
+        files={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in set(seal['files'])|{'collection_audit.py'}},
+        manifests=seal['manifests'],normalEvidenceSha256=tree_hashes(path),
+        normalSupplementSha256=hashlib.sha256((output/'normal-audit-supplement-a01.json').read_bytes()).hexdigest(),
+        experimentalSettingsUnchanged=True,remainingPilots=14,automaticExecution=False)
+    write_new(output/'pilot-amendment-a01.json',amendment)
+    (output/'pilot-amendment-a01.json').chmod(0o444)
+    print('Normal evidence supplemental audit PASS; no rerun; 14 pilots await reviewed continuation')
+
+
+def execute(output,reviewed=False):
     require(output==OUTPUT and os.geteuid()==0,'Use approved fixed pilot output and sudo -E')
-    seal=read_json(output/'pilot-seal.json')
+    original=read_json(output/'pilot-seal.json')
+    seal=read_json(output/'pilot-amendment-a01.json') if reviewed else original
     require(seal['sourceRevision']==git_as_owner(ROOT,'rev-parse','HEAD') and not git_as_owner(ROOT,'status','--porcelain'),'Source changed since freeze')
     for name,h in seal['files'].items():require(hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==h,'Source hash changed: '+name)
     for name,h in seal['manifests'].items():require(hashlib.sha256((output/name).read_bytes()).hexdigest()==h,'Manifest changed')
     document,sha=load_manifest(output/'pilot-manifest.json')
     require(document==manifest('pilot'),'Only the predefined pilots may execute')
     ledger=Ledger(output/'pilot-execution-ledger')
-    require(not ledger.events,'Prior execution exists: do not retry without review')
-    before=preflight(output,dict(resourceStops=LIMITS));write_new(output/'execution-preflight.json',before)
-    revision=seal['sourceRevision'];(output/'monitoring').mkdir()
+    if reviewed:
+        first=document['trials'][0]
+        require(len(ledger.events)==2 and ledger.events[1].get('reason')=='ValueError: Unexpected delivery outcome' and
+                ledger.events[1]['trialId']==first['trialId'],'Reviewed continuation history changed')
+        require(hashlib.sha256((output/'pilot-seal.json').read_bytes()).hexdigest()==seal['originalSealSha256'],'Original seal changed')
+        path=output/'pilot'/first['trialId']/'a01'
+        require(tree_hashes(path)==seal['normalEvidenceSha256'],'Original normal evidence changed')
+        supplement=output/'normal-audit-supplement-a01.json'
+        require(hashlib.sha256(supplement.read_bytes()).hexdigest()==seal['normalSupplementSha256'],'Normal supplemental audit changed')
+    else:require(not ledger.events,'Prior execution exists: do not retry without review')
+    before=preflight(output,dict(resourceStops=LIMITS))
+    write_new(output/('continuation-preflight-a01.json' if reviewed else 'execution-preflight.json'),before)
+    if reviewed:
+        ledger.append('trial_reaudit_passed',trialId=first['trialId'],attemptId='a01',valid=True,
+            evidencePath=str(path),wallSeconds=read_json(supplement)['wallSeconds'],
+            evidenceSha256=seal['normalEvidenceSha256'],amendmentSha256=hashlib.sha256((output/'pilot-amendment-a01.json').read_bytes()).hexdigest(),
+            originalFailurePreserved=True,sourceRevision=original['sourceRevision'])
+    revision=seal['sourceRevision'];(output/'monitoring').mkdir(exist_ok=reviewed)
     started=time.monotonic_ns()
-    for spec in document['trials']:
+    for spec in document['trials'][1:] if reviewed else document['trials']:
         tid=spec['trialId'];path=output/'pilot'/tid/'a01'
         ledger.append('trial_started',trialId=tid,attemptId='a01',evidencePath=str(path),sourceRevision=revision)
         print('START',tid,spec['connections'],spec['holdSeconds'],flush=True)
@@ -106,6 +147,8 @@ def execute(output):
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--directory',type=Path,default=OUTPUT)
     g=p.add_mutually_exclusive_group(required=True);g.add_argument('--prepare',action='store_true');g.add_argument('--execute',action='store_true')
+    g.add_argument('--prepare-audit-amendment',action='store_true');g.add_argument('--continue-reviewed',action='store_true')
     args=p.parse_args()
     if args.prepare:prepare(args.directory)
-    else:raise SystemExit(execute(args.directory))
+    elif args.prepare_audit_amendment:prepare_amendment(args.directory)
+    else:raise SystemExit(execute(args.directory,args.continue_reviewed))

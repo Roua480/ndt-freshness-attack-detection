@@ -90,8 +90,12 @@ def audit_attempt(path, spec, commit, manifest_sha):
     require(not any(x['kind']=='twin_read_error' for x in reads), 'Twin-read technical failure')
     delivery=records(path/'run/delivery.jsonl')
     statuses=dict(Counter(x['status'] for x in delivery))
-    require(statuses==result['delivery'] and set(statuses)<= {'queued','accepted','cancelled_at_horizon'},
-            'Unexpected delivery outcome')
+    if read_json(path/'manifest.json').get('schema')=='eece499-collection-v2':
+        from revised_workload_contract import validate_delivery_accounting
+        validate_delivery_accounting(obs,delivery,result['delivery'])
+    else:
+        require(statuses==result['delivery'] and set(statuses)<= {'queued','accepted','cancelled_at_horizon'},
+                'Unexpected delivery outcome')
     accepted=[x for x in delivery if x['status']=='accepted']
     require(all(x['confirmed'] for x in accepted), 'Unconfirmed publication')
     for stream in STREAMS:

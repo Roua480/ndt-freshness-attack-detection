@@ -149,3 +149,21 @@ these are not frozen durations for the future corrected main campaign.
 Stop after pilot results, overlap plots, service-impact evidence and the revised
 collection proposal. Do not collect the final dataset, train a final model,
 deploy a detector, restart the main campaign, merge or modify the paper.
+
+## Recorded audit amendment, before further pilot execution
+
+The first normal control collected valid data but the reused v1 auditor rejected
+new scheduling statuses: 40 superseded observations and six unselected tail
+observations, alongside 668 queued and accepted updates. These are not delivery
+failures or lost network packets. The original failed audit event is retained.
+The v2-only audit now verifies an exact partition of each source sequence into
+queued, scheduling-superseded or unscheduled-at-horizon, and an exact queued
+partition into accepted or cancelled. Unknown/technical outcomes still fail.
+The v1 auditor's strict behavior is unchanged for original v1 manifests.
+
+A supplemental audit checks the preserved normal records; it does not rerun
+normal traffic. A separate immutable amendment binds the new audit source and
+the original seal and evidence hashes. Only explicit --continue-reviewed may
+append a supplementary acceptance and run the remaining 14 unchanged pilot
+rows. The initial failure is never rewritten, and no prospective collection
+or main experiment is authorized.
