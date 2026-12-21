@@ -90,7 +90,8 @@ def audit_requests(run_dir, start, end):
 
 def provenance(root):
     def git(*args):
-        return subprocess.check_output(['git', '-C', str(root), *args], text=True).strip()
+        from revised_workload_contract import git_as_owner
+        return git_as_owner(root,*args)
     sources = ('topology.py', 'integration.py', 'pipeline.py', 'http_telemetry.py',
                'instrumented_http_server.py', 'workloads.py', 'collection_contract.py',
                'prospective_collect.py', 'experiment_trial.py', 'prospective_batch.py',

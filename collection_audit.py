@@ -30,7 +30,8 @@ def audit_attempt(path, spec, commit, manifest_sha):
     require(not context['provenance']['workingTreeStatus'], 'Dirty source at collection')
     code=Path(__file__).resolve().parent
     for name,sha in context['provenance']['sourceSha256'].items():
-        original=subprocess.check_output(['git','-C',str(code),'show',commit+':'+name])
+        from revised_workload_contract import git_as_owner
+        original=git_as_owner(code,'show',commit+':'+name,text=False)
         require(hashlib.sha256(original).hexdigest()==sha,'Source-file provenance mismatch')
     config = read_json(path/'run/integration-manifest.json')
     require(config['randomForestEnabled'] is False, 'Detector must be disabled')

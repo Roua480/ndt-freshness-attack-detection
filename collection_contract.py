@@ -24,6 +24,9 @@ def digest(document):
 
 
 def validate_manifest(document):
+    if document.get('schema')=='eece499-collection-v2':
+        from revised_workload_contract import validate_manifest_v2
+        return validate_manifest_v2(document)
     require(document['schema'] == 'eece499-collection-v1', 'Unknown manifest schema')
     purpose = document['purpose']
     require(purpose in ('pilot', 'prospective'), 'Unknown collection purpose')
