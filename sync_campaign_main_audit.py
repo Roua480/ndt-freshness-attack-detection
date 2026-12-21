@@ -13,10 +13,18 @@ from prospective_batch import Ledger,audit_resources
 from sync_campaign_contract import POLICY,planned_duration_requirement
 from reconstruct_prospective_windows import aggregate,FEATURES
 from evaluate_experiment import metrics
-from live_rf_w6 import MODEL_SHA,require
+from live_rf_w6 import MODEL_SHA,require,contract
 
 
 from sync_campaign_analysis import stats,wilson
+
+def slow_false_alerts(decisions,truth):
+    active=[d for d in decisions if truth['actualStartMonotonicNs']<=d['decisionEndMonotonicNs']<truth['actualEndMonotonicNs']]
+    def summarize(rows):
+        count=sum(d['prediction']==1 for d in rows)
+        return dict(decisions=len(rows),falseAlerts=count,falseAlertRate=count/len(rows) if rows else None)
+    return dict(fullTrial=summarize(decisions),activeSlowSession=summarize(active),
+        boundary='Actual independent workload start inclusive, closure exclusive; decision completion time')
 
 def analyse_main_attempt(path,row):
     root=path/'run';result=load(path/'trial-result.json');integration=load(root/'integration-results.json')
@@ -37,7 +45,7 @@ def analyse_main_attempt(path,row):
     truth=load(root/'probe-ground-truth.json') if row['mode']!='normal' else None
     attack=truth if row['mode']=='attack' else None;by_source={r['sequenceId']:r for r in source}
     expected,tail=aggregate(source,dict(trialId=integration['runId'],split='validation',category=row['category'],mode=row['mode']),truth,
-        dict(runId=integration['runId'],attemptId=path.name,provenance=dict(bootId='independent-pilot-audit')),6,sha(root/'collector.jsonl'))
+        dict(runId=integration['runId'],attemptId=path.name,provenance=dict(bootId='independent-pilot-audit')),contract()['sourceObservationCount'],sha(root/'collector.jsonl'))
     groups=[r for r in records(root/'service-aggregates.jsonl') if r['kind']=='completed_aggregate']
     require(len(groups)==len(expected),'Live/offline group count mismatch')
     for live,offline in zip(groups,expected):
@@ -119,6 +127,7 @@ def analyse_main_attempt(path,row):
         observerIntervalsSeconds=stats([(b['readStartMonotonicNs']-a['readStartMonotonicNs'])/1e9 for a,b in zip(reads,reads[1:])]),
         achievedDecisionsPerMeasuredSecond=len(decisions)/180,evaluation=evaluation,legitimateHTTP=http,resources=resources,
         knownClosureExceptions=dict(BrokenPipeError=server.count('BrokenPipeError'),ConnectionResetError=server.count('ConnectionResetError'),tracebacks=server.count('Traceback')),
+        legitimateSlowFalseAlerts=slow_false_alerts(decisions,truth) if row['mode']=='legitimate-slow' else None,
         measuredSeconds=180,wallClockSeconds=result['wallClockSeconds'],overheadSeconds=result['overheadSeconds'],topology=topology,
         horizonComplete=True,mainStatisticsExcluded=False)
 

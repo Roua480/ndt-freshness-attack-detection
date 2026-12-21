@@ -21,7 +21,7 @@ import subprocess
 import sys
 import time
 from sync_campaign_contract import POLICY,PLOT_SPEC,build,digest,validate
-from live_rf_w6 import MODEL_SHA,SELECTION_SHA,model_path,require
+from live_rf_w6 import MODEL_SHA,SELECTION_SHA,model_path,require,contract
 from controlled_live_w6 import preflight
 from prospective_collect import ground_truth,audit_requests
 from prospective_batch import Ledger,ResourceWatch,audit_resources
@@ -290,7 +290,7 @@ def run_trial(output,row,attempt,ledger,config,seal):
     env=dict(os.environ,EECE499_DETECTOR='1',PYTHONDONTWRITEBYTECODE='1')
     ml=env.get('EECE499_ML_PYTHON',str(ROOT.parent/'eece499-testbed/.venv-ml/bin/python'))
     command=['/usr/bin/python3','-B',str(ROOT/'topology.py'),'--telemetry-demo','--ditto','--duration','180',
-        '--sample-interval','1','--service-window-observations','6','--read-interval','1',
+        '--sample-interval','1','--service-window-observations',str(contract()['sourceObservationCount']),'--read-interval','1',
         '--update-interval',str(row['intervalSeconds']),'--delay',str(row['delaySeconds']),'--loss',str(row['loss']),
         '--seed',str(row['seed']),'--run-id',run_id,'--output',str(run)]
     write_new(path/'command.json',dict(command=command,workerInterpreter=ml,credentialsLogged=False))
