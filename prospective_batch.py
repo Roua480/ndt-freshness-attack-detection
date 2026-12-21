@@ -38,8 +38,9 @@ def frozen_inputs(root):
 
 
 def source_revision(root, expected):
-    commit=subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip()
-    status=subprocess.check_output(['git','-C',str(root),'status','--short'],text=True).strip()
+    from revised_workload_contract import git_as_owner
+    commit=git_as_owner(root,'rev-parse','HEAD')
+    status=git_as_owner(root,'status','--short')
     require(commit==expected and not status, 'Unexpected source revision or dirty checkout')
     return commit
 
@@ -240,17 +241,24 @@ def record_finish(output,ledger,spec,attempt,plan,rc,elapsed,resource_failure=No
     return error is None
 
 
-def run_batch(root,output,expected_commit,retry_trial=None,retry_reason=None):
+def run_batch(root,output,expected_commit,retry_trial=None,retry_reason=None,prepared_inputs=None):
     import fcntl
-    manifest,sha,contract,order=frozen_inputs(root)
+    manifest,sha,contract,order=frozen_inputs(root) if prepared_inputs is None else prepared_inputs
+    if prepared_inputs is not None:
+        require(manifest['schema']=='eece499-collection-v2','Only corrected V2 inputs may override the V1 batch')
+        validate_frozen_contract(manifest,contract)
+        require(sha==contract['manifestSha256'] and order['trialIds']==[r['trialId'] for r in manifest['trials']],
+                'Approved V2 manifest/order mismatch')
     commit=source_revision(root,expected_commit)
-    require(output.parent==root.parent and output.name=='prospective-v1-raw','Use isolated sibling output prospective-v1-raw')
+    expected_name='prospective-v1-raw' if prepared_inputs is None else 'prospective-v2-raw'
+    require(output.parent==root.parent and output.name==expected_name,'Use isolated sibling output '+expected_name)
     require(not output.is_symlink(),'Output may not be a symlink')
     preflight(output,contract)
     output.mkdir(exist_ok=True)
     with (output/'.collection.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        plan=dict(schema='eece499-prospective-plan-v1',sourceRevision=commit,manifestSha256=sha,
+        plan=dict(schema='eece499-prospective-plan-v1' if prepared_inputs is None else 'eece499-prospective-plan-v2',
+                  sourceRevision=commit,manifestSha256=sha,
                   frozenContract=contract,order=order,manifest=manifest,sourcePath=str(root))
         plan_path=output/'plan.json'
         try:
@@ -314,6 +322,9 @@ def run_batch(root,output,expected_commit,retry_trial=None,retry_reason=None):
             print(json.dumps(dict(trialId=identity,attemptId=attempt,valid=valid,
                                   completed=len(completed(ledger)),total=60)),flush=True)
             if not valid:return 1
+            if prepared_inputs is not None and (output/'STOP_AFTER_TRIAL').exists():
+                ledger.append('batch_paused',validTrials=len(completed(ledger)),reason='Requested completed-trial boundary stop')
+                return 2
         require(len(completed(ledger))==60,'Incomplete collection')
         ledger.append('batch_complete',validTrials=60)
         audit_dataset(output)

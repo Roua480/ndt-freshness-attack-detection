@@ -91,6 +91,9 @@ def authorize_trial(document, identity, execute=False, frozen_contract=None):
 
 
 def validate_frozen_contract(document, contract):
+    if document.get('schema')=='eece499-collection-v2':
+        from corrected_collection import validate_authorization
+        return validate_authorization(document,contract)
     require(digest(contract) == FROZEN_CONTRACT_SHA256, 'Frozen contract changed')
     validate_manifest(document)
     require(document['purpose'] == 'prospective', 'Frozen authorization is prospective only')
