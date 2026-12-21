@@ -35,7 +35,9 @@ def write_comparative_summary(path, rows):
 class ComparisonGuard:
     def __init__(self,reconstruction,rf,output):
         self.reconstruction=reconstruction.resolve();self.rf=rf.resolve();self.output=output.resolve()
-        self.raw=self.reconstruction.parent/'prospective-v1-raw';self.allowed_raw=set();self.opens=Counter();self.denied=[]
+        metadata=self.reconstruction/'reconstruction-manifest.json'
+        self.raw=Path(load(metadata).get('raw_root',self.reconstruction.parent/'prospective-v1-raw')) if metadata.exists() else self.reconstruction.parent/'prospective-v1-raw'
+        self.allowed_raw=set();self.opens=Counter();self.denied=[]
 
     def check(self,path,mode='r',flags=0):
         if not isinstance(path,(str,bytes,os.PathLike)):return

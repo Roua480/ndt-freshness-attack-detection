@@ -50,7 +50,8 @@ class FileAccessGuard:
     """Audit-hook enforcement plus explicit data-path manifest, not merely a claim."""
     def __init__(self,inputs,output):
         self.inputs=inputs.resolve();self.output=output.resolve()
-        self.forbidden=self.inputs.parent/'prospective-v1-raw'
+        metadata=self.inputs/'reconstruction-manifest.json'
+        self.forbidden=Path(load(metadata).get('raw_root',self.inputs.parent/'prospective-v1-raw')) if metadata.exists() else self.inputs.parent/'prospective-v1-raw'
         self.allowed={str((self.inputs/f'window-{w}s/{s}.csv').resolve()) for w in WINDOWS for s in ('train','validation')}
         self.reads=Counter();self.denied=[]
 

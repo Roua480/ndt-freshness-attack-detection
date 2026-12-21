@@ -88,7 +88,7 @@ def independent_events(events,rows,pred,split='validation'):
 
 def verify(output):
     output=output.resolve();provenance=load(output/'provenance.json');inputs=Path(provenance['input_root'])
-    raw=inputs.parent/'prospective-v1-raw';opened=Counter();denied=[]
+    raw=Path(load(inputs/'reconstruction-manifest.json').get('raw_root',inputs.parent/'prospective-v1-raw'));opened=Counter();denied=[]
     def hook(event,args):
         if event!='open' or not isinstance(args[0],(str,bytes,os.PathLike)):return
         p=Path(os.fsdecode(args[0])).resolve()
