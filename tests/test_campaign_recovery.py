@@ -41,5 +41,16 @@ class CampaignRecoveryTests(unittest.TestCase):
         for authorization in ([],[self.auth]):
             with self.assertRaises(ValueError):
                 recovery_state(self.events+authorization+[dict(kind='trial_started',trialId='next',attemptId='a01')],self.rows)
+    def test_second_authorization_preserves_first(self):
+        other='synclr-final-v2-L10-low-r01'
+        events=self.events+[self.auth,dict(kind='trial_started',trialId=TARGET,attemptId='a02'),
+            dict(kind='trial_finished',trialId=TARGET,attemptId='a02',valid=True),
+            dict(kind='trial_audited',trialId=TARGET,attemptId='a02'),
+            dict(kind='trial_started',trialId=other,attemptId='a01'),
+            dict(kind='trial_finished',trialId=other,attemptId='a01',valid=False,resultSha256='second'),
+            dict(self.auth,trialId=other,failedResultSha256='second')]
+        s=recovery_state(events,self.rows[:2]+[dict(trialId=other)])
+        self.assertEqual(s['valid'],{'first',TARGET});self.assertEqual(s['historicalInvalidAttempts'],2)
+        self.assertEqual(s['replacements'],{TARGET:'a02',other:'a02'});self.assertFalse(s['invalid'])
 
 if __name__=='__main__':unittest.main()
