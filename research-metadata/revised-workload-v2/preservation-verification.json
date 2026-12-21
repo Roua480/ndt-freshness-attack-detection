@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "frozenSelectionVerified": true,
+  "historicalFrozenArtifactsUnchanged": true,
+  "priorRawAndReconstructedInputHashesRechecked": 187,
+  "syntaxFiles": 68,
+  "tests": 140,
+  "failed": 0,
+  "skipped": 0,
+  "heldoutObservationFilesOpened": false,
+  "note": "Selection preservation hashes existing train/validation/metadata artifacts; no held-out reconstruction, predictions or model fitting"
+}

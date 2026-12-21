@@ -1,0 +1,29 @@
+{
+  "schema": "revised-workload-pilot-seal-v2",
+  "sourceRevision": "3d6140127fe79eaa18c23f54795aa55557c8374a",
+  "frozenUnixNs": 1797827315670465169,
+  "files": {
+    "workloads.py": "2831221d68f83ab575919ee0d53ebfba17aa3faf2cb351cc9e3b1cc9bf2b81c2",
+    "collection_contract.py": "658cab6f8e9e72bbee41cff9e9cf9bce7dfab8535f9eea0a7680378d885b0cbb",
+    "prospective_collect.py": "75e8e8a710a1020fad840659a78bd52833d1931dee259fc10d398eeb39c2e1eb",
+    "revised_workload_contract.py": "45fc34ebaac9ce70f516a217071d21df70dae2bbadbf1f029c6d902b4c605da7",
+    "revised_workload_pilots.py": "5bb85dff80d1f264371160f0484afd8b80b54438d0a544280e46b7b008fe35b9",
+    "revised_workload_analysis.py": "ddb74a9d66f2b7f78816298ae9212863920ed3950295538e5d958ae17d785540",
+    "topology.py": "5ca43210405c4a1eff5c35b445554abf4990e17d4002ace14f51baf060111269",
+    "integration.py": "9e77f4d7f663f4816d44dcad9a4af065cc072295ccf41bc5d943ea54b0946bf3",
+    "http_telemetry.py": "7145a899b0d6ef19dfdd6828fbf8e58233a279858a97fd0995d4ae26366b7791"
+  },
+  "manifests": {
+    "pilot-manifest.json": "d901fee63f2e46ee0e6c9f273c735f2b8235c465ca1c87f7a2f622b949102154",
+    "prospective-manifest.json": "d5616c22a609794d121971459eb454868d19ff78e39521466742cf736a5d7113"
+  },
+  "trials": 15,
+  "detectorEnabled": false,
+  "fullCollectionAuthorized": false,
+  "resourceLimits": {
+    "minimumFreeDiskBytes": 2147483648,
+    "minimumAvailableMemoryBytes": 268435456,
+    "sustainedLowMemorySeconds": 15,
+    "sampleSeconds": 1
+  }
+}

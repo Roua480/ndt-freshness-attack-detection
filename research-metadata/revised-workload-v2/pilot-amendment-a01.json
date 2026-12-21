@@ -1,0 +1,48 @@
+{
+  "schema": "pilot-audit-amendment-a01",
+  "reason": "Accept explained scheduling statuses with exact source/queue partitions",
+  "sourceRevision": "9269e365367722a65f0116331e3e1d957fc7bb1f",
+  "originalSealSha256": "f351d09d1732feae957ea2ad581d4b44ad315f01ec74073a1814ee067779e0bb",
+  "files": {
+    "revised_workload_pilots.py": "a966ae7bb21b5ad38fab457a0fb5e1becbf7395d52edd44fc19873943ed10c7d",
+    "workloads.py": "2831221d68f83ab575919ee0d53ebfba17aa3faf2cb351cc9e3b1cc9bf2b81c2",
+    "topology.py": "5ca43210405c4a1eff5c35b445554abf4990e17d4002ace14f51baf060111269",
+    "collection_contract.py": "658cab6f8e9e72bbee41cff9e9cf9bce7dfab8535f9eea0a7680378d885b0cbb",
+    "http_telemetry.py": "7145a899b0d6ef19dfdd6828fbf8e58233a279858a97fd0995d4ae26366b7791",
+    "prospective_collect.py": "75e8e8a710a1020fad840659a78bd52833d1931dee259fc10d398eeb39c2e1eb",
+    "integration.py": "9e77f4d7f663f4816d44dcad9a4af065cc072295ccf41bc5d943ea54b0946bf3",
+    "revised_workload_analysis.py": "da6f227f0f7d7dcc107a29942652f9766f5546398c2d9e228761ec92c7c205b3",
+    "revised_workload_contract.py": "e43a02608ecfc2d30cae6df72b8a008dffc24d37874feecb5113b85eeb1a18c5",
+    "collection_audit.py": "7df89d7bafa2d128bc003aff517317844b33d747602243a2afb7d3a58e468eb2"
+  },
+  "manifests": {
+    "pilot-manifest.json": "d901fee63f2e46ee0e6c9f273c735f2b8235c465ca1c87f7a2f622b949102154",
+    "prospective-manifest.json": "d5616c22a609794d121971459eb454868d19ff78e39521466742cf736a5d7113"
+  },
+  "normalEvidenceSha256": {
+    "attempt-events.jsonl": "46cbd20096b63de77b991cf49b8ba7c3636b4057e1600e24129cb9860c37ffc0",
+    "attempt.json": "c6ab1b82152422583bd61f6315640cf4d3826fbe93c69b39435b4628c517d2b8",
+    "collection-result.json": "e67eb79685b9bbdc90af6511e197d62ae91ea417af30af5e2479a42412e54623",
+    "console.log": "d49dab25508794d78df10acbe753c2753ac5d227c0ea1dc61729c3f397873b1b",
+    "manifest.json": "d901fee63f2e46ee0e6c9f273c735f2b8235c465ca1c87f7a2f622b949102154",
+    "run/benign-server.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run/collection-trial.json": "4eda01802c5d2e02e98921eb560b93f3fa462da2c3d13313d3beecda6a51f029",
+    "run/collector.jsonl": "1f84ff10d50c096afa74f49971b7f24bfef170091a22e8348c5661e8f3500c6b",
+    "run/delivery.jsonl": "b71bee19c18e3d707d2b1ae7fe04a8318eea05cf4b131a6ae5649841df62c709",
+    "run/http-status.json": "f6889b628c6f9c2dc57d9aad8fb2146f7854c0c0a3685e8654f4e66f4d164ad9",
+    "run/integration-manifest.json": "be353f3a0f63013278238512dc8d6dbf913b9d6ddc5574a0edbaff8e66359b5f",
+    "run/integration-results.json": "c2d0a835e564580bb6963ba7ed85b6a96b51cca13b8452e3e20c988dce492a7a",
+    "run/iot1-benign.jsonl": "7bc49668d223d16e87a62e874f32342adad06a23967100853e5184452af1c383",
+    "run/iot2-benign.jsonl": "b2f1c244d4934ce3b2decdad6292977dd0ed26f58203dfd59f8806401fad7eb0",
+    "run/iot3-benign.jsonl": "03d0d500c677075c1ffa7e216b4a750195cd7e94cc08bb15afa1124c32928a3a",
+    "run/iot4-benign.jsonl": "c8835d4df46b5c9910b1dc3c45282b64dae098223c6d40e92c3114060d4d418e",
+    "run/labeled-service-A.csv": "533064c0d3bf62f2ca8789a2498cfb532ad02fa73ba659c9a02840f56e4bb206",
+    "run/runtime-manifest.json": "074685674dc339ba031fecc4b49549f1236d3a3bbbb1deb6576171c83ca8e580",
+    "run/service-aggregates.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run/twin-reads.jsonl": "2688f35a5a100daf35e1aed2827a806aa83972da5957adab3fe67281bb36a5b2"
+  },
+  "normalSupplementSha256": "0213497bc036acba34c432cd27d8a36da624c29e586ca7867905368b5ff15c8c",
+  "experimentalSettingsUnchanged": true,
+  "remainingPilots": 14,
+  "automaticExecution": false
+}

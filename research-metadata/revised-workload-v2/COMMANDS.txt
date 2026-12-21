@@ -1,0 +1,28 @@
+Actual research execution: Ubuntu existing checkout; system Python for collection,
+ML environment /home/roua-hc/EECE499/eece499-testbed/.venv-ml/bin/python for unit/preservation helpers.
+
+git rev-parse HEAD
+git status --short
+git ls-remote origin refs/heads/codex/revised-workload-methodology-v2
+python3 -B revised_workload_pilots.py --prepare
+python3 -B revised_workload_analysis.py --directory /home/roua-hc/EECE499/revised-workload-methodology-v2 --prior-leakage
+sudo -n -E /usr/bin/python3 -B revised_workload_pilots.py --execute
+# First preflight blocked: stale inactive s1/s2. Explicitly removed only those bridges.
+sudo -n ovs-vsctl --if-exists del-br s1
+sudo -n ovs-vsctl --if-exists del-br s2
+# Normal collected once; old auditor rejected explained scheduling status.
+python3 -B revised_workload_pilots.py --prepare-audit-amendment
+sudo -n -E /usr/bin/python3 -B revised_workload_pilots.py --continue-reviewed
+python3 -B revised_workload_analysis.py --directory /home/roua-hc/EECE499/revised-workload-methodology-v2 --pilots
+python3 -B /tmp/revised_workload_validation_supplement.py /home/roua-hc/EECE499/revised-workload-methodology-v2 --repository /home/roua-hc/EECE499/eece499-rf-comparison
+python3 -B /tmp/revised_workload_joint_diagnostics.py /home/roua-hc/EECE499/revised-workload-methodology-v2/pilot-analysis-v1
+/home/roua-hc/EECE499/eece499-testbed/.venv-ml/bin/python -B -m unittest discover -s tests -v
+/home/roua-hc/EECE499/eece499-testbed/.venv-ml/bin/python -B /tmp/eece499-verify-revised-preservation.py
+
+Windows plotting with existing architecture-tools dependencies, no installation:
+python -B tmp/plot_revised_workload_pilots.py output/revised-workload-methodology-v2
+python -B tmp/build_revised_workload_report.py
+python -B tmp/finalize_revised_outputs.py
+
+Preserved outputs are exclusive/versioned; these commands are an execution record,
+not instructions to rerun workloads or overwrite existing audits.

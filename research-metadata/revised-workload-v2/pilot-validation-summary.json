@@ -1,0 +1,224 @@
+{
+  "status": "PASS",
+  "reviewGate": "NOT READY to freeze impact-based intensity labels or launch full collection",
+  "pilotTrials": 15,
+  "categoryCounts": {
+    "normal": 3,
+    "slow": 3,
+    "low": 3,
+    "medium": 3,
+    "high": 3
+  },
+  "attempts": 15,
+  "normalReruns": 0,
+  "preservedAuditFailureEvents": 1,
+  "directAuditPasses": 14,
+  "supplementalNormalPasses": 1,
+  "serviceDisruptionDemonstrated": false,
+  "orderedImpactLevelsValidated": false,
+  "fiveFeatureCountShortcutRemovedInPilot": true,
+  "noClassifierFitting": true,
+  "noHeldoutObservationAccess": true,
+  "existingMainCampaign": {
+    "active": false,
+    "attempted": 1,
+    "valid": 0,
+    "interrupted": 1,
+    "unattempted": 199
+  },
+  "backgroundRequests": 6491,
+  "workloadPhaseRequests": 821,
+  "backgroundFailures": 0,
+  "sourceServiceObservations": 1785,
+  "allStreamObservations": 10710,
+  "parsed": {
+    "jsonFiles": 192,
+    "jsonlFiles": 177,
+    "jsonlRecords": 52670
+  },
+  "copiedEvidenceHashesVerified": true,
+  "resourceEvidenceHashesVerified": true,
+  "activePilotWallSeconds": 2074.811416431,
+  "meanTrialWallSeconds": 138.3207610954,
+  "elapsedIncludingAuditRepairPauseSeconds": 2490.091086714,
+  "sourceActualDurationRangeSeconds": [
+    0.290630006,
+    2.187489796
+  ],
+  "minimumAvailableMemoryMiB": 857.59765625,
+  "minimumFreeDiskGiB": 37.93213653564453,
+  "maximumSwapUsedGiB": 1.8095359802246094,
+  "knownBrokenPipeExceptions": 54,
+  "unexpectedServerExceptions": 0,
+  "modelExecuted": false,
+  "modelDecisionCount": 0,
+  "service": [
+    {
+      "category": "normal",
+      "trials": 3,
+      "workloadPhaseRequests": 165,
+      "successRate": 1.0,
+      "medianOfTrialMedianMs": 4.164823,
+      "medianOfTrialP95Ms": 7.868804999999999,
+      "medianTrialSuccessfulResponsesPerSecond": 3.6666666666666665,
+      "timeouts": 0,
+      "connectionFailures": 0,
+      "responseFailures": 0
+    },
+    {
+      "category": "slow",
+      "trials": 3,
+      "workloadPhaseRequests": 164,
+      "successRate": 1.0,
+      "medianOfTrialMedianMs": 4.241823,
+      "medianOfTrialP95Ms": 10.082153,
+      "medianTrialSuccessfulResponsesPerSecond": 3.5955138442977423,
+      "timeouts": 0,
+      "connectionFailures": 0,
+      "responseFailures": 0
+    },
+    {
+      "category": "low",
+      "trials": 3,
+      "workloadPhaseRequests": 162,
+      "successRate": 1.0,
+      "medianOfTrialMedianMs": 4.385368000000001,
+      "medianOfTrialP95Ms": 8.231133999999999,
+      "medianTrialSuccessfulResponsesPerSecond": 3.5995303232047435,
+      "timeouts": 0,
+      "connectionFailures": 0,
+      "responseFailures": 0
+    },
+    {
+      "category": "medium",
+      "trials": 3,
+      "workloadPhaseRequests": 161,
+      "successRate": 1.0,
+      "medianOfTrialMedianMs": 4.2747020000000004,
+      "medianOfTrialP95Ms": 9.47284,
+      "medianTrialSuccessfulResponsesPerSecond": 3.532519265210671,
+      "timeouts": 0,
+      "connectionFailures": 0,
+      "responseFailures": 0
+    },
+    {
+      "category": "high",
+      "trials": 3,
+      "workloadPhaseRequests": 169,
+      "successRate": 1.0,
+      "medianOfTrialMedianMs": 4.228702500000001,
+      "medianOfTrialP95Ms": 8.185504,
+      "medianTrialSuccessfulResponsesPerSecond": 3.6205758407456905,
+      "timeouts": 0,
+      "connectionFailures": 0,
+      "responseFailures": 0
+    }
+  ],
+  "sourceCoverage": [
+    {
+      "window": 1,
+      "totalAttackEvents": 9,
+      "eventsWithEligiblePositiveWindows": 9,
+      "eventsWithZeroEligiblePositiveWindows": 0,
+      "eventsWithOperationalSourceEvidence": 9
+    },
+    {
+      "window": 3,
+      "totalAttackEvents": 9,
+      "eventsWithEligiblePositiveWindows": 9,
+      "eventsWithZeroEligiblePositiveWindows": 0,
+      "eventsWithOperationalSourceEvidence": 9
+    },
+    {
+      "window": 6,
+      "totalAttackEvents": 9,
+      "eventsWithEligiblePositiveWindows": 9,
+      "eventsWithZeroEligiblePositiveWindows": 0,
+      "eventsWithOperationalSourceEvidence": 9
+    },
+    {
+      "window": 8,
+      "totalAttackEvents": 9,
+      "eventsWithEligiblePositiveWindows": 9,
+      "eventsWithZeroEligiblePositiveWindows": 0,
+      "eventsWithOperationalSourceEvidence": 9
+    },
+    {
+      "window": 10,
+      "totalAttackEvents": 9,
+      "eventsWithEligiblePositiveWindows": 9,
+      "eventsWithZeroEligiblePositiveWindows": 0,
+      "eventsWithOperationalSourceEvidence": 9
+    },
+    {
+      "window": 15,
+      "totalAttackEvents": 9,
+      "eventsWithEligiblePositiveWindows": 9,
+      "eventsWithZeroEligiblePositiveWindows": 0,
+      "eventsWithOperationalSourceEvidence": 9
+    },
+    {
+      "window": 20,
+      "totalAttackEvents": 9,
+      "eventsWithEligiblePositiveWindows": 6,
+      "eventsWithZeroEligiblePositiveWindows": 3,
+      "eventsWithOperationalSourceEvidence": 9
+    },
+    {
+      "window": 25,
+      "totalAttackEvents": 9,
+      "eventsWithEligiblePositiveWindows": 4,
+      "eventsWithZeroEligiblePositiveWindows": 5,
+      "eventsWithOperationalSourceEvidence": 9
+    }
+  ],
+  "prospectiveProposal": {
+    "trials": 60,
+    "categoryTrials": 12,
+    "train": 30,
+    "validation": 15,
+    "test": 15,
+    "executionAuthorized": false
+  },
+  "estimates": {
+    "fullCollectionHours": 2.3053460182566665,
+    "fullCollectionWith20PercentReserveHours": 2.7664152219080003,
+    "auditMinutes": [
+      5,
+      15
+    ],
+    "reconstructionMinutes": [
+      2,
+      10
+    ],
+    "RFAndLRComparisonMinutes": [
+      5,
+      20
+    ],
+    "frozenSelectionHeldoutReplayMinutes": [
+      5,
+      15
+    ],
+    "liveIntegrationMinutes": [
+      10,
+      15
+    ],
+    "previousW6MainFullHours": 10.967121458203705,
+    "previousW6MainFullReserveHours": 13.160545749844445,
+    "previousW6MainReducedHours": 5.483560729101852,
+    "previousW6MainReducedReserveHours": 6.580272874922223
+  },
+  "testedExecutionRevision": "9269e365367722a65f0116331e3e1d957fc7bb1f",
+  "originalNormalRevision": "3d6140127fe79eaa18c23f54795aa55557c8374a",
+  "testsPassed": 140,
+  "testsFailed": 0,
+  "testsSkipped": 0,
+  "syntaxFiles": 68,
+  "modelSha256": "5581d323b33c6a5fe6bc10cc012496118a1d412c31037dee8a5b1a41d8b71d01",
+  "serviceSourceActualDurationRangeSeconds": [
+    0.290678612,
+    2.187489796
+  ],
+  "slowForegroundStatusSuccesses": 18,
+  "slowForegroundStatusFailures": 0
+}
