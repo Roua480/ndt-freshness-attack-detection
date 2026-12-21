@@ -53,6 +53,6 @@ def audit():
         limitation='Four controlled integration cases, not the main campaign or a statistical detector benchmark',
         impairments='Configured holding delay and loss in telemetry delivery only; topology and workload generation unchanged',
         repeatedInference='Unchanged: repeated snapshots remain eligible for inference; counts are not independent experimental repetitions')
-    write_once(BASE/'independent-live-audit.json',report);print(json.dumps(report,indent=2))
+    write_once(ROOT.parent/'corrected-detector-analysis-v1/live-audit.json',report);print(json.dumps(report,indent=2))
 
 if __name__=='__main__':audit()
