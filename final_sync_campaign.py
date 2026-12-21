@@ -90,8 +90,8 @@ def verify():
     require(sha(OUTPUT/'main-full-ledger.jsonl')==seal['ledgerSha256'],'Plan ledger hash')
     rows=[json.loads(x) for x in (OUTPUT/'main-full-ledger.jsonl').read_text().splitlines()]
     require(rows==manifest['trials'],'Plan ledger contents')
-    require(git('rev-parse','HEAD')==manifest['sourceRevision'] and not git('status','--porcelain'),'Checkout changed since seal')
-    require(all(sha(ROOT/n)==h for n,h in manifest['sourceSha256'].items()),'Execution source changed')
+    from campaign_recovery import verify_revision
+    verify_revision(ROOT,OUTPUT,manifest)
     require(sha(Path(os.environ['EECE499_MODEL_PATH']))==MODEL,'Frozen model hash')
     require(sha(Path(os.environ['EECE499_CORRECTED_SELECTION']))==manifest['selectionSha256'],'Frozen selection hash')
     return manifest,seal,rows
@@ -137,17 +137,19 @@ def prepare():
     verify();print('SEALED',OUTPUT,flush=True)
 
 def progress():
-    from sync_campaign_main import state
+    from campaign_recovery import recovery_state as state
     from prospective_batch import Ledger
     rows=load(OUTPUT/'manifest.json')['trials'];events=Ledger(OUTPUT/'execution-ledger').events;s=state(events,rows)
     audited={e['trialId'] for e in events if e['kind']=='trial_audited'}
     mean=statistics.mean(e['wallClockSeconds'] for e in s['done'].values()) if s['done'] else 197.1 if REVISED else 195.32279672475
     eta=time.time()+(TRIAL_COUNT-len(audited))*mean
     from datetime import datetime,timezone
-    return dict(planned=TRIAL_COUNT,attempted=len(s['starts']),validAudited=len(audited),invalid=len(s['invalid']),
+    return dict(planned=TRIAL_COUNT,attempted=s['attemptedTrials'],executionAttempts=s['totalAttempts'],
+        historicalInvalidAttempts=s['historicalInvalidAttempts'],authorizedReplacements=s['replacements'],
+        validAudited=len(audited),invalid=len(s['invalid']),
         incomplete=len(s['incomplete']),currentTrials=sorted(s['incomplete']),remaining=TRIAL_COUNT-len(audited),
         estimatedRemainingHours=(TRIAL_COUNT-len(audited))*mean/3600,estimatedCompletionUTC=datetime.fromtimestamp(eta,timezone.utc).isoformat(),
-        terminalStatus=next((e['status'] for e in reversed(events) if e['kind']=='campaign_finished'),None))
+        terminalStatus=next((e.get('status') if e['kind']=='campaign_finished' else None for e in reversed(events) if e['kind'] in ('campaign_finished','session_started')),None))
 
 def preflight():
     manifest,seal,rows=verify()
@@ -166,13 +168,13 @@ def preflight():
 def final_audit():
     manifest,seal,rows=verify()
     from prospective_batch import Ledger
-    from sync_campaign_main import state
+    from campaign_recovery import recovery_state as state
     events=Ledger(OUTPUT/'execution-ledger').events;s=state(events,rows);results=[];hashes={}
     audits={e['trialId']:e for e in events if e['kind']=='trial_audited'}
     from sync_campaign_main_audit import analyse_main_attempt
     for row in rows:
         if row['trialId'] not in audits:continue
-        p=OUTPUT/'main-attempts'/row['trialId']/'a01'/'independent-trial-audit.json'
+        p=OUTPUT/'main-attempts'/row['trialId']/audits[row['trialId']]['attemptId']/'independent-trial-audit.json'
         require(sha(p)==audits[row['trialId']]['auditSha256'],'Checkpoint audit changed')
         result=analyse_main_attempt(p.parent,row);require(result==load(p),'Independent final replay differs');results.append(result)
         for f in p.parent.rglob('*'):
@@ -186,7 +188,8 @@ def execute():
     require(os.geteuid()==0 and os.environ.get('INVOCATION_ID'),'Root system service required')
     manifest,seal,rows=verify()
     from prospective_batch import Ledger
-    from sync_campaign_main import state,run_trial
+    from sync_campaign_main import run_trial
+    from campaign_recovery import recovery_state as state
     from sync_campaign_main_audit import analyse_main_attempt
     with (OUTPUT/'.execution.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -195,16 +198,17 @@ def execute():
         require(not s['invalid'] and not s['incomplete'] and audited==s['valid'],'Failed, incomplete or unaudited attempt requires review')
         stop=[False]
         for sig in (signal.SIGTERM,signal.SIGHUP):signal.signal(sig,lambda *_:stop.__setitem__(0,True))
-        ledger.append('session_started',pid=os.getpid(),sourceRevision=manifest['sourceRevision']);status='COMPLETE'
+        ledger.append('session_started',pid=os.getpid(),sourceRevision=git('rev-parse','HEAD'),frozenSourceRevision=manifest['sourceRevision']);status='COMPLETE'
         try:
             for row in rows:
                 if row['trialId'] in audited:continue
                 if stop[0] or (OUTPUT/'STOP_AFTER_TRIAL').exists():status='PAUSED_AT_BOUNDARY';break
                 verify()
-                require(run_trial(OUTPUT,row,'a01',ledger,dict(sourceRevision=manifest['sourceRevision']),seal),'Technical failure; no automatic retry')
-                path=OUTPUT/'main-attempts'/row['trialId']/'a01';audit=analyse_main_attempt(path,row)
+                attempt=s['replacements'].get(row['trialId'],'a01')
+                require(run_trial(OUTPUT,row,attempt,ledger,dict(sourceRevision=manifest['sourceRevision']),seal),'Technical failure; no automatic retry')
+                path=OUTPUT/'main-attempts'/row['trialId']/attempt;audit=analyse_main_attempt(path,row)
                 write(path/'independent-trial-audit.json',audit)
-                ledger.append('trial_audited',trialId=row['trialId'],attemptId='a01',auditSha256=sha(path/'independent-trial-audit.json'))
+                ledger.append('trial_audited',trialId=row['trialId'],attemptId=attempt,auditSha256=sha(path/'independent-trial-audit.json'))
                 print('PROGRESS',json.dumps(progress()),flush=True)
         except BaseException as exc:
             status='STOPPED_TECHNICAL';ledger.append('campaign_stopped',reason=type(exc).__name__+': '+str(exc));print('STOPPED',repr(exc),flush=True)
@@ -216,11 +220,14 @@ def execute():
 
 def launch(resume=False):
     bind();before=preflight();manifest,seal,rows=verify()
-    require(git('ls-remote','origin','refs/heads/codex/revised-workload-methodology-v2').split()[0]==manifest['sourceRevision'],'GitHub/Ubuntu differ')
+    require(git('ls-remote','origin','refs/heads/codex/revised-workload-methodology-v2').split()[0]==git('rev-parse','HEAD'),'GitHub/Ubuntu differ')
     require(not (OUTPUT/'STOP_AFTER_TRIAL').exists(),'Boundary stop flag still present')
-    from sync_campaign_main import environment_line,manager_properties,state
+    from sync_campaign_main import environment_line,manager_properties
+    from campaign_recovery import recovery_state as state,authorize
     from prospective_batch import Ledger
-    events=Ledger(OUTPUT/'execution-ledger').events;s=state(events,rows)
+    ledger=Ledger(OUTPUT/'execution-ledger')
+    if resume and (OUTPUT/'recovery-amendment-01.json').exists():authorize(OUTPUT,ledger,manifest)
+    events=ledger.events;s=state(events,rows)
     require(resume or not s['starts'],'Existing attempts require explicit --resume')
     require(not s['invalid'] and not s['incomplete'] and len(s['valid'])<TRIAL_COUNT,'Failed/incomplete/finished campaign requires review')
     if REVISED:
@@ -231,9 +238,12 @@ def launch(resume=False):
     audits={e['trialId']:e for e in events if e['kind']=='trial_audited'}
     require(set(audits)==s['valid'],'Unaudited completion requires review')
     for tid,event in audits.items():
-        require(sha(OUTPUT/'main-attempts'/tid/'a01'/'independent-trial-audit.json')==event['auditSha256'],'Checkpoint audit changed')
+        require(sha(OUTPUT/'main-attempts'/tid/event['attemptId']/'independent-trial-audit.json')==event['auditSha256'],'Checkpoint audit changed')
+    active=subprocess.check_output(['systemctl','list-units','--state=active,activating,deactivating','--no-legend','--plain',UNIT+'*'],text=True)
+    require(not active.strip(),'Another campaign session is active')
     require(not ENV.exists(),'Stale credential file: preserve and review')
     index=len(list(OUTPUT.glob('launch-*.json')))+1;write(OUTPUT/f'launch-{index:02}.json',before)
+    launch_unit=UNIT if index==1 else UNIT+f'-resume-{index:02}'
     fd=os.open(ENV,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
     with os.fdopen(fd,'w') as f:
         for key in ('DITTO_URL','DITTO_USERNAME','DITTO_PASSWORD','DITTO_SUBJECT','EECE499_ML_PYTHON','EECE499_CORRECTED_SELECTION','EECE499_MODEL_PATH'):
@@ -243,21 +253,24 @@ def launch(resume=False):
     subprocess.run(['systemd-run','--unit',UNIT+f'-proof-{index:02}','--wait','--property=Type=exec',
         '--property=WorkingDirectory='+str(ROOT),'--property=EnvironmentFile='+str(ENV),'/usr/bin/python3','-B','-c',code],check=True)
     p=load(proof);require(p['ppid']==1 and p['invocationId'] and '/system.slice/' in p['cgroup'],'System-manager persistence proof failed')
-    subprocess.run(['systemd-run','--unit',UNIT,'--property=Type=exec','--property=Restart=no','--property=KillMode=mixed',
+    subprocess.run(['systemd-run','--unit',launch_unit,'--property=Type=exec','--property=Restart=no','--property=KillMode=mixed',
         '--property=TimeoutStopSec=240s','--property=UMask=0022','--property=WorkingDirectory='+str(ROOT),
         '--property=EnvironmentFile='+str(ENV),'--property=StandardOutput=append:'+str(OUTPUT/'supervisor.log'),
         '--property=StandardError=append:'+str(OUTPUT/'supervisor.log'),
         '/usr/bin/systemd-inhibit','--what=sleep:idle','--mode=block','--why=EECE499 approved final campaign',
         '/usr/bin/python3','-u','-B',str(ROOT/'final_sync_campaign.py'),'--execute',*(['--revised-200'] if REVISED else [])],check=True)
-    p=manager_properties(UNIT);require(p['ActiveState']=='active' and int(p['MainPID'])>0,'Service startup failed')
-    print(json.dumps(dict(status='LAUNCHED',unit=UNIT,process=p,output=str(OUTPUT),estimatedHours=TRIAL_COUNT*197.1/3600,reserveHours=TRIAL_COUNT*197.1*1.2/3600),indent=2))
+    p=manager_properties(launch_unit);require(p['ActiveState']=='active' and int(p['MainPID'])>0,'Service startup failed')
+    print(json.dumps(dict(status='LAUNCHED',unit=launch_unit,process=p,output=str(OUTPUT),progress=progress()),indent=2))
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();g=p.add_mutually_exclusive_group(required=True)
-    for k in ('prepare','launch','execute','status','audit'):g.add_argument('--'+k,action='store_true')
+    for k in ('prepare','prepare-recovery','launch','execute','status','audit'):g.add_argument('--'+k,action='store_true')
     p.add_argument('--resume',action='store_true');p.add_argument('--revised-200',action='store_true');a=p.parse_args()
     if a.revised_200:use_revised_200()
     if a.prepare:prepare()
+    elif a.prepare_recovery:
+        from campaign_recovery import prepare as prepare_recovery
+        prepare_recovery(ROOT,OUTPUT,build())
     elif a.launch:launch(a.resume)
     elif a.execute:raise SystemExit(execute())
     elif a.audit:bind();final_audit()
