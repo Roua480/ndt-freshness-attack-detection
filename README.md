@@ -2,7 +2,7 @@
 
 EECE 499 research testbed studying synchronization interval, holding delay and update loss.
 
-**Start here:** [latest versus historical research](docs/RESEARCH-INDEX.md) · [release-readiness checklist](docs/RELEASE-READINESS.md). The audited 200-trial main campaign and the ongoing I10/I20 extension are the latest research. Earlier RF studies are preserved separately in the index.
+**Start here:** [combined 240-trial results](research-metadata/combined-synchronization-240-v1/COMBINED-RESULTS.md) · [latest versus historical research](docs/RESEARCH-INDEX.md) · [release-readiness checklist](docs/RELEASE-READINESS.md). The audited 200-trial main campaign and completed 40-trial I10/I20 extension are the latest research. Earlier RF studies are preserved separately in the index.
 
 ## Final experimental setup
 
@@ -19,9 +19,17 @@ Experimental execution revision: `f2843d7af09b79bbe007b2850c09706a0a6f3f40`. Pub
 | Final campaign | `final_sync_campaign.py`, `campaign_recovery.py` |
 | Final analysis | `research-metadata/final-synchronization-v2/analysis/` |
 
-## Completed campaign
+## Latest combined results: 200 original + 40 extension trials
 
-The 200-trial campaign below is complete and audited. A separate I10/I20 interval-extension campaign is still running as of this publication preparation. Its results are not included in the 200-trial summaries. Its tooling is preserved in `research-tooling/interval-extension-v1/`; those scripts retain their original VM paths and import the pinned execution checkout.
+Both campaigns are complete and audited. The descriptive combined set contains **240 accepted trials across 12 conditions**, from 244 attempts with four invalid originals preserved. The frozen model and experimental pipeline are unchanged. All trials retain their campaign identity and execution revision.
+
+Across 144 attack events, **135 were detected and 9 were missed** within the 60-second horizon. The I10 condition detected 10/12 attacks (83.3%); I20 detected 5/12 (41.7%). The original ten conditions retain their 120/120 eventual-detection result. Current-state classification and detected-event latency are reported separately.
+
+The extension was designed after the original results, so this is not an originally sealed 240-trial design. Comparisons across stages are descriptive and may be affected by shared-VM and campaign timing differences. See the [combined report](research-metadata/combined-synchronization-240-v1/COMBINED-RESULTS.md), [reproduction/provenance](research-metadata/combined-synchronization-240-v1/REPRODUCIBILITY.md) and [overview figure](research-metadata/combined-synchronization-240-v1/figures/combined-240-overview.png). Original results remain unchanged below.
+
+## Preserved original 200-trial campaign
+
+The 200-trial campaign below is complete and audited. Its summaries exclude the separate I10/I20 extension; use the combined report above for all 240 trials. Extension tooling is preserved in `research-tooling/interval-extension-v1/`; those scripts retain their original VM paths and import the pinned execution checkout.
 
 The preserved final audit reports 200 valid trials from 203 attempts. Three invalid originals remain preserved with authorized replacements. Ten conditions were evaluated with four independent repetitions in each of five categories. All 120 attack events were eventually detected within the evaluation horizon; current-state classification and detection latency remain separate outcomes. Findings apply to the evaluated single-VM workloads.
 
@@ -45,7 +53,7 @@ Before release: verify the live VM revision and audit artifact availability and 
 
 VM checkout policy: the active campaign execution checkout stays pinned to the experimental revision above. A separate `eece499-publication-main` checkout tracks GitHub `main`. This permits documentation synchronization without invalidating running source-integrity checks.
 
-The two checkouts have identical runtime source, but different commit IDs because main includes publication additions. Raw VM datasets and the final LR model are not all stored in GitHub. Continue the active extension on the frozen execution checkout; reconcile its checkout with main after completion and auditing. Do not restart completed trials to obtain a matching publication commit.
+The two checkouts have identical experimental runtime source, but different commit IDs because main includes publication additions. Raw VM datasets and the final LR model are not all stored in GitHub. Both campaigns have completed; preserve the frozen execution checkout for exact replay while the separate publication checkout tracks main. Do not restart completed trials to obtain a matching publication commit.
 
 ## License and citation
 

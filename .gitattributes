@@ -1,3 +1,4 @@
 # Preserve the exact bytes of archived evidence and VM tooling across platforms.
 research-metadata/final-synchronization-v2/** -text
+research-metadata/combined-synchronization-240-v1/** -text
 research-tooling/interval-extension-v1/** -text

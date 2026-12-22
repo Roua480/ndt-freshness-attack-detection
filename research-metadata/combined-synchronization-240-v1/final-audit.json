@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "planned_trials": 240,
+  "valid_final_attempts": 240,
+  "total_attempts": 244,
+  "historical_invalid_attempts": 4,
+  "original_trials": 200,
+  "extension_trials": 40,
+  "attack_events": 144,
+  "benign_trials": 96,
+  "conditions": 12,
+  "repetitions_per_cell": 4,
+  "source_revision": "f2843d7af09b79bbe007b2850c09706a0a6f3f40",
+  "model_sha256": "fe387eada9bab853811b1c63619f3a9ec0c6680d2f6f613598b93989d373ffa8",
+  "original_analysis_sha256": "732cbe639a528a9e6824fc71f075953c0d7a3ea1e9eb8d43e3b5cd815649fb12",
+  "original_manifest_sha256": "045e32ef793abb06d6eddcb359bc7bbdf105de890041ef73cc65bd6d2e22670b",
+  "original_final_audit_sha256": "125b8041651a379f2e9ecd5ca4ebaab9c2a06bf484c602fee1ac494b9e0e8275",
+  "extension_manifest_sha256": "ec59b1a0bc50eb59504d8f110617e1abbd93bfa6a65a6d230b0f401f4aa064bd",
+  "extension_final_audit_sha256": "82dbef89cee1ce8af4b15590aee50e33cee0eb6634062671cf5a180519f7361c",
+  "extension_ledger_head_sha256": "098bd7798fb57a1f0bfbed74eadd6686d38198d658471ca8943c5fbc49d1132c",
+  "extension_replacement_mapping": {
+    "synclr-interval-ext-v1-I10-low-r01": "a02"
+  },
+  "original_replacement_mapping": {
+    "synclr-final-v2-D5-slow-r01": "a02",
+    "synclr-final-v2-L10-low-r01": "a02",
+    "synclr-final-v2-L30-high-r03": "a02"
+  },
+  "original_evidence_hashes_verified": 5721,
+  "extension_evidence_hashes_verified": 1144,
+  "independent_extension_replays": 40,
+  "independent_extension_evaluator_replays": 40,
+  "original_prior_replays": 200,
+  "original_outputs_preserved": true,
+  "experimental_semantics_unchanged": true,
+  "analysis_script_sha256": "561f282e3661c51a40a2eb9b12d75208be592e66d03c89a4f736b9870d52b9b3",
+  "shared_analysis_sha256": "8f1e822151dafdb9c1adf165b4f2372b30b54558a00ed316e36223679a6d31ad",
+  "inference_scope": "Descriptive synthesis: extension planned after original results, not an originally sealed 240-trial design",
+  "elapsed_seconds": 15.381287712982157
+}

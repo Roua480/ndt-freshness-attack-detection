@@ -7,10 +7,11 @@
 | Corrected workload and raw collection | `revised_workload_contract.py`, `corrected_collection.py`, `CORRECTED-COLLECTION-v2.md` | Preparation of the corrected dataset; distinct from the earlier RF datasets |
 | Frozen LR/W1/C=0.1 detector | `corrected_detector_analysis.py`, `corrected_frozen_detector.py`, `corrected_live_contract.py` | Final selection/inference code is versioned; actual frozen model remains VM-local |
 | Completed main synchronization campaign | `final_sync_campaign.py`, `campaign_recovery.py` | 200 accepted trials; audited results in [final-synchronization-v2](../research-metadata/final-synchronization-v2/FINAL-SYNCHRONIZATION-REPORT.md) |
-| Latest interval extension, I10/I20 | [versioned extension tooling](../research-tooling/interval-extension-v1/) | Separate 40-trial campaign; running when checked on 2026-12-22; not yet a final audited result set |
+| Completed interval extension, I10/I20 | [versioned extension tooling](../research-tooling/interval-extension-v1/) | 40 accepted trials; final audit PASS; 41 attempts with one invalid original preserved |
+| Latest combined results | [combined-synchronization-240-v1](../research-metadata/combined-synchronization-240-v1/COMBINED-RESULTS.md) | 240 accepted trials, 12 conditions; 135/144 attack events detected and nine missed; original and extension identities retained |
 | Final reporting and figures | [analysis scripts](../research-metadata/final-synchronization-v2/analysis/), [figure index](../research-metadata/final-synchronization-v2/FIGURE-INDEX.md) | Summaries, figures, metric definitions and hashes for the completed 200-trial campaign |
 
-The extension adds synchronization conditions while retaining the frozen detector. Its eventual results must be identified separately and combined with the main campaign only under a documented, audited analysis protocol. The existing 200-trial reports do not include extension trials.
+The extension adds synchronization conditions while retaining the frozen detector. Its results are combined descriptively under the [documented analysis protocol](../research-metadata/combined-synchronization-240-v1/REPRODUCIBILITY.md). It was designed after the original results. The preserved 200-trial reports do not include extension trials; the latest combined report includes both stages explicitly.
 
 ## Shared runtime code
 
