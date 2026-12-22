@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "planned_trials": 200,
+  "valid_final_attempts": 200,
+  "total_attempts": 203,
+  "historical_invalid_attempts": 3,
+  "independent_replays": 200,
+  "evaluator_replays": 200,
+  "attack_events": 120,
+  "benign_trials": 80,
+  "category_counts": {
+    "high": 40,
+    "slow": 40,
+    "normal": 40,
+    "medium": 40,
+    "low": 40
+  },
+  "conditions": 10,
+  "repetitions_per_cell": 4,
+  "attack_duration_counts": {
+    "15": 60,
+    "6": 60
+  },
+  "replacement_mapping": {
+    "synclr-final-v2-D5-slow-r01": "a02",
+    "synclr-final-v2-L10-low-r01": "a02",
+    "synclr-final-v2-L30-high-r03": "a02"
+  },
+  "source_revision": "f2843d7af09b79bbe007b2850c09706a0a6f3f40",
+  "manifest_sha256": "045e32ef793abb06d6eddcb359bc7bbdf105de890041ef73cc65bd6d2e22670b",
+  "plan_ledger_sha256": "cc8459187d0f97abbcbbb94364e1cc6e97d1606d214191509bcc756fffd7276e",
+  "model_sha256": "fe387eada9bab853811b1c63619f3a9ec0c6680d2f6f613598b93989d373ffa8",
+  "reference_final_audit_sha256": "125b8041651a379f2e9ecd5ca4ebaab9c2a06bf484c602fee1ac494b9e0e8275",
+  "evidence_hashes_verified": 5721,
+  "evidence_unchanged": true,
+  "experimental_semantics_unchanged": true,
+  "independent_unit": "trial",
+  "elapsed_seconds": 64.83337948902044,
+  "failed_attempts": [
+    {
+      "trial_id": "synclr-final-v2-D5-slow-r01",
+      "attempt_id": "a01",
+      "reason": "ValueError: Integration process returned failure"
+    },
+    {
+      "trial_id": "synclr-final-v2-L10-low-r01",
+      "attempt_id": "a01",
+      "reason": "ValueError: Integration process returned failure"
+    },
+    {
+      "trial_id": "synclr-final-v2-L30-high-r03",
+      "attempt_id": "a01",
+      "reason": "ValueError: Integration stopped before timing/source initialization"
+    }
+  ],
+  "pipeline_hashes": {
+    "sync_campaign_main.py": "6e0d59a58aa3a9308f5394fb12beb0cce6a2cbbf6f9a7ff0fb45ba3acf46d904",
+    "sync_campaign_main_audit.py": "1e428047f13177d1521966887544c1b3891111a1d24930266e05b3dbdb35df3d",
+    "sync_campaign_pilot.py": "19f222cf69635aaa819112ea5f0aba3c6a3b349edfeccb0ff054b3dbc6e5cc62",
+    "sync_campaign_contract.py": "594d0316e565ebce35f46c1f6bedd4ffd48d93a4e2f23144222471db0a1d1611",
+    "sync_campaign_analysis.py": "9f8485c7d4cfef8ac402426e43f840a118c09227fe994e6cb7b15efb18511b10",
+    "live_rf_w6.py": "b0baa79e9de2d16138f1b7206171ed769c72f49ce6a320735d00489c0e0cb39f",
+    "corrected_live_contract.py": "76db646cf39a31bd2ee6f8e0ebb9315c2b166cf554d2206a8bf229bd5266dd0f",
+    "integration.py": "1b0b33dd2a0d987d7f5a35e48425c00352cdadb32301f104e8d779667995e4cc",
+    "pipeline.py": "3084cf8a6f002c7c60b1ce2fa6f42ab105f85060d22114d8e123cd1d7781410e",
+    "detector_client.py": "ca2e3e16d02e6a5fbd3e1e17fe8fa2d2bbc3fbe4b05ee4c234cdd3a9531dcc15",
+    "detector_worker.py": "1b6b23af85b20ec619b2da798fd13dd6b104b9109e81ed42b4037fa94daa14e9",
+    "http_telemetry.py": "7145a899b0d6ef19dfdd6828fbf8e58233a279858a97fd0995d4ae26366b7791",
+    "topology.py": "5ca43210405c4a1eff5c35b445554abf4990e17d4002ace14f51baf060111269",
+    "workloads.py": "2831221d68f83ab575919ee0d53ebfba17aa3faf2cb351cc9e3b1cc9bf2b81c2",
+    "evaluate_experiment.py": "082d5c3b6934dd51c5ba6e91cb3c9273f8576df49c75afa76465ab0b01e955c3",
+    "evaluate_live_w6.py": "5cc1b61cec5145b0af01311a0beb6084b604c6593f4b15d95a63b92d1741723f",
+    "prospective_collect.py": "75e8e8a710a1020fad840659a78bd52833d1931dee259fc10d398eeb39c2e1eb",
+    "prospective_batch.py": "e43a215bfb40843d6e6ba541235cf6da25f234a5f41e808de37fd189ea9f02c5",
+    "collection_contract.py": "95462f6884e0ed7b81e3c8fb57a77f4dfd1804a8741432b7fbee47ddb661db27",
+    "reconstruct_prospective_windows.py": "82374fb422a471fa25f85cbf4c5fcc5df039f189c964e0cd385632a68fed3875"
+  }
+}

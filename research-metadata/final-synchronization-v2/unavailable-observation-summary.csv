@@ -1,0 +1,11 @@
+condition,read_attempts,completed_decisions,uninitialized,outside_measurement
+B0,3532,3532,,
+I2,3539,3539,,
+I3,3553,3533,18,2
+I4,3547,3513,33,1
+D1,3552,3532,19,1
+D2,3550,3512,36,2
+D5,3553,3453,99,1
+L10,3537,3532,3,2
+L20,3546,3541,2,3
+L30,3536,3528,6,2

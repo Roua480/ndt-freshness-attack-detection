@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "originalEvidenceUnchanged": true,
+  "validEvidenceFilesRehashed": 5721,
+  "preservedFailedEvidenceFilesRehashed": 55,
+  "manifestSha256": "045e32ef793abb06d6eddcb359bc7bbdf105de890041ef73cc65bd6d2e22670b",
+  "designSealSha256": "393ad183f884a27455d046c4208830ef565ebf472d3f24d37ff9327c2d933ab0",
+  "modelSha256": "fe387eada9bab853811b1c63619f3a9ec0c6680d2f6f613598b93989d373ffa8",
+  "githubUbuntuMatch": true,
+  "executionRevision": "f2843d7af09b79bbe007b2850c09706a0a6f3f40",
+  "executionWorkingTreeClean": true,
+  "verifiedUnixNs": 1797903584347371529,
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "versions": {
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  }
+}

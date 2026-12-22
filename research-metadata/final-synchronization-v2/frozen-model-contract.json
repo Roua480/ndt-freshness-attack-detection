@@ -1,0 +1,57 @@
+{
+  "contract": {
+    "modelSha256": "fe387eada9bab853811b1c63619f3a9ec0c6680d2f6f613598b93989d373ffa8",
+    "selectionSha256": "dc132d7e59d3dedac76c441f71c1f8e54a68b17cb42c13c66c438d7a47417c97",
+    "schemaId": "http-corrected-lr-w1-v1",
+    "nominalWindowSeconds": 1,
+    "sourceObservationCount": 1,
+    "featureNames": [
+      "active_http_connections",
+      "incomplete_http_requests",
+      "max_incomplete_age_seconds",
+      "accepted_connections_per_window",
+      "completed_requests_per_window"
+    ],
+    "featureUnits": [
+      "connections",
+      "requests",
+      "seconds",
+      "count/actual window",
+      "count/actual window"
+    ],
+    "threshold": 0.5,
+    "thresholdTieClass": 0,
+    "aggregation": "1 consecutive nominal-one-second source observations; actual durations retained"
+  },
+  "classifier": "LogisticRegression",
+  "parameters": {
+    "C": 0.1,
+    "class_weight": "balanced",
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": 0.0,
+    "max_iter": 10000,
+    "n_jobs": null,
+    "penalty": "deprecated",
+    "random_state": 499,
+    "solver": "lbfgs",
+    "tol": 1e-08,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "scaler": "StandardScaler",
+  "scalerParameters": {
+    "copy": true,
+    "with_mean": true,
+    "with_std": true
+  },
+  "actualModelFeatureOrder": [
+    "active_http_connections",
+    "incomplete_http_requests",
+    "max_incomplete_age_seconds",
+    "accepted_connections_per_window",
+    "completed_requests_per_window"
+  ],
+  "noModelFittingPerformed": true
+}

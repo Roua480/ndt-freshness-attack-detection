@@ -1,0 +1,11 @@
+condition,trials,before_decisions,before_false_alerts,active_decisions,active_false_alerts,after_decisions,after_false_alerts
+B0,4,184,0,60,50,464,9
+I2,4,184,0,62,54,461,12
+I3,4,185,0,60,44,462,13
+I4,4,183,0,61,48,458,12
+D1,4,181,0,63,50,462,10
+D2,4,177,0,60,43,466,15
+D5,4,166,0,61,34,463,27
+L10,4,183,0,60,50,464,8
+L20,4,181,0,61,49,464,11
+L30,4,179,0,61,52,463,10

@@ -1,0 +1,68 @@
+[
+  {
+    "filename": "01-service-freshness",
+    "caption": "Service_A decision-completion information age. Points show median and IQR of trial means (20 trials/condition); dashed line is median trial p95. Age uses actual observation endpoints, not configured delay.",
+    "essential": true,
+    "metrics": "Measured service age; trial unit"
+  },
+  {
+    "filename": "02-availability-delivery",
+    "caption": "Decision availability is completed decisions per actual in-window service read attempt, averaged across 20 trials. Accepted/selected is pooled service update accounting. Missing updates usually leave a readable stale snapshot; neither ratio is the fraction of measurement time covered.",
+    "essential": false,
+    "metrics": "Decision availability and measured acceptance"
+  },
+  {
+    "filename": "03-attack-event-detection",
+    "caption": "Active and within-horizon detection use all 12 independently executed attacks per condition. Error bars are descriptive Wilson 95% intervals for active detection, not decision-level uncertainty. All 120 attacks were detected within 60 s; late alerts remain distinct.",
+    "essential": true,
+    "metrics": "Event recall and active/late outcomes"
+  },
+  {
+    "filename": "04-live-detection-latency",
+    "caption": "Live latency from independent onset to first attributable positive decision completion; median/IQR and individual attacks, 12 detected events per condition. Short/long markers distinguish 6/15 s attacks. Misses would be null and excluded from conditional latency, but all 120 were detected here.",
+    "essential": true,
+    "metrics": "Actual NDT attack-to-alert latency"
+  },
+  {
+    "filename": "05-current-state-classification",
+    "caption": "Descriptive pooled decision-level precision, recall and F1, comparing predictions to actual attack status at decision completion. Counts pool 20 trials per condition, including unchanged-snapshot decisions; they are not independent repetitions. Unavailable decisions are omitted from confusion counts but retained in availability/event analysis.",
+    "essential": true,
+    "metrics": "Current-state classification effectiveness"
+  },
+  {
+    "filename": "06-attack-duration",
+    "caption": "Attack duration sensitivity. Left: active detections/all events (all were eventually detected). Right: median live latency among detected events. Six attacks per duration/condition; descriptive subgroup comparison.",
+    "essential": false,
+    "metrics": "Balanced subgroup event/latency comparison"
+  },
+  {
+    "filename": "07-attack-load",
+    "caption": "Configured attack load sensitivity. Left: active detections/all events (all were eventually detected). Right: median live latency among detected events. Four attacks per load/condition; load denotes configured connections, not measured service-impact severity.",
+    "essential": false,
+    "metrics": "Balanced subgroup event/latency comparison"
+  },
+  {
+    "filename": "08-benign-false-alerts",
+    "caption": "Median trial FPR, four normal and four legitimate-slow trials per condition. Active-session FPR uses independent slow-session timestamps at decision completion. A lower active-session FPR under delay can reflect displaced alerts after closure rather than better specificity; all 40 slow trials produced false alerts.",
+    "essential": true,
+    "metrics": "Benign specificity and temporal displacement"
+  },
+  {
+    "filename": "09-freshness-detection-association",
+    "caption": "Trial-level measured service age versus live latency and event outcome (120 attacks). Spearman rho=0.731. This is an exploratory association across controlled conditions, loads and durations, not an independent causal estimate.",
+    "essential": false,
+    "metrics": "Direct measured-freshness/outcome relationship"
+  },
+  {
+    "filename": "10-cumulative-detection",
+    "caption": "Early-time cumulative detection probability, denominator all 12 events per condition. The view covers 0\u201312 s of the predefined 60 s horizon; all observed detections occurred by 9.14 s. Missed events would remain in the denominator and lower the plateau.",
+    "essential": false,
+    "metrics": "Probability of alert by elapsed time"
+  },
+  {
+    "filename": "11-source-window-vs-current-state",
+    "caption": "Source-window classification labels the snapshot observation window and excludes attack closure-straddling windows. Current-state classification labels actual attack status at decision completion and retains stale post-closure alerts as false positives. These answer different questions and must not be conflated.",
+    "essential": false,
+    "metrics": "Temporal classification semantics"
+  }
+]

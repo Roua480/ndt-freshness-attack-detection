@@ -1,0 +1,88 @@
+[
+  {
+    "trial_id": "synclr-final-v2-D5-slow-r01",
+    "attempt_id": "a01",
+    "reason": "ValueError: Integration process returned failure",
+    "technical_errors": [
+      "GET things/eece499%3Asynclr-final-v2-D5-slow-r01-a01-gw/features/telemetry: connection failed (TimeoutError)",
+      "GET things/eece499%3Asynclr-final-v2-D5-slow-r01-a01-iot1/features/telemetry: connection failed (TimeoutError)"
+    ],
+    "preserved_file_sha256": {
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/workload-output.jsonl": "ed6c12df5451a69b636394641e1a8271b7e8f9a9b54385b156338c49730f327c",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/actual-phase.json": "03279243960920ed098045eda6dec8114574ebe4b09781c02fec6050d26968d8",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/resource-before.json": "2dd13489c86124b50e4c1b06944f7fb526c2ee10be9069711563f709c07c1ff2",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/resources.jsonl": "22ee69b1fc89e3d9859b06203d487fe400206511490669f25a6fa875824c93c3",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/trial-result.json": "0b8bbe01b8982ea9e5ff2333b52a741eeccc37c9d12322d1a6c5c7623b6e6c5d",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/console.log": "e626de0ec46149dc6250d87a09ecb291ff246761de78f13950cb580bdda616e5",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/attempt.json": "9ade7b425ea4eab771bb933dc8f6a496ae08bd1f29a6282602bd1f9674c0d2d7",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/command.json": "c28b1e604f6fd669bbef17ab91fb9896bfaa7c2f3ba86d8fb845f5fb46cb11cc",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/planned-timing.json": "0fda5c10f091d53aa59f9e09dc1e86d6d747b5b6683124d413739a77e6a5afac",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/run/timing-origin.json": "0b6f2f71b0020cfd8170d4733a9f4367c005fa51d0afb26f578f19f582a8853b",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/run/iot1-benign.jsonl": "aef6822ce0337a51548a5b2c096de0c48ed305e93a9ace4d3d5e93a5cf36b114",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/run/collector.jsonl": "978a3dcda02a819f1da9717bac6c2c1ad4bbdf9199ac9d0795b55e51393ec634",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/run/service-aggregates.jsonl": "4dbed95d9f30ea632c84961f3b57b6c0ae6b6d336df334c6e6b0f701dbad7566",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/run/iot2-benign.jsonl": "a1db63ca6d0d252c194d88d515b54d640a2dff1486de970c3e30395f4a617d5e",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/run/twin-reads.jsonl": "615b194c8869882e25f6b8ec557aa91fa8868a35818360fe21d5b91ae3629d80",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/run/iot3-benign.jsonl": "f73a2968b0fdae8ee2d4e12749f8b1566efe63449434a1123d1766b91c56873a",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/run/runtime-manifest.json": "d705f06985433397edca7100be0a18b4d49f4030b01e27cb17dc29f7ad590c6f",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/run/http-status.json": "daf42a2371a68e0c3015f005a3097cc25a2eed129ff4c30ce2b2732d0c68d036",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/run/benign-server.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/run/probe-ground-truth.json": "4043a41665abe78a06385cb27e6901152ff48b2c9f704cef05561e0491a9c028",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/run/iot4-benign.jsonl": "a6fc537c4352393dc814ebcb59a733d7ea35474699010250a8412b01167f3b7d",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/run/delivery.jsonl": "db654b65f455613a098a1da572b23cd05829d87a8cba9a7c002f312dad945ee0",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/run/integration-results.json": "6c72afff300d7223d8c7ea4176d0e75053f9cc3e4d1ecfe486a32827e53595b1",
+      "main-attempts/synclr-final-v2-D5-slow-r01/a01/run/integration-manifest.json": "c658209f3955fd2a07e72e4a3b2d500e8f98c3fb853962e8bc39a9d571492ee1"
+    }
+  },
+  {
+    "trial_id": "synclr-final-v2-L10-low-r01",
+    "attempt_id": "a01",
+    "reason": "ValueError: Integration process returned failure",
+    "technical_errors": [
+      "PUT things/eece499%3Asynclr-final-v2-L10-low-r01-a01-iot1/features/telemetry: connection failed (TimeoutError)"
+    ],
+    "preserved_file_sha256": {
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/workload-output.jsonl": "457d15be9d24bfe251701c603508a317388beb6492b165a75247a1ef22cbc74c",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/actual-phase.json": "52000abefb82a1ab079debba94b26e2d4f912cd8422efd4e0a48eb36aff9a891",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/resource-before.json": "9ab5bd40d795b7c380c0a3ddce2645820a7f3c8ea688d99cd814d6496df56c35",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/resources.jsonl": "b4f83dc3270a7552571ef93dcc0e559102e3ad30bf56ec7e4aff813667914975",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/trial-result.json": "040b63ae57163fb6253be7eba28b6288c5067c981a1f6ba56165fe9898004ff8",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/console.log": "7c5eed3666321acd251f0e08776c6071ececcde1269a6310ba470e4c3d478aad",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/attempt.json": "bd93247bf5c41c99e0c5acf76b66bd896d521cd21f6caccf8006d7684f32176d",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/command.json": "7ff1a2f47ac583153c81db699e6e80f543af2cb067efa6bcdcf82965c490102f",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/planned-timing.json": "8e7079badb082a8d121f06f0dcb998b7d665e96b45db944a10ea918e8824133f",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/run/timing-origin.json": "c568d1c7bdb240c513820cf1d26ca455bcabc2dd68c393503ffed914a710b1cf",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/run/iot1-benign.jsonl": "d3c45db0b61c0b54d825685c31d8ab2a2ad623849c4ef98a72a0a646a220690d",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/run/collector.jsonl": "dd574d8a7d61246675f15869d131e54963d97750c7118d904a2e2fbe98a192a0",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/run/service-aggregates.jsonl": "09d73d8d21fb1728d7409d62bba2488277d37794c0874972c2459df04ef3b705",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/run/iot2-benign.jsonl": "48876c282d5342ec2b0db335ce643dcc80e5719fec8c0b04f3d0be6c6e63581e",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/run/twin-reads.jsonl": "2cdb32a6f267ddabd436eb17104bc6646a9e8faa456d859a59ce7c927f0e4a9e",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/run/iot3-benign.jsonl": "d6a40518ff8df08da7094778fb88043d97c4cf7b1912f115202d3568f43d25c2",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/run/runtime-manifest.json": "8ace617885adf4683b99a35e899140e6724f478a7231fbd90c882fd0001dac26",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/run/http-status.json": "7a570245f8b9b680986483bf83e3185913d7d8b1b6505c01ed5487b6501442cd",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/run/benign-server.log": "2692d82bcbe7b4d1646850610198477baf37aad7c28939dfb44e96fab11c1b33",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/run/probe-ground-truth.json": "71bd2db70261a0fc16ceca8096baf5ca3492afbaff59eb07e25a23a57560b048",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/run/iot4-benign.jsonl": "8cb16f33d61f0c07828da1e5abd9e092dee13e68c5f0f530b0af0ebcc563e7b7",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/run/delivery.jsonl": "34051dec18fcca418637e928fe4a2d837e2949f765b44f0ee4ff207f6f79a1fc",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/run/integration-results.json": "2223f623e30a3702712de0cc91b0e2b27e86d511f06508a6a60872469440cc30",
+      "main-attempts/synclr-final-v2-L10-low-r01/a01/run/integration-manifest.json": "d03169c12dc1f1a96518c25f8e10735d77fc465b9f91b2d89dbec423e5ecd948"
+    }
+  },
+  {
+    "trial_id": "synclr-final-v2-L30-high-r03",
+    "attempt_id": "a01",
+    "reason": "ValueError: Integration stopped before timing/source initialization",
+    "technical_errors": [
+      "PUT things/eece499%3Asynclr-final-v2-L30-high-r03-a01-iot1: connection failed (TimeoutError)"
+    ],
+    "preserved_file_sha256": {
+      "main-attempts/synclr-final-v2-L30-high-r03/a01/resource-before.json": "54936bf0a9aa03c7d3365ab35dd43b78645febd064aa047102671cc0f214eb5d",
+      "main-attempts/synclr-final-v2-L30-high-r03/a01/resources.jsonl": "08443dbfe81b503c034e70e92ef4265be03f21b573a89a7dd2de243f3bdd400e",
+      "main-attempts/synclr-final-v2-L30-high-r03/a01/trial-result.json": "8ce8a893ee8410ad635620f6460f273d409336a1ab71a5df13bb6a0dc7465142",
+      "main-attempts/synclr-final-v2-L30-high-r03/a01/console.log": "8be764275a2291c8e6fbf9cc0ae4e1045a564ae0639d1dfe40f91ec56f99f229",
+      "main-attempts/synclr-final-v2-L30-high-r03/a01/attempt.json": "57b716cee2c4dc42de0148a8ed16eab3fe3746dbea049ba572cd0013db6e9a87",
+      "main-attempts/synclr-final-v2-L30-high-r03/a01/command.json": "f196dc71d4903cf0cb6eb2a9eab9e9a669afe0b7aa875ddee70c4ebe10dbda0a",
+      "main-attempts/synclr-final-v2-L30-high-r03/a01/run/runtime-manifest.json": "e0166bb08f3a2a1cf3be98a6ad195dd6a1b3dad94f44b3b0b1d35bed7daff5ad"
+    }
+  }
+]

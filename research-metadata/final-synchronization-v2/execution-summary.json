@@ -1,0 +1,9 @@
+{
+  "first_session_utc": "2026-12-21T10:40:16.036567+00:00",
+  "completion_utc": "2026-12-22T00:44:42.292173+00:00",
+  "elapsed_campaign_hours": 14.073959890555555,
+  "summed_attempt_wall_hours": 11.081661527829167,
+  "valid_attempt_wall_hours": 10.966631009694167,
+  "historical_failed_attempt_wall_seconds": 414.109865286,
+  "pauses_included_in_elapsed_not_trial_time": true
+}

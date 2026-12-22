@@ -1,0 +1,15 @@
+{
+  "conditions": 10,
+  "validTrials": 200,
+  "attackEvents": 120,
+  "figures": 11,
+  "latexTables": 10,
+  "normalTrialsWithFalseAlert": 0,
+  "slowTrialsWithFalseAlert": 40,
+  "actualPhaseQuarterBinDeviations": 77,
+  "maxActualSourceWindowSeconds": 2.19974386,
+  "actualObserverMeanIntervalRangeSeconds": [
+    0.9990614312369942,
+    1.0168300874682081
+  ]
+}

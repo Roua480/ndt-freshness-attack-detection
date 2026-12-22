@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: >-
+  Please cite this software using the metadata below. For published research,
+  also record the stable release tag and full commit SHA used, and distinguish
+  the publication revision from the experimental execution revision.
+type: software
+title: "Impact of Network Digital Twin Synchronization Freshness on IoT Attack Detection"
+authors:
+  - given-names: "Roua"
+    family-names: "Hajj Chehade"
+repository-code: "https://github.com/Roua480/ndt-freshness-attack-detection"
+license: MIT
+abstract: >-
+  EECE 499 research testbed evaluating the effect of Network Digital Twin
+  synchronization freshness on IoT attack detection. The final experimental
+  configuration uses frozen Logistic Regression with W1 and C=0.1.

@@ -1,0 +1,72 @@
+{
+  "attempts": [
+    {
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt\\dependencies\\native\\tectonic\\tectonic.exe",
+        "-X",
+        "compile",
+        "--outdir",
+        "C:\\Users\\Lenovo\\Documents\\ChatGPT\\499\\output\\final-synchronization-analysis-v2\\table-preview-build",
+        "--outfmt",
+        "pdf",
+        "--print",
+        "--untrusted",
+        "table-preview.tex"
+      ],
+      "compiler": "tectonic",
+      "exitCode": 0,
+      "log": "note: \"version 2\" Tectonic command-line interface activated\nnote: Running TeX ...\n(table-preview.tex\nLaTeX2e <2021-11-15> patch level 1\nL3 programming layer <2022-02-24> (article.cls\nDocument Class: article 2021/10/04 v1.4n Standard LaTeX document class\n(size10.cloFontconfig error: Cannot load default config file: No such file: (null)\n)) (geometry.sty (keyval.sty) (ifvtex.sty (iftex.sty)))\n(l3backend-xetex.def)\nNo file table-preview.aux.\n(ts1cmr.fd)\n*geometry* driver: auto-detecting\n*geometry* detected driver: xetex\n\nLaTeX Warning: No \\author given.\n\n(tables/attack-duration-summary.tex) (tables/attack-load-summary.tex)\n(tables/baseline-relative-summary.tex) (tables/benign-false-alert-summary.tex)\n(tables/campaign-integrity-summary.tex) (tables/condition-summary.tex)\n(tables/event-detection-summary.tex) (tables/experimental-conditions.tex)\n(tables/freshness-summary.tex) (tables/latency-summary.tex) [1] [2] [3]\n[4] [5] (table-preview.aux)\n\nLaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.\n\n )\nOutput written on table-preview.xdv (5 pages, 54016 bytes).\nTranscript written on table-preview.log.\nnote: Rerunning TeX because \"table-preview.aux\" changed ...\n(table-preview.tex\nLaTeX2e <2021-11-15> patch level 1\nL3 programming layer <2022-02-24> (article.cls\nDocument Class: article 2021/10/04 v1.4n Standard LaTeX document class\n(size10.clo)) (geometry.sty (keyval.sty) (ifvtex.sty (iftex.sty)))\n(l3backend-xetex.def) (table-preview.aux) (ts1cmr.fd)\n*geometry* driver: auto-detecting\n*geometry* detected driver: xetex\n\nLaTeX Warning: No \\author given.\n\n(tables/attack-duration-summary.tex) (tables/attack-load-summary.tex)\n(tables/baseline-relative-summary.tex) (tables/benign-false-alert-summary.tex)\n(tables/campaign-integrity-summary.tex) (tables/condition-summary.tex)\n(tables/event-detection-summary.tex) (tables/experimental-conditions.tex)\n(tables/freshness-summary.tex) (tables/latency-summary.tex) [1] [2] [3]\n[4] [5] (table-preview.aux) )\nOutput written on table-preview.xdv (5 pages, 54016 bytes).\nTranscript written on table-preview.log.\nnote: Running xdvipdfmx ...\n[1][2][3][4][5]26213 bytes written\nnote: Writing `C:\\Users\\Lenovo\\Documents\\ChatGPT\\499\\output\\final-synchronization-analysis-v2\\table-preview-build\\table-preview.pdf` (25.5986328125 KiB)\nnote: Skipped writing 1 intermediate files (use --keep-intermediates to keep them)\n",
+      "pdfExists": true,
+      "pdfPath": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\499\\output\\final-synchronization-analysis-v2\\table-preview-build\\table-preview.pdf"
+    }
+  ],
+  "command": [
+    "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt\\dependencies\\native\\tectonic\\tectonic.exe",
+    "-X",
+    "compile",
+    "--outdir",
+    "C:\\Users\\Lenovo\\Documents\\ChatGPT\\499\\output\\final-synchronization-analysis-v2\\table-preview-build",
+    "--outfmt",
+    "pdf",
+    "--print",
+    "--untrusted",
+    "table-preview.tex"
+  ],
+  "compiler": "tectonic",
+  "exitCode": 0,
+  "log": "note: \"version 2\" Tectonic command-line interface activated\nnote: Running TeX ...\n(table-preview.tex\nLaTeX2e <2021-11-15> patch level 1\nL3 programming layer <2022-02-24> (article.cls\nDocument Class: article 2021/10/04 v1.4n Standard LaTeX document class\n(size10.cloFontconfig error: Cannot load default config file: No such file: (null)\n)) (geometry.sty (keyval.sty) (ifvtex.sty (iftex.sty)))\n(l3backend-xetex.def)\nNo file table-preview.aux.\n(ts1cmr.fd)\n*geometry* driver: auto-detecting\n*geometry* detected driver: xetex\n\nLaTeX Warning: No \\author given.\n\n(tables/attack-duration-summary.tex) (tables/attack-load-summary.tex)\n(tables/baseline-relative-summary.tex) (tables/benign-false-alert-summary.tex)\n(tables/campaign-integrity-summary.tex) (tables/condition-summary.tex)\n(tables/event-detection-summary.tex) (tables/experimental-conditions.tex)\n(tables/freshness-summary.tex) (tables/latency-summary.tex) [1] [2] [3]\n[4] [5] (table-preview.aux)\n\nLaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.\n\n )\nOutput written on table-preview.xdv (5 pages, 54016 bytes).\nTranscript written on table-preview.log.\nnote: Rerunning TeX because \"table-preview.aux\" changed ...\n(table-preview.tex\nLaTeX2e <2021-11-15> patch level 1\nL3 programming layer <2022-02-24> (article.cls\nDocument Class: article 2021/10/04 v1.4n Standard LaTeX document class\n(size10.clo)) (geometry.sty (keyval.sty) (ifvtex.sty (iftex.sty)))\n(l3backend-xetex.def) (table-preview.aux) (ts1cmr.fd)\n*geometry* driver: auto-detecting\n*geometry* detected driver: xetex\n\nLaTeX Warning: No \\author given.\n\n(tables/attack-duration-summary.tex) (tables/attack-load-summary.tex)\n(tables/baseline-relative-summary.tex) (tables/benign-false-alert-summary.tex)\n(tables/campaign-integrity-summary.tex) (tables/condition-summary.tex)\n(tables/event-detection-summary.tex) (tables/experimental-conditions.tex)\n(tables/freshness-summary.tex) (tables/latency-summary.tex) [1] [2] [3]\n[4] [5] (table-preview.aux) )\nOutput written on table-preview.xdv (5 pages, 54016 bytes).\nTranscript written on table-preview.log.\nnote: Running xdvipdfmx ...\n[1][2][3][4][5]26213 bytes written\nnote: Writing `C:\\Users\\Lenovo\\Documents\\ChatGPT\\499\\output\\final-synchronization-analysis-v2\\table-preview-build\\table-preview.pdf` (25.5986328125 KiB)\nnote: Skipped writing 1 intermediate files (use --keep-intermediates to keep them)\n",
+  "pdfExists": true,
+  "pdfPath": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\499\\output\\final-synchronization-analysis-v2\\table-preview-build\\table-preview.pdf",
+  "rootFile": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\499\\output\\final-synchronization-analysis-v2\\table-preview.tex",
+  "tectonic": {
+    "checked": [
+      {
+        "path": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt\\dependencies\\native\\tectonic\\tectonic.exe",
+        "source": "runtime"
+      }
+    ],
+    "path": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt\\dependencies\\native\\tectonic\\tectonic.exe",
+    "reason": "Tectonic executable is available.",
+    "source": "runtime",
+    "status": "available",
+    "version": "Tectonic 0.17.0+20260731"
+  },
+  "tectonicSuitability": {
+    "reasons": [],
+    "scannedFiles": [
+      "C:\\Users\\Lenovo\\Documents\\ChatGPT\\499\\output\\final-synchronization-analysis-v2\\table-preview.tex",
+      "C:\\Users\\Lenovo\\Documents\\ChatGPT\\499\\output\\final-synchronization-analysis-v2\\tables\\latency-summary.tex",
+      "C:\\Users\\Lenovo\\Documents\\ChatGPT\\499\\output\\final-synchronization-analysis-v2\\tables\\freshness-summary.tex",
+      "C:\\Users\\Lenovo\\Documents\\ChatGPT\\499\\output\\final-synchronization-analysis-v2\\tables\\experimental-conditions.tex",
+      "C:\\Users\\Lenovo\\Documents\\ChatGPT\\499\\output\\final-synchronization-analysis-v2\\tables\\event-detection-summary.tex",
+      "C:\\Users\\Lenovo\\Documents\\ChatGPT\\499\\output\\final-synchronization-analysis-v2\\tables\\condition-summary.tex",
+      "C:\\Users\\Lenovo\\Documents\\ChatGPT\\499\\output\\final-synchronization-analysis-v2\\tables\\campaign-integrity-summary.tex",
+      "C:\\Users\\Lenovo\\Documents\\ChatGPT\\499\\output\\final-synchronization-analysis-v2\\tables\\benign-false-alert-summary.tex",
+      "C:\\Users\\Lenovo\\Documents\\ChatGPT\\499\\output\\final-synchronization-analysis-v2\\tables\\baseline-relative-summary.tex",
+      "C:\\Users\\Lenovo\\Documents\\ChatGPT\\499\\output\\final-synchronization-analysis-v2\\tables\\attack-load-summary.tex",
+      "C:\\Users\\Lenovo\\Documents\\ChatGPT\\499\\output\\final-synchronization-analysis-v2\\tables\\attack-duration-summary.tex"
+    ],
+    "suitable": true
+  },
+  "texliveDetection": null
+}

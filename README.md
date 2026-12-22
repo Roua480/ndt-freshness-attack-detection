@@ -1,202 +1,48 @@
-# Impact of Network Digital Twin Synchronization Freshness on IoT Attack Detection
+# NDT synchronization freshness and IoT attack detection
 
-EECE 499 Undergraduate Research Project
+EECE 499 research testbed studying synchronization interval, holding delay and update loss.
 
-## Research Objective
+## Final experimental setup
 
-This research investigates how Network Digital Twin (NDT)
-synchronization freshness affects the accuracy and timeliness
-of attack detection in an emulated IoT network.
+The final campaign uses **Logistic Regression, W1, C=0.1**, with its frozen training-fitted scaler, feature order and decision policy. The RF artifact in `models/frozen_detector/` belongs to earlier work.
 
-## Research Artifacts
+Experimental execution revision: `f2843d7af09b79bbe007b2850c09706a0a6f3f40`. Publication documentation may have a later revision; experimental provenance remains tied to the recorded execution revision.
 
-### Current Implementation
-
-The following components form the selected implementation
-for the main synchronization-freshness experiments.
-
-| Component | File or directory |
+| Component | Implementation |
 | --- | --- |
-| Network topology | `topology.py` |
-| System integration | `integration.py` |
-| Synchronization controller | `pipeline.py` |
-| HTTP server | `instrumented_http_server.py` |
-| V3 telemetry | `http_telemetry.py` |
-| Experimental trial runner | `dataset_trial.py` |
-| Detector inference | `detector_worker.py` |
-| Detector communication | `detector_client.py` |
-| Selected training script | `train_v2_5features.py` |
-| Frozen detector | `models/frozen_detector/` |
-| Selected training dataset | `runs/dataset-finalv2-*/` |
-| Baseline validation | `runs/dataset-ndt-rf-baseline01/` |
+| Telemetry and synchronization | `http_telemetry.py`, `pipeline.py`, `integration.py` |
+| Inference | `detector_worker.py`, `detector_client.py`, `corrected_live_contract.py` |
+| Corrected collection | `corrected_collection.py` |
+| Selection and frozen verification | `corrected_detector_analysis.py`, `corrected_frozen_detector.py` |
+| Final campaign | `final_sync_campaign.py`, `campaign_recovery.py` |
+| Final analysis | `research-metadata/final-synchronization-v2/analysis/` |
 
-The frozen five-feature Random Forest remains unchanged
-throughout the main synchronization experiments.
+## Completed campaign
 
-### Preliminary Experiments
+The 200-trial campaign below is complete and audited. A separate I10/I20 interval-extension campaign is still running as of this publication preparation. Its results are not included in the 200-trial summaries. Its tooling is preserved in `research-tooling/interval-extension-v1/`; those scripts retain their original VM paths and import the pinned execution checkout.
 
-The following artifacts document the investigation and
-development process leading to the selected implementation.
+The preserved final audit reports 200 valid trials from 203 attempts. Three invalid originals remain preserved with authorized replacements. Ten conditions were evaluated with four independent repetitions in each of five categories. All 120 attack events were eventually detected within the evaluation horizon; current-state classification and detection latency remain separate outcomes. Findings apply to the evaluated single-VM workloads.
 
-| Artifact | Purpose |
-| --- | --- |
-| V1 dataset and detector | Initial five-feature evaluation |
-| V2 six-feature detector | Evaluate additional HTTP header telemetry |
-| V3 pilot datasets | Investigate connection-level features |
-| V3 diverse benign pilot | Assess legitimate slow-client discrimination |
-| Preliminary models | Preserve earlier detector development results |
+Read the [final report](research-metadata/final-synchronization-v2/FINAL-SYNCHRONIZATION-REPORT.md), [audit](research-metadata/final-synchronization-v2/FINAL-AUDIT-SUMMARY.md) and [metric definitions](research-metadata/final-synchronization-v2/METRIC-DEFINITIONS.md). These are preserved outputs, not a fresh VM verification performed during publication cleanup.
 
-These artifacts are retained for transparency and comparison.
-They are not alternative detectors used during the main experiments.
+## Reproduction and availability
 
-Historical datasets are preserved, but reproducing their
-original collection requires the corresponding historical
-telemetry implementations.
+[Reproduction instructions](research-metadata/final-synchronization-v2/REPRODUCIBILITY.md) record Ubuntu input paths and exact analysis commands. The corrected raw dataset, campaign evidence and final model require the research VM; public availability has not been established. A clone alone cannot reproduce raw replay. Install Python dependencies from `requirements-ml.txt` in a separate environment; full execution additionally requires Ubuntu, Mininet, Eclipse Ditto and configured testbed services. Scripts contain research-specific paths that require review before execution. Preserve original evidence and use a fresh analysis output directory.
 
-## System Architecture
+Model SHA-256: `fe387eada9bab853811b1c63619f3a9ec0c6680d2f6f613598b93989d373ffa8`.
 
-The testbed consists of:
+Campaign manifest SHA-256: `045e32ef793abb06d6eddcb359bc7bbdf105de890041ef73cc65bd6d2e22670b`.
 
-- Four emulated IoT devices
-- One attacker node
-- Two switches and a Linux gateway
-- An instrumented HTTP server
-- A telemetry collector
-- A synchronization controller
-- A centralized Digital Twin using Eclipse Ditto
-- A Random Forest attack detector
+## Historical work
 
-Data flow:
+The [historical README](docs/HISTORICAL-README.md) preserves earlier RF descriptions and results. Its current-detector and pending-experiment statements are superseded by this page. Earlier models, datasets, window studies, pilots and discontinued campaigns remain in their existing locations and Git history. Do not pool them with the final 200-trial campaign.
 
-Mininet Network -> Telemetry Collector ->
-Synchronization Controller -> Eclipse Ditto ->
-Random Forest Detector
+## Publication preparation
 
-The synchronization controller supports configurable update
-intervals, delivery delays, and update loss.
+Before release: verify the live VM revision and audit artifact availability and tracked-file/history privacy. Cite the eventual stable release tag and full commit SHA together with the experimental execution revision. No release is claimed yet. Keep the original execution checkout unchanged and prepare publication changes separately.
 
-The detector performs inference using measurements retrieved
-from the Digital Twin rather than directly from the collector.
+VM checkout policy: the active campaign execution checkout stays pinned to the experimental revision above. A separate `eece499-publication-main` checkout tracks GitHub `main`. This permits documentation synchronization without invalidating running source-integrity checks.
 
-## Dataset
+## License and citation
 
-The datasets were generated experimentally within the
-isolated Mininet testbed.
-
-Three traffic scenarios are considered:
-
-- Normal HTTP traffic
-- Legitimate slow HTTP requests
-- Slowloris attack traffic
-
-| Dataset | Trials | Observations | Features |
-| --- | ---: | ---: | ---: |
-| Final V1 | 30 | 1760 | 5 |
-| Final V2 | 30 | 1760 | 6 |
-
-Training, validation, and testing are separated by trial.
-
-V3 pilot experiments investigate additional telemetry features
-and their limitations.
-
-## Detection Model
-
-The selected detector is a Random Forest classifier trained
-on the V2 dataset using five features:
-
-- Active HTTP connections
-- Incomplete HTTP requests
-- Maximum incomplete request age
-- Accepted connections per observation window
-- Completed requests per observation window
-
-The frozen model is available in:
-
-models/frozen_detector/model.joblib
-
-The model checksum is recorded in:
-
-models/frozen_detector/model.sha256
-
-## Offline Detector Evaluation
-
-Results on the held-out V2 test set:
-
-| Metric | Result |
-| --- | ---: |
-| Recall | 100% |
-| Precision | 57.58% |
-| F1-score | 73.08% |
-| False-positive rate | 4.20% |
-
-These results apply to the controlled testbed scenarios.
-
-## Preliminary End-to-End Validation
-
-The detector was successfully integrated with Eclipse Ditto.
-
-A preliminary baseline experiment produced:
-
-- First detection delay: 3.267 seconds
-- Mean observation age at decision time: 2.256 seconds
-- Maximum observation age at decision time: 2.660 seconds
-
-These results represent one preliminary trial, not the
-final experimental evaluation.
-
-## Repository Structure
-
-- topology.py: Mininet network implementation
-- integration.py: End-to-end system integration
-- pipeline.py: Synchronization and Ditto communication
-- http_telemetry.py: HTTP feature extraction
-- instrumented_http_server.py: HTTP server instrumentation
-- detector_worker.py: Random Forest inference
-- detector_client.py: Detector communication
-- dataset_trial.py: Experimental dataset generation
-- train_v2_5features.py: Selected model training
-- dataset_manifests/: Dataset collection metadata
-- models/: Trained models and evaluation results
-- runs/: Selected datasets and experimental records
-- tests/: Implementation tests
-
-The current implementation uses V3 telemetry.
-Historical V1 and V2 datasets are retained at their
-original paths for model-training reproducibility.
-
-## Environment
-
-- Ubuntu Linux
-- Python
-- Mininet
-- Open vSwitch
-- Eclipse Ditto
-- Scikit-learn
-
-ML dependency versions are recorded in requirements-ml.txt.
-
-All experiments are intended for the isolated testbed.
-Credentials and local virtual environments are excluded
-from the repository.
-
-## Limitations
-
-The detector may misclassify legitimate slow HTTP requests
-as malicious activity.
-
-The generated Slowloris traffic did not demonstrate measurable
-service degradation under the tested server configuration.
-
-The study focuses on attack detection rather than mitigation.
-
-## Current Status
-
-- Network implementation: completed
-- Digital Twin integration: completed
-- Dataset generation: completed
-- Detector training and freezing: completed
-- End-to-end validation: completed
-- Main synchronization experiments: pending
-- Final results analysis: pending
-
-Research in progress.
+Licensed under the [MIT License](LICENSE). Software author: Roua Hajj Chehade. Citation metadata is provided in [CITATION.cff](CITATION.cff); release-specific metadata will be added when a stable release is created.

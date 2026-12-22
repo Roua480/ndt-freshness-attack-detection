@@ -1,0 +1,11 @@
+condition,attack_trials,all_current_state_false_positives,postclosure_positive_decisions_from_attack_overlapping_snapshots
+B0,12,25,25
+I2,12,30,30
+I3,12,38,38
+I4,12,40,40
+D1,12,34,34
+D2,12,43,43
+D5,12,77,77
+L10,12,24,24
+L20,12,30,30
+L30,12,32,32
