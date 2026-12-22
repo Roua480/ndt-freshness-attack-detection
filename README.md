@@ -2,6 +2,8 @@
 
 EECE 499 research testbed studying synchronization interval, holding delay and update loss.
 
+**Start here:** [latest versus historical research](docs/RESEARCH-INDEX.md) · [release-readiness checklist](docs/RELEASE-READINESS.md). The audited 200-trial main campaign and the ongoing I10/I20 extension are the latest research. Earlier RF studies are preserved separately in the index.
+
 ## Final experimental setup
 
 The final campaign uses **Logistic Regression, W1, C=0.1**, with its frozen training-fitted scaler, feature order and decision policy. The RF artifact in `models/frozen_detector/` belongs to earlier work.
@@ -43,6 +45,12 @@ Before release: verify the live VM revision and audit artifact availability and 
 
 VM checkout policy: the active campaign execution checkout stays pinned to the experimental revision above. A separate `eece499-publication-main` checkout tracks GitHub `main`. This permits documentation synchronization without invalidating running source-integrity checks.
 
+The two checkouts have identical runtime source, but different commit IDs because main includes publication additions. Raw VM datasets and the final LR model are not all stored in GitHub. Continue the active extension on the frozen execution checkout; reconcile its checkout with main after completion and auditing. Do not restart completed trials to obtain a matching publication commit.
+
 ## License and citation
 
 Licensed under the [MIT License](LICENSE). Software author: Roua Hajj Chehade. Citation metadata is provided in [CITATION.cff](CITATION.cff); release-specific metadata will be added when a stable release is created.
+
+## AI assistance
+
+OpenAI ChatGPT/Codex assisted with code development, experiment tooling, analysis support and documentation preparation. AI assistance is disclosed here for transparency and is not independent validation of the scientific claims. Roua Hajj Chehade is the software author and is responsible for reviewing the implementation, interpreting the evidence and approving the research claims. AI tools are not listed as authors.
