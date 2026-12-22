@@ -2,7 +2,7 @@
 
 EECE 499 research project evaluating how Network Digital Twin (NDT) telemetry freshness affects attack detection. The completed evaluation contains **240 accepted trials across 12 synchronization conditions**, using a frozen **Logistic Regression detector, W1, C=0.1**.
 
-[240-trial results](research-metadata/combined-synchronization-240-v1/COMBINED-RESULTS.md) · [Current versus historical work](docs/RESEARCH-INDEX.md)
+
 
 ## Research setup
 
