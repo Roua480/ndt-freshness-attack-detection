@@ -87,4 +87,4 @@ Licensed under the [MIT License](LICENSE). Author: **Roua Hajj Chehade**. Use [C
 
 ## AI assistance
 
-OpenAI ChatGPT/Codex assisted with code development, experiment tooling, analysis support and documentation preparation. AI assistance is disclosed for transparency and is not independent validation of the scientific claims. Roua Hajj Chehade is responsible for reviewing the implementation, interpreting the evidence and approving the research claims. AI tools are not listed as authors.
+OpenAI ChatGPT/Codex assisted with code development, troubleshooting, experiment tooling, and documentation.
