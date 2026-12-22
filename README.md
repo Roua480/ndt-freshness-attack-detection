@@ -2,6 +2,8 @@
 
 EECE 499 research testbed studying synchronization interval, holding delay and update loss.
 
+The [updated paper and LaTeX source](paper/README.md) report the combined 240-trial results, including I10/I20 tables, figures and conclusions.
+
 **Start here:** [combined 240-trial results](research-metadata/combined-synchronization-240-v1/COMBINED-RESULTS.md) · [latest versus historical research](docs/RESEARCH-INDEX.md) · [release-readiness checklist](docs/RELEASE-READINESS.md). The audited 200-trial main campaign and completed 40-trial I10/I20 extension are the latest research. Earlier RF studies are preserved separately in the index.
 
 ## Final experimental setup

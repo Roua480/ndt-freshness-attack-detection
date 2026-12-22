@@ -1,0 +1,398 @@
+
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{url}
+\usepackage{xcolor}
+
+\begin{document}
+
+\title{\ Evaluating the Impact of Network Digital Twin Synchronization Freshness on IoT Attack Detection }
+
+\author{\IEEEauthorblockN{Roua Hajj Chehade}
+\IEEEauthorblockA{\textit{\ } \\
+\ }
+}
+
+\maketitle
+
+\begin{abstract}
+This study evaluates how the freshness of Network Digital Twin (NDT) telemetry affects a fixed detector of bounded Slowloris activity. A single-VM Mininet--Eclipse Ditto testbed varies update interval, added holding delay and application-level update loss while preserving a frozen Logistic Regression detector (one-observation window, $C=0.1$). The evaluation comprises 200 original trials and a subsequent 40-trial extension at 10-second and 20-second update intervals: 240 accepted trials across 12 conditions. Independent workload timestamps separate current-state classification from eventual event detection within 60 seconds. All 120 attacks in the original campaign were eventually detected. The extension detected 10 of 12 attacks at 10 seconds and five of 12 at 20 seconds, giving 135 detections and nine misses across 144 attacks. Mean service information age increased from 1.972 seconds at baseline to 6.361 and 11.261 seconds at the two extension intervals; current-state F1 declined from 0.6454 to 0.3912 and 0.2422. Longer intervals can therefore impair both timeliness and event coverage in this testbed. The extension was designed after the original results, so the combined analysis is descriptive; workload specificity and shared-VM effects limit generalization.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Internet of things, network digital twin, synchronization, information freshness, attack detection 
+\end{IEEEkeywords}
+
+\section{Introduction}\label{intro}
+
+An attack may begin in an Internet of Things (IoT) network before the digital twin used to monitor it receives any evidence of the change. During this interval, a detector reading the twin has access to an earlier view of the network. If an attack is short and intermediate observations are discarded, some evidence of the event may never reach the detector, depending on the information retained in subsequent updates. This possibility makes the freshness of the detector's inputs part of the security-monitoring problem.
+
+Digital twins support security monitoring by maintaining software representations of selected device and network information. Detection services can analyze these representations while moving computation away from individual IoT devices. Alanezi and Mishra \cite{alanezi2024} implement this approach in a fog-based architecture using Eclipse Ditto and separate classifiers for data anomalies and network intrusions. Such an architecture provides a path from network observations to security decisions, but the information available along that path depends on how the twin is updated.
+
+Updates may arrive infrequently, wait in queues, or be lost before reaching the twin. Consequently, a configured update interval does not fully describe the age of the information available to a detector. Loubany et al. \cite{loubany2025} review Age of Information (AoI) and introduce Age of Digital Twin (AoDT) to account for the stages between data generation and a corresponding twin-state update. Poursoltan et al. \cite{poursoltan2026} further examine how synchronization and input-data quality support reliable digital twin services. These studies motivate measuring the state actually available to a downstream service, in addition to specifying how often updates are sent.
+
+For attack detection, this distinction concerns both the evidence available for classification and the time at which that evidence becomes available. A detector may process an input quickly yet receive that input well after an attack begins. Dash and Acken \cite{dash2026} distinguish the stages contributing to intrusion-detection latency, showing why inference time alone is insufficient to characterize detection timeliness. Delayed evidence may postpone an alert, whereas discarded evidence may lead to a missed attack; the outcome depends on the features retained and the duration of the attack.
+
+Existing digital twin security studies address parts of this problem. Alanezi and Mishra \cite{alanezi2024} measure the interval from an observed twin-state change to the returned classification result. Rodrigues et al. \cite{rodrigues2025} use statistical monitoring of communication rates to detect anomalies under simulated DoS, man-in-the-middle, and intrusion scenarios. Sayghe \cite{sayghe2025} evaluates a process-aware detector, reporting attack-onset-to-alarm latency and discussing synchronization bottlenecks. However, the reviewed evaluations do not directly isolate how controlled variations in telemetry update intervals, delivery delays, and missing updates affect the performance of a fixed detector operating on HTTP service telemetry maintained by the digital twin, while recording the age of the information used for each decision. The gap addressed here is this relationship between telemetry freshness and availability, detection effectiveness, and alert timing.
+
+This study presents a controlled evaluation of that relationship in an emulated IoT network. The research question is: How do the freshness and availability of network digital twin (NDT) updates affect the effectiveness and timeliness of IoT network attack detection? The testbed adapts the device-to-twin-to-detector path of Alanezi and Mishra \cite{alanezi2024} using Mininet, a Python telemetry collector and delivery controller, Eclipse Ditto in Docker, and a fixed Python detector. This is a software adaptation of the monitoring path; the full fog-cloud deployment and physical prototype are outside its scope.
+
+The experiments vary synchronization intervals, additional delivery delays, and application-level telemetry loss while keeping the observation interval, workload definitions, trained detector, and nominal detector polling interval fixed. At each scheduled update opportunity, the controller selects the newest unseen observation for each stream. Intermediate observations that are not selected and deliberately dropped updates are not retransmitted. The study uses bounded Slowloris activity against an instrumented HTTP service, with normal and legitimate slow requests as benign scenarios. Complete collector records and independent probe timestamps are retained for evaluation.
+
+The contribution is an experimental characterization of detection recall, false alarms, and attack-to-alert delay alongside the age of the observation used for each decision. Repeated trials record actual attack onset independently of the twin and include missed attacks in the effectiveness results. Delivery accounting records selected, dropped and accepted updates; these indicators do not measure whole-system networking or compute overhead. 
+
+\section{Related Work}\label{literature}
+\subsection{Digital twins for security monitoring}
+Digital twins have been used for IoT security monitoring by maintaining selected device and network information that can be analyzed to identify abnormal behavior. Alanezi and Mishra \cite{alanezi2024} propose a fog-based architecture for detecting compromised IoT nodes. Their system uses Eclipse Ditto to maintain digital representations of IoT devices, including sensor readings and network activity summaries. Separate detection models analyze these inputs to identify data anomalies and network intrusions. The authors evaluate different machine learning models using malicious behavior datasets and report their detection accuracy and processing overhead. Their results demonstrate the feasibility of using digital twins for security monitoring while keeping computation away from resource-constrained IoT devices.
+
+Rodrigues et al. \cite{rodrigues2025} investigate a lightweight approach to detecting cyberattacks in digital twin communication. Their method monitors packet and data rates and identifies deviations from normal behavior using statistical thresholds based on the mean and standard deviation. They evaluate the approach in a Docker-based simulation involving denial-of-service (DoS), man-in-the-middle (MiTM), and intrusion scenarios. The results show that monitoring communication rates can provide useful indicators of malicious activity without requiring complex detection models.
+
+These studies demonstrate how digital twins can support security monitoring by using device and network information to identify abnormal behavior. They also show that different detection methods, ranging from machine learning models to simple statistical thresholds, can be integrated into digital twin environments. In both cases, detection depends on the information collected from the monitored system and made available for analysis.
+
+\subsection{Synchronization and information freshness}
+The usefulness of a digital twin depends on how accurately its stored state represents the monitored system. This requires synchronization between the physical system and its digital counterpart. However, updates may experience delays during collection, transmission, and processing, causing the twin to retain outdated information. Loubany et al. \cite{loubany2025} review synchronization metrics for IoT networks, particularly Age of Information (AoI), which measures the time elapsed since the generation of the latest received update. They also introduce Age of Digital Twin (AoDT), which accounts for the stages between data generation and the corresponding twin-state update. Their work provides a basis for evaluating information freshness beyond the configured update frequency.
+
+Poursoltan et al. \cite{poursoltan2026} examine how synchronization and input-data quality affect digital twin reliability. They propose a modular architecture combining an IoT Network Digital Twin (IoT-NDT) with a System Digital Twin (SDT). The IoT-NDT provides anomaly detection and sensor calibration services, while the SDT uses the resulting data for monitoring and control. Their architecture also supports different synchronization rates across models and event-driven communication. This allows updates to be managed according to the needs of the individual components, rather than applying the same frequency throughout the system.
+
+Recent studies also investigate synchronization under limited network resources. Wanigarathna et al. \cite{wanigarathna2026} propose an adaptive synchronization framework that combines predictive modeling with distribution-drift detection. Their approach reduces unnecessary updates during stable conditions and switches to direct synchronization when predictions become unreliable. Zhu et al. \cite{zhu2026} consider information freshness in network digital twins for wireless link blockage detection. They incorporate AoI into the training process to give more importance to recent data when updating detection models. Both studies show how information freshness can be considered when designing digital twin services, although their applications differ from IoT network attack detection.
+
+These studies show that synchronization affects how closely a digital twin reflects its monitored system and that information freshness can influence the services using its data. However, their evaluations mainly address synchronization performance, model reliability, or wireless link detection. The effect of update intervals, delivery delays, and missing updates on IoT network attack detection remains the focus of this study.
+
+
+\subsection{Detection timing and research gap}
+
+Attack detection performance depends on both the ability to identify malicious activity and the time required to produce an alert. Dash and Acken \cite{dash2026} examine how detection latency is defined and measured in intrusion detection systems. They show that existing studies often report inference time, computation time, or communication delay without measuring the full time between attack onset and detection. To address this, they propose a latency framework that separates the different stages of the detection process and defines Attack Detection Latency (ADL) as the time from attack onset to the detection decision. Their work shows why measuring classifier execution time alone is insufficient to evaluate detection timeliness.
+
+In digital twin-based security monitoring, detection time has also been considered. Alanezi and Mishra \cite{alanezi2024} evaluate the time between a twin-state change and the corresponding classification result. This measures the processing time after the updated state becomes available, but does not include the time required for observations to reach the twin. Sayghe \cite{sayghe2025} proposes a digital twin-driven intrusion detection framework for industrial SCADA systems and evaluates detection latency from attack onset to alert. The study also discusses synchronization bottlenecks encountered when maintaining frequent updates. However, it does not systematically vary telemetry freshness to evaluate its effect on detection performance.
+
+Together, these studies address attack detection, synchronization, and detection timing from different perspectives. The reviewed evaluations do not directly isolate how changes in update intervals, delivery delays, and missing telemetry affect a fixed detector that reads HTTP service telemetry from a digital twin. This study focuses on that relationship by varying telemetry delivery conditions in an emulated IoT network while keeping the detector configuration unchanged. Detection recall, false alarms, and attack-to-alert delay are evaluated alongside the age of the information available to the detector. The evaluation examines how synchronization freshness and update availability relate to detection effectiveness and alert timing under controlled telemetry delivery conditions.
+
+
+
+\section{System Model}\label{system-model}
+
+The implemented architecture builds on the digital twin-based IoT security monitoring framework introduced by Alanezi and Mishra \cite{alanezi2024}. Their work uses a layered architecture to collect IoT information, maintain digital twins using Eclipse Ditto, and support attack detection. We adapt this general structure to study how synchronization freshness affects detection performance. As illustrated in Fig.~\ref{fig:system-model}, our system consists of three logical layers: an emulated IoT network, a local fog layer, and a central layer. The emulated network generates the traffic and application behavior to be monitored. The fog layer collects measurements and controls their delivery to the central layer, where the NDT maintains the received state and a fixed detector analyzes it. An experiment manager supports trial configuration and evaluation. The entire testbed operates within a single VMware Ubuntu 24.04 LTS virtual machine; the fog and central layers are logical divisions rather than physically distributed deployments.
+
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{functional-lr.pdf}
+    \caption{Functional architecture of the NDT monitoring pipeline. Six telemetry streams are maintained in Ditto; only initialized HTTP service measurements are supplied to the fixed detector.}
+    \label{fig:system-model}
+\end{figure*}
+
+
+\subsection{Emulated IoT network}
+
+The IoT network is emulated using Mininet and consists of four IoT hosts, one probe host, two switches, a routing gateway, and an HTTP application server. The network is divided into two subnets. The IoT hosts and the probe host are connected to switch $s_1$ on the access subnet (10.10.1.0/24), while the application server is connected to switch $s_2$ on the service subnet (10.10.2.0/24). A Linux gateway routes traffic between the two subnets. Figure~\ref{fig:network-deployment} shows the network topology and component deployment. The gateway interfaces are \texttt{gw-eth0} (10.10.1.1/24) and \texttt{gw-eth1} (10.10.2.1/24). The IoT clients use addresses 10.10.1.11--10.10.1.14, and the probe host uses 10.10.1.200. The instrumented server listens at 10.10.2.10:8000. Access-side hosts route through 10.10.1.1, while the server routes through 10.10.2.1. Both legitimate and probe traffic follow the path through $s_1$, the gateway, and $s_2$.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{deployment-lr.pdf}
+    \caption{Network topology and deployment within the single VMware Ubuntu VM. Solid links carry emulated application traffic; dashed collection paths use namespace-local commands and the shared filesystem. REST publication and twin reads use host-side networking. The illustrated localhost endpoint is the documented, configurable default.}
+    \label{fig:network-deployment}
+\end{figure*}
+
+This topology represents a small IoT environment in which multiple devices communicate with a common application service. The separation between the access and service networks allows traffic to pass through a common gateway, where aggregate network statistics can be collected. The topology is kept simple since the study focuses on synchronization conditions rather than network scalability.
+
+The four IoT hosts generate normal HTTP traffic toward the application server. The probe host is used to generate either legitimate slow HTTP requests or controlled Slowloris activity. The emulated network is treated as a single monitored group, denoted as subset A.
+
+\subsection{Local fog layer}
+
+The local fog layer is responsible for collecting telemetry and regulating its delivery to the NDT. It consists of a telemetry collector and a delivery controller executing in the host-side Python integration process, outside the Mininet network namespaces. The fog layer is a logical software service, not an additional Mininet host.
+
+The collector obtains IoT interface counters by launching namespace-local commands through Mininet. Gateway telemetry is collected specifically from \texttt{gw-eth0}. The instrumented HTTP server writes its connection and request metrics to \texttt{http-status.json}, which the collector reads through the shared filesystem. The server does not communicate directly with Eclipse Ditto. The collected information is organized into six telemetry streams corresponding to the four IoT hosts, the gateway, and the HTTP service. The service stream is denoted as \texttt{service\_A}.
+
+Observations are generated at nominal one-second intervals. Each observation contains the collected feature values, observation timestamps, and a sequence identifier. The collection interval remains independent of the synchronization interval, allowing measurements to be generated even when fewer updates are delivered to the twin.
+
+The delivery controller determines when observations are transferred to the central layer. At each scheduled update opportunity, it selects the latest available observation that has not previously been selected for each stream. The selected observation may be delayed or dropped according to the configured synchronization condition. Intermediate observations that are not selected and updates that are deliberately dropped are not retransmitted.
+
+The synchronization conditions are implemented at the application level by the delivery controller before publication to Ditto, as detailed in Section~\ref{subsec:sync-conditions}. They do not directly impair the Mininet application links.
+
+\subsection{Central layer}
+
+The central layer contains the NDT, the attack detector, and the decision log.
+
+\subsubsection{Network digital twin}
+
+The NDT is maintained using Eclipse Ditto, deployed in Docker on the same Ubuntu VM. The delivery controller publishes JSON updates through the Ditto REST API via Nginx, using the documented and default endpoint \texttt{http://localhost:8080}. This endpoint is configurable and is reached through the underlying host environment rather than a dedicated Mininet link. There is no standalone ingestion service. The NDT represents selected network and application properties through the six telemetry streams generated by the collector. The twin stores only the information required for monitoring, without replicating individual packets or the complete internal state of the emulated devices.
+
+Publication checks the run and stream identifiers and requires an advancing sequence identifier before an ETag-guarded write; read-back checks confirm the stored update. These checks prevent cross-run or cross-stream replacement and older observations from overwriting newer state. The twin retains the latest accepted observation for each stream until a newer observation is accepted. Each stored observation preserves its original timestamps and sequence identifier.
+
+When updates are infrequent, delayed, or missing, the information maintained by the twin may no longer reflect the current behavior of the monitored network.
+
+\subsubsection{Attack detector}
+
+The attack detector uses a Logistic Regression classifier trained on labeled observations collected from the emulated network. Although the NDT maintains both network and application-layer telemetry, the detector uses only the HTTP service stream, \texttt{service\_A}.
+
+The classifier uses the following five input features:
+
+\begin{itemize}
+    \item Number of active HTTP connections.
+    \item Number of incomplete HTTP requests.
+    \item Maximum age of incomplete HTTP requests.
+    \item Number of accepted connections within the observation window.
+    \item Number of completed requests within the observation window.
+\end{itemize}
+
+A twin-observer thread in the host-side integration process periodically reads all six telemetry Things. Only initialized \texttt{service\_A} measurements are passed through JSON stdin/stdout pipes to a persistent host-side Logistic Regression worker, which returns a binary benign or Slowloris-related prediction and an attack score. The nominal polling interval is one second, although actual decision timing depends on processing and communication delays.
+
+The trained classifier, input features, and decision rule remain fixed across synchronization conditions. The detector may therefore process the same observation more than once if no newer state has been accepted by the twin. It does not have direct access to the collector's latest measurements or the attack ground truth.
+
+\subsubsection{Decision log}
+
+The observer records each executed decision together with its prediction, attack score, run, stream and sequence identifiers, source observation timing, and decision timestamps. The timestamps retained in the twin allow the age of the observation used for each decision to be determined. These records are used to evaluate detection performance and relate detection outcomes to the freshness of the available information.
+
+\subsection{Experiment manager}
+
+The experiment manager supports trial configuration and evaluation independently of the monitored data path. It configures the traffic scenario and synchronization conditions and maintains the records required for subsequent analysis.
+
+Complete collector logs are retained, including observations that are not delivered to the NDT. The actual start and end times of the attack activity are recorded independently of the twin. These records, together with synchronization and detection logs, provide the information required to evaluate detection accuracy, information freshness, and attack detection timing.
+
+\subsection{System assumptions and scope}
+
+The system operates within an isolated software-based environment using wired Mininet links. All components use a shared monotonic time reference, allowing timestamps to be compared within the same experimental run. The fog and central layers represent logical divisions of the architecture rather than physically separate computing infrastructures.
+
+The study considers normal HTTP traffic, legitimate slow HTTP requests, and bounded Slowloris activity. Slowloris maintains incomplete HTTP requests to occupy server connection-handling resources. Legitimate slow requests are included because their behavior may resemble that of malicious connections.
+
+The objective is to detect Slowloris activity without assuming that successful denial of service has occurred. The study is restricted to one monitored IoT group, one application service, and fixed synchronization policies. Adaptive synchronization, wireless communication, scalability analysis, and automatic attack mitigation are outside its scope.
+
+% \begin{figure}[t]
+%     \centering
+%     \includegraphics[width=0.45\textwidth]{images/filename}
+%     \caption{}
+%     \label{fig:system-model}
+% \end{figure}
+
+\section{Solution Approach}\label{solution}
+
+We use controlled experiments to examine how NDT synchronization affects HTTP attack detection. Labeled observations from the emulated network support detector preparation; synchronization evaluation then holds the detector fixed. The final experimental instrument is Logistic Regression (LR), not the Random Forest (RF) used in earlier exploratory work. Detection results use independently recorded workload activity and the timestamps of observations actually read from the twin.
+
+\subsection{Dataset generation and detector preparation}
+
+The corrected dataset comprises 60 independent raw-collection trials across normal traffic, legitimate slow requests and three configured attack loads, with 12 trials per category. Whole-trial assignments provide 30 training, 15 validation and 15 held-out test trials. At the selected one-observation window (W1), the eligible training and validation sets contain 3,552 and 1,776 rows. These preparation trials are distinct from the 240 synchronization-evaluation trials. Legitimate slow requests eventually complete valid headers; attack requests remain incomplete during their bounded activity. Connection-count support overlaps across benign and malicious workloads, but this does not eliminate residual workload shortcuts or prove malicious-intent discrimination.
+
+The five HTTP features in the System Model are retained in their fixed order. Endpoint gauges use the last constituent observation and counters use validated differences; actual observation durations are retained. W1 means one nominal-one-second source observation, not an exact one-second wall-clock bin. Eligible classifier evaluation excludes windows strictly straddling attack closure, whereas operational event evaluation retains them. This policy difference is explicit and unchanged across conditions.
+
+Training/validation comparison considered RF and LR at several windows. The predefined selection ranking prioritized operational event detection, legitimate-slow and normal false-positive rates, F1, detected-event delay, and shorter windows, with LR preferred on a remaining exact tie. It selected a training-fitted StandardScaler followed by balanced LR with $C=0.1$, W1 and a 0.5 attack-probability threshold; ties map to class zero. The held-out test was opened after freezing selection, without refitting or test-based reselection. Its 1,776 eligible rows yielded TP=91, TN=1,638, FP=44 and FN=3: precision 67.41\%, recall 96.81\%, F1 0.7948 and false-positive rate 2.616\%. All nine held-out attacks had an attributable offline detection. These offline results exclude live synchronization and inference delays. All 44 false positives occurred in legitimate-slow trials, indicating an important specificity limitation. The frozen scaler, model, feature order and decision policy were unchanged throughout both synchronization campaigns.
+
+\subsection{Synchronization conditions}\label{subsec:sync-conditions}
+
+We vary the update interval $T_u$, added holding delay $d$ and probability $p$ of dropping a selected update. Table~\ref{tab:sync-conditions} lists the 12 evaluated conditions. Each changes one parameter relative to the baseline. The original sealed campaign contained ten conditions; I10 and I20 were added in a separate extension after the original results were inspected. They are retained as a distinct stage in the combined descriptive analysis.
+
+\begin{table}[t]
+    \centering
+    \caption{Evaluated synchronization conditions; 20 trials per row.}
+    \label{tab:sync-conditions}
+    \small
+    \begin{tabular}{lrrrr}
+        \hline
+        ID & $T_u$ (s) & $d$ (s) & $p$ (\%) & Stage \\
+        \hline
+        B0 & 1 & 0 & 0 & Original \\
+        I2 & 2 & 0 & 0 & Original \\
+        I3 & 3 & 0 & 0 & Original \\
+        I4 & 4 & 0 & 0 & Original \\
+        I10 & 10 & 0 & 0 & Extension \\
+        I20 & 20 & 0 & 0 & Extension \\
+        D1 & 1 & 1 & 0 & Original \\
+        D2 & 1 & 2 & 0 & Original \\
+        D5 & 1 & 5 & 0 & Original \\
+        L10 & 1 & 0 & 10 & Original \\
+        L20 & 1 & 0 & 20 & Original \\
+        L30 & 1 & 0 & 30 & Original \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The collector continues to generate observations at nominal one-second intervals, and the detector also polls the twin nominally every second. At each update opportunity, the controller selects the latest unseen observation from each stream. A seeded random generator determines whether a selected update is dropped; otherwise, the controller queues it for release after the configured delay. These application-level conditions affect telemetry publication only, leaving the Mininet HTTP traffic links unchanged. Update loss discards selected synchronization messages rather than network packets, and the configured delay holds updates before publication rather than emulating physical network propagation delay. The baseline is a reference configuration and does not imply zero observation age. Since update loss is probabilistic, the realized fraction of dropped updates may differ between trials. We record actual delivery and decision times to account for scheduling and Ditto API delays.
+
+\subsection{Experimental procedure}\label{subsec:trial-procedure}
+
+Each accepted trial contains a 180-second measurement interval. Every condition has four independent normal trials, four legitimate-slow trials and four repetitions at each of three configured attack loads (2, 6 or 10 connections), for 20 trials including 12 attacks. Attack duration is counterbalanced within each load/condition cell: two nominal 6-second and two nominal 15-second attacks. Planned onset phases are 0.125, 0.375, 0.625 and 0.875 of the update period. Workload timing and actual achieved onset are recorded rather than assumed equal to the planned phase. The additional-header interval is two seconds. Configured low, medium and high loads denote connection settings, not demonstrated service-impact severity.
+
+The original campaign produced 200 accepted trials from 203 attempts; three invalid originals were retained with explicit replacement authorizations. The extension produced 40 accepted trials from 41 attempts, with one invalid original and its authorized replacement preserved. The combined set therefore contains 240 distinct accepted trials, 144 attack events and 96 benign trials, from 244 attempts. It is not an originally sealed 240-trial experiment. Trial IDs, campaign membership, attempt IDs, source revisions and evidence paths remain separately traceable.
+
+Trial order was saved before execution within each stage. Corresponding repetitions use matched workload settings within their stage, while independent executions and unique run IDs prevent reuse of recorded trial observations. Each run uses separate Ditto resources. Complete collector, delivery, probe-ground-truth and detector logs preserve observations that never reach the twin, dropped updates and repeated-snapshot decisions.
+
+Technical validity is determined independently of detection success. Valid misses, late detections and false alerts are retained; invalid originals are preserved but only authorized valid replacements enter aggregation. Separate development, validation and discontinued-campaign records are excluded. The final extension audit reports PASS with 40 accepted trials and no unresolved invalid or incomplete trials.
+
+\subsection{Freshness and detection evaluation}\label{subsec:solution-evaluation}
+
+We measure freshness using the age of the source observation when a detection decision is completed. For decision time $t$ and the end time $u(t)$ of that observation, age is
+\begin{equation}
+    A(t)=t-u(t).
+    \label{eq:decision-age}
+\end{equation}
+Both timestamps use the same monotonic clock within a trial. For completed decisions, we calculate mean, maximum, and 95th-percentile observation age. We also report read attempts and unavailable outcomes, since age values from completed decisions alone do not capture periods without usable twin state.
+
+We evaluate detection in two ways. First, current-state evaluation compares each prediction with whether an attack is active at decision completion. With independently recorded attack start time $t_s$ and end time $t_e$, the reference label is
+\begin{equation}
+    y(t)=\begin{cases}
+        1, & t_s \leq t < t_e,\\
+        0, & \text{otherwise}.
+    \end{cases}
+    \label{eq:current-attack-state}
+\end{equation}
+We compare predictions with $y(t)$ to count true positives, false positives, false negatives, and true negatives, then compute precision, recall, F1-score, and false-positive rate. Unavailable decisions are recorded separately and are not treated as benign predictions.
+
+Second, we compare each prediction with the historical label of the exact observation read from the twin. This helps separate classification errors from cases where a correctly classified observation is already outdated. We also apply the frozen model offline to eligible raw collector observations as a fresh-data reference. These observations bypass synchronization for the offline analysis and are never provided to the live detector.
+
+We also evaluate detection at the attack-event level. A positive decision is attributed to an attack only when its source observation window overlaps the recorded attack interval. Within 60 seconds of attack onset, a first attributable positive is \emph{active} if it occurs during the attack and \emph{late} if it occurs after the attack ends. An attack is \emph{missed} if no attributable positive occurs within that horizon. For detected attacks, detection delay is measured from actual onset to the first attributable positive decision. We report false alarms separately for normal and legitimate slow traffic. Positive decisions based on attack-overlapping observations after the attack ends are also identified as stale-state false positives in the current-state evaluation.
+
+To assess synchronization overhead, we report selected, dropped, and confirmed updates together with the JSON payload sizes of accepted writes. Processing measurements include CPU time of the parent integration process and inference duration. These indicators do not measure total network traffic or CPU usage across all Ditto containers. We compare independent trials across conditions and report trial-level variability. Consecutive decisions from the same trial are not statistically independent repetitions. Confusion metrics are recomputed from pooled counts, rather than averaged as percentages. Event latency is conditional on detection; missed events remain in event-recall denominators with no assigned latency.
+
+
+\section{Implementation}\label{implementation}
+
+\subsection{Software components}
+
+The deployment in Fig.~\ref{fig:network-deployment} is implemented within one VMware Ubuntu 24.04 LTS VM using Mininet, Python, and Docker-hosted Eclipse Ditto. The collector runs in the main integration process, with delivery and twin-observer threads in that process; the persistent model worker is a separate host-side subprocess. The Mininet topology and its routing configuration are implemented in \texttt{topology.py}. The instrumented HTTP service records connection and request states in the shared status file, and \texttt{http\_telemetry.py} converts the locally read metrics into timestamped observations. The Python integration pipeline collects timestamped observations, applies the configured synchronization conditions, and updates run-specific Ditto resources. Each telemetry stream has its own sequence identifiers so an older observation cannot replace a newer accepted one.
+
+The frozen StandardScaler--LR pipeline is loaded by a persistent host-side worker. The observer reads initialized \texttt{service\_A} state from Ditto and passes its five features through the detector client; scores, predictions, source sequence identifiers and decision timestamps are logged. The corrected contract verifies the model hash, feature order, W1 aggregation, scaler and threshold. No campaign changes these parameters.
+
+The final main campaign uses \texttt{final\_sync\_campaign.py} and \texttt{campaign\_recovery.py}; the separate extension uses versioned \texttt{interval\_extension.py} and its recovery tooling. Existing shared helpers retain some historical RF/W6 names but bind the corrected LR contract explicitly. \texttt{evaluate\_live\_w6.py} and independent raw-evidence audits assess actual decisions and workload timing under that contract.
+
+\subsection{Validation and limitations}
+
+The original 200-trial analysis matched 200 raw-audit replays and 200 live-evaluator replays. The combined analysis retained those exported records unchanged, verified 5,721 original evidence hashes, and independently matched 40 extension raw audits and 40 separate evaluator replays while verifying 1,144 extension hashes. Both stages use execution revision \texttt{f2843d7}; ledger chains, frozen model identity, replacement mappings and shared pipeline hashes were checked. Aggregate and report verification passed 642 checks. These checks establish consistency of the recorded evidence; they do not independently establish external validity.
+
+The probe produces bounded Slowloris-like activity; successful denial of service is not assumed. Legitimate slow requests can appear malicious to the fixed detector, and a small synthetic workload set cannot establish general detection capability. All components share one VM, so scheduling and resource contention affect timing. The extension was designed after the original results and executed in a later period: between-stage comparisons may be confounded by temporal or system differences. No new contemporaneous baseline was collected for the extension. The testbed does not represent physical fog--cloud separation, wireless packet loss or network congestion. Results describe the specified telemetry-publication mechanism and workloads rather than universal synchronization thresholds.
+
+\section{Results and Analysis}\label{results}
+
+\subsection{Population and event detection}
+
+All 240 accepted trials contribute once: 200 original trials and 40 extension trials across 12 conditions. The original campaign detected all 120 attacks within the 60-second horizon. The extension detected 15 of 24 attacks, producing nine valid misses. Combined event detection is therefore 135/144 (93.75\%). This overall fraction depends on the selected mix of conditions; it is not a general detector recall estimate. Table~\ref{tab:event-results} preserves stage membership and distinguishes detection during activity from later attributable detection.
+
+\begin{table*}[t]
+\centering
+\caption{Combined event outcomes and freshness. Each row has 20 trials, including 12 attacks. Latency is the median among detected events only; mean age averages trial mean service decision ages.}
+\label{tab:event-results}
+\small
+\begin{tabular}{llrrrrrr}
+\hline
+Condition & Stage & Active & Late & Missed & Event recall (\%) & Median latency (s) & Mean age (s) \\
+\hline
+% Generated directly from audited GitHub consolidated-results.json
+B0 & Orig. & 12 & 0 & 0 & 100.0 & 2.237 & 1.972 \\
+I2 & Orig. & 11 & 1 & 0 & 100.0 & 3.328 & 2.456 \\
+I3 & Orig. & 11 & 1 & 0 & 100.0 & 4.025 & 2.824 \\
+I4 & Orig. & 12 & 0 & 0 & 100.0 & 3.524 & 3.314 \\
+I10 & Ext. & 9 & 1 & 2 & 83.3 & 5.842 & 6.361 \\
+I20 & Ext. & 5 & 0 & 7 & 41.7 & 7.948 & 11.261 \\
+D1 & Orig. & 12 & 0 & 0 & 100.0 & 3.345 & 2.834 \\
+D2 & Orig. & 12 & 0 & 0 & 100.0 & 4.516 & 3.798 \\
+D5 & Orig. & 7 & 5 & 0 & 100.0 & 7.272 & 6.830 \\
+L10 & Orig. & 12 & 0 & 0 & 100.0 & 2.490 & 2.034 \\
+L20 & Orig. & 11 & 1 & 0 & 100.0 & 2.673 & 2.157 \\
+L30 & Orig. & 12 & 0 & 0 & 100.0 & 2.475 & 2.310 \\
+
+\hline
+\end{tabular}
+\end{table*}
+
+At I10, 10/12 attacks were detected (83.3\%): nine during activity and one late. At I20, 5/12 were detected (41.7\%), all during activity. The remaining two and seven attacks, respectively, were missed. These outcomes are not technical exclusions. Each condition has only 12 attack events, so the observed percentages have limited precision.
+
+\subsection{Freshness, timeliness and event coverage}
+
+The baseline mean service information age was 1.972~s. It increased to 6.361~s at I10 and 11.261~s at I20. Median detected-event latency increased from 2.237~s at baseline to 5.842~s and 7.948~s at I10 and I20. These latency summaries exclude missed events, so they cannot alone represent end-to-end detection effectiveness. Figure~\ref{fig:interval-results} shows interval-sweep recall together with conditional latency. The occurrence of misses at the extended intervals supports examining event coverage as well as delay.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{interval-results.pdf}
+\caption{Update-interval sweep across the original and extension stages. Orange marks post-original-results extension conditions. Left: event detections out of 12 attacks per condition. Right: detected-event latency median and interquartile range; misses have no latency and remain in recall denominators. Conditions were run in different campaign periods on one VM.}
+\label{fig:interval-results}
+\end{figure*}
+
+Within the original conditions, added holding delay increased detection latency: D5 had a median of 7.272~s and five late detections, despite eventual detection of all 12 events. The original interval and loss sweeps were not uniformly monotonic in latency. Application-level loss can leave a readable but stale twin state; decision availability therefore does not imply fresh evidence. The extension broadens the observed behavior to include missed events at longer update intervals, without establishing a sharp interval threshold or isolating between-stage timing effects.
+
+\subsection{Current-state classification and benign false alerts}
+
+Table~\ref{tab:classification} reports metrics against attack status at decision completion, including repeated snapshots. Baseline precision was 54.59\%, recall 78.91\% and F1 0.6454. F1 declined to 0.3912 at I10 and 0.2422 at I20. Mean decision availability is reported separately: completed classifications exclude unavailable reads, while event detection retains misses. Current-state errors can reflect stale attack-positive evidence after an event ends, stale benign evidence during activity, or limitations of the classifier itself.
+
+\begin{table}[t]
+\centering
+\caption{Current-state classification and decision availability. P: precision; R: recall; FPR: false-positive rate; Av.: mean trial decision availability. All except F1 are percentages.}
+\label{tab:classification}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\hline
+ID & P & R & F1 & FPR & Av. \\
+\hline
+% Pooled current-state confusion; availability is a mean of trial fractions
+B0 & 54.59 & 78.91 & 0.6454 & 2.47 & 100.00 \\
+I2 & 49.21 & 72.09 & 0.5849 & 2.82 & 100.00 \\
+I3 & 47.51 & 67.72 & 0.5584 & 2.79 & 99.44 \\
+I4 & 46.81 & 68.22 & 0.5552 & 2.96 & 99.04 \\
+I10 & 32.63 & 48.82 & 0.3912 & 3.92 & 95.63 \\
+I20 & 21.88 & 27.13 & 0.2422 & 4.08 & 89.95 \\
+D1 & 48.63 & 69.53 & 0.5723 & 2.76 & 99.44 \\
+D2 & 43.26 & 60.16 & 0.5033 & 2.98 & 98.93 \\
+D5 & 26.20 & 37.69 & 0.3091 & 4.15 & 97.19 \\
+L10 & 54.95 & 77.52 & 0.6431 & 2.41 & 99.86 \\
+L20 & 51.35 & 74.22 & 0.6070 & 2.64 & 99.86 \\
+L30 & 50.53 & 74.42 & 0.6019 & 2.77 & 99.77 \\
+
+\hline
+\end{tabular}
+\end{table}
+
+Event detection should not be confused with malicious-intent specificity. At baseline, all four legitimate-slow trials contained false alerts: 59 of 708 full-trial decisions were positive (8.33\%), including 50 of 60 decisions during the active slow sessions (83.33\%). The four normal baseline trials had no false alerts. These separate denominators show how a low whole-trial false-positive rate can conceal poor discrimination during benign slow activity. The fixed detector is therefore an experimental instrument for studying freshness, not a validated general intrusion detector.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{freshness-classification.pdf}
+\caption{Measured information freshness and current-state F1 across all 12 conditions. Age bars are means of trial mean service decision ages; F1 is recomputed from pooled confusion counts. Orange marks the I10/I20 extension. B0 is the one-second reference; D and L denote added holding delay and update loss.}
+\label{fig:freshness-classification}
+\end{figure*}
+
+Figure~\ref{fig:freshness-classification} places classification alongside measured age rather than treating configured synchronization parameters as exact observation age. It summarizes the evaluated conditions; the descriptive association is not evidence of an independently controlled causal effect across the two campaign periods.
+
+\subsection{Attack duration and interpretation}
+
+Table~\ref{tab:duration} separates the extension by nominal attack duration. At I10, four of six short events and all six long events were detected; at I20, only one of six short events and four of six long events were detected. Short events were therefore particularly vulnerable in these observed runs. This is consistent with latest-observation selection discarding evidence between sparse update opportunities, but the finite workload set and actual event phase prevent a universal duration/interval rule.
+
+\begin{table}[t]
+\centering
+\caption{Extension event outcomes by nominal attack duration. Each row pools two events per configured attack load.}
+\label{tab:duration}
+\small
+\begin{tabular}{lrrrrr}
+\hline
+ID & Duration (s) & Detected & Active & Late & Missed \\
+\hline
+% Extension attack-duration strata; six events per row
+I10 & 6 & 4/6 & 3 & 1 & 2 \\
+I10 & 15 & 6/6 & 6 & 0 & 0 \\
+I20 & 6 & 1/6 & 1 & 0 & 5 \\
+I20 & 15 & 4/6 & 4 & 0 & 2 \\
+
+\hline
+\end{tabular}
+\end{table}
+
+The extension was motivated by the original results. We retain it as a subsequent descriptive stage rather than claim a single prospectively sealed 240-trial design. We do not interpret the 93.75\% combined event fraction as a workload-independent security guarantee, average condition F1 values, replace misses with an arbitrary latency, or treat repeated detector decisions as independent trials.
+
+\subsection{Reproducibility and artifact status}
+
+The implementation, analysis scripts, condition-level tables, exported per-trial results, figures, audit summaries and MIT license are available in the research repository\footnote{\url{https://github.com/Roua480/ndt-freshness-attack-detection}}. This paper revision uses publication commit \path{bbaf04d417ea7bcc476b7a608a96be6f3f15b2d5}; experiments retain execution revision \path{f2843d7af09b79bbe007b2850c09706a0a6f3f40}. The repository distinguishes current LR work from preserved RF studies and records source, manifest and model hashes. Raw campaign inputs and the final model bundle remain VM-local, so a public clone does not yet provide full raw replay. A stable release tag and complete public-release/privacy review remain pending; no archival DOI is claimed.
+
+\section{Conclusion}\label{conclusion}
+
+This study evaluated a fixed LR detector reading HTTP service telemetry through an NDT in a single-VM testbed. The original 200 trials and subsequent 40-trial I10/I20 extension provide 240 accepted trials across 12 conditions. All 120 original attacks were eventually detected, whereas I10 detected 10/12 and I20 detected 5/12, giving nine misses among 144 combined events. Mean information age increased and current-state F1 declined at the longer intervals, while detected-event latency increased. Synchronization evaluation must therefore report event coverage, current-state errors and conditional alert delay together.
+
+These observations apply to the specified bounded workloads and latest-observation delivery policy. Benign slow-request false alerts, shared-VM scheduling and the extension's post-original-results design limit interpretation. They do not establish a universal safe update interval, general detector accuracy, successful denial of service, or physical-network effects. Future evaluation should use more diverse workloads, improved benign-slow discrimination, independent testbeds and contemporaneous control conditions when extending the interval range.
+
+\section*{Acknowledgment}
+OpenAI ChatGPT/Codex assisted with code development, experiment tooling, analysis support and documentation preparation. AI assistance is not independent validation of the scientific claims. The author is responsible for reviewing the implementation, interpreting the evidence and approving the claims; AI tools are not authors.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
