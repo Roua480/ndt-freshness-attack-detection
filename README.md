@@ -2,7 +2,7 @@
 
 EECE 499 research project evaluating how Network Digital Twin (NDT) telemetry freshness affects attack detection. The completed evaluation contains **240 accepted trials across 12 synchronization conditions**, using a frozen **Logistic Regression detector, W1, C=0.1**.
 
-[Paper and LaTeX source](paper/README.md) · [240-trial results](research-metadata/combined-synchronization-240-v1/COMBINED-RESULTS.md) · [Current versus historical work](docs/RESEARCH-INDEX.md)
+[240-trial results](research-metadata/combined-synchronization-240-v1/COMBINED-RESULTS.md) · [Current versus historical work](docs/RESEARCH-INDEX.md)
 
 ## Research setup
 
@@ -51,7 +51,6 @@ The extension was designed after the original results. The combined analysis is 
 | Original main campaign | `final_sync_campaign.py`, `campaign_recovery.py` |
 | I10/I20 extension | [Versioned extension tooling](research-tooling/interval-extension-v1/) |
 | Combined analysis, verification and reporting | [240-trial analysis scripts](research-metadata/combined-synchronization-240-v1/analysis/) |
-| Paper | [PDF and self-contained LaTeX source](paper/README.md) |
 
 The selected LR model is identified by its hash and [frozen contract](research-metadata/final-synchronization-v2/frozen-model-contract.json). The actual LR model bundle and raw campaign inputs remain VM-local. The RF models in `models/`, including `models/frozen_detector/`, are historical; see the [model artifact guide](models/README.md).
 

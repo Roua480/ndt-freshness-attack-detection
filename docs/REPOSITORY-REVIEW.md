@@ -1,12 +1,12 @@
 # Repository consistency review
 
-This review covers the public repository's documentation, tracked source syntax, local Markdown links, published numerical artifacts, paper metadata and high-confidence credential patterns. It is not a full functional test of the VM testbed or a complete privacy/security clearance. No experiments were rerun and no detector/evaluation code was changed by this cleanup.
+This review covers the public repository's documentation, tracked source syntax, local Markdown links, published numerical artifacts and high-confidence credential patterns. It is not a full functional test of the VM testbed or a complete privacy/security clearance. No experiments were rerun and no detector/evaluation code was changed by this cleanup.
 
 ## Final-setup checklist
 
 | Requested outcome | Finding |
 | --- | --- |
-| GitHub main contains the final validated implementation | **Done.** Main includes the final experimental runtime, versioned main/extension tooling, audited 240-trial synthesis and revised paper |
+| GitHub main contains the final validated implementation | **Done.** Main includes the final experimental runtime, versioned main/extension tooling and audited 240-trial synthesis |
 | VM testbed runs the corresponding main commit | **Not literally the same commit.** The last verified VM publication checkout matched main; the clean experimental checkout remains at `f2843d7af09b79bbe007b2850c09706a0a6f3f40` for exact replay. Experimental runtime source matched. A new SSH check timed out during this review, so current live VM alignment is not newly certified |
 | Final detector and experiment scripts are versioned | **Partial.** LR code, frozen contract/hash, main scripts and extension tooling are tracked. The actual selected LR model bundle remains VM-local; the tracked RF bundles are historical |
 | Experimental results trace to source revisions | **Done for the published 240-trial result set.** Exports retain campaign, trial/attempt, execution revision and evidence path; both stages' manifest/audit hashes and replacement mappings are documented |
@@ -33,7 +33,7 @@ The requested **Publication preparation** section and operational checkout-polic
 - Local Markdown links were checked across the repository; none were broken.
 - All 144 hashes in the original and combined numerical artifact manifests matched. Those archived outputs were not modified.
 - README population counts, condition settings, detection outcomes, model hash and both manifest hashes were checked against the archived numerical source/contracts.
-- The updated paper is already on main with its PDF, LaTeX source and 71-check validation record. Numerical result and paper files were not modified by this cleanup.
+- The repository contains the implementation and supporting experimental results. The paper PDF and LaTeX project are maintained separately and are not included in the current main tree.
 - Earlier top-level protocol documents carried pending/locked or RF-stage descriptions. Added stage-specific notices make clear that those statements are historical, not current project status.
 - Reporting needed Matplotlib in addition to the ML dependency list. Added `requirements-analysis.txt` with the recorded NumPy/Matplotlib reporting versions. No clean dependency installation was performed in this review.
 - No release or Git tag was present when checked. A full commit URL remains available, but a stable research release is still useful for paper citation.
