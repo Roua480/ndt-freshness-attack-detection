@@ -1,5 +1,7 @@
 # Prospective LR/RF validation comparison
 
+> **Stage-specific research record.** This document preserves an earlier preparation or protocol stage. Pending/locked statuses and detector choices below describe that stage when written, not the completed 240-trial evaluation. See the [current project overview](README.md) and [research index](docs/RESEARCH-INDEX.md).
+
 Reuse eece499-rf-comparison, starting at 679bd8d. No new worktree, raw collection,
 window reconstruction, live aggregation or RF refit is part of this stage. Frozen
 raw/reconstruction/RF artifacts remain read-only; all new outputs are separate.

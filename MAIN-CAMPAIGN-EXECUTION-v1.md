@@ -1,5 +1,7 @@
 # Frozen 200-trial execution
 
+> **Stage-specific research record.** This document preserves an earlier preparation or protocol stage. Pending/locked statuses and detector choices below describe that stage when written, not the completed 240-trial evaluation. See the [current project overview](README.md) and [research index](docs/RESEARCH-INDEX.md).
+
 This is additive authorization for the user-approved full ledger. The sealed
 pilot directory remains unchanged, including its original main-execution lock.
 The main runner writes a separate authorization referencing that seal and the

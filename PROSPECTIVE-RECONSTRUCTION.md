@@ -1,5 +1,7 @@
 # Prospective train/validation reconstruction
 
+> **Stage-specific research record.** This document preserves an earlier preparation or protocol stage. Pending/locked statuses and detector choices below describe that stage when written, not the completed 240-trial evaluation. See the [current project overview](README.md) and [research index](docs/RESEARCH-INDEX.md).
+
 This stage reads only the 30 train and 15 validation trials. It never loads test
 raw records, reconstructs test windows, fits a model or computes classifier metrics.
 The root-owned test permission seals remain in place. The completed independent

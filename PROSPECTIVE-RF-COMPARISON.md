@@ -1,5 +1,7 @@
 # Prospective train/validation Random Forest window comparison
 
+> **Stage-specific research record.** This document preserves an earlier preparation or protocol stage. Pending/locked statuses and detector choices below describe that stage when written, not the completed 240-trial evaluation. See the [current project overview](README.md) and [research index](docs/RESEARCH-INDEX.md).
+
 This is a descriptive validation-stage comparison, not final window selection or
 test-facing detector training. No prospective test data or original raw data are
 opened. The historical train_finalv1_detector.py is inspected but never executed:

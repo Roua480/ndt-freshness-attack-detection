@@ -1,0 +1,4 @@
+# Recorded NumPy/Matplotlib versions used for exported-summary reporting.
+# Raw-evidence replay additionally needs requirements-ml.txt and the VM inputs.
+numpy==2.5.4
+matplotlib==3.11.2

@@ -1,5 +1,7 @@
 # Stage 2A: provisional source collection contract
 
+> **Stage-specific research record.** This document preserves an earlier preparation or protocol stage. Pending/locked statuses and detector choices below describe that stage when written, not the completed 240-trial evaluation. See the [current project overview](README.md) and [research index](docs/RESEARCH-INDEX.md).
+
 This branch prepares collection; it does not validate workload intensity, synchronization
 phase, a final observation window, detector performance, or live detection latency.
 No prospective collection is authorized or enabled yet. Original V2 data, frozen models,

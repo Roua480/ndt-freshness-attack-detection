@@ -1,5 +1,7 @@
 # Approved corrected 60-trial raw collection
 
+> **Stage-specific research record.** This document preserves an earlier preparation or protocol stage. Pending/locked statuses and detector choices below describe that stage when written, not the completed 240-trial evaluation. See the [current project overview](README.md) and [research index](docs/RESEARCH-INDEX.md).
+
 The user approved the exact existing manifest after scientific review. Configured
 attack loads do not imply service-impact severity. This stage does not repeat
 pilots, fit models, reconstruct windows, deploy a detector or run synchronization

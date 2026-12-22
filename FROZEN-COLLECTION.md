@@ -1,5 +1,7 @@
 # Stage 2B frozen prospective collection contract
 
+> **Stage-specific research record.** This document preserves an earlier preparation or protocol stage. Pending/locked statuses and detector choices below describe that stage when written, not the completed 240-trial evaluation. See the [current project overview](README.md) and [research index](docs/RESEARCH-INDEX.md).
+
 This contract records the accepted eight-pilot findings. It authorizes only the
 approved prospective manifest, not main synchronization experiments or model work.
 The existing prospective-v1.json is byte-for-byte unchanged: its provisional status

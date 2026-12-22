@@ -1,5 +1,7 @@
 # Corrected workload methodology — pilot and review gate
 
+> **Stage-specific research record.** This document preserves an earlier preparation or protocol stage. Pending/locked statuses and detector choices below describe that stage when written, not the completed 240-trial evaluation. See the [current project overview](README.md) and [research index](docs/RESEARCH-INDEX.md).
+
 Status: 15 bounded pilot trials authorized by the methodology task. Full
 collection, model fitting, final detector selection and main experiments remain
 locked. No accuracy target or tuning to force service failure.

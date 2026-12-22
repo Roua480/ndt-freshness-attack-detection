@@ -1,5 +1,7 @@
 # Frozen primary RF and independent held-out evaluation
 
+> **Stage-specific research record.** This document preserves an earlier preparation or protocol stage. Pending/locked statuses and detector choices below describe that stage when written, not the completed 240-trial evaluation. See the [current project overview](README.md) and [research index](docs/RESEARCH-INDEX.md).
+
 The user approved the existing RF W=6 candidate-1 model after the completed
 train/validation RF/LR comparison. Do not retrain, change the threshold, choose
 another window or evaluate another model based on held-out outcomes.

@@ -1,5 +1,7 @@
 # Main synchronization campaign v1 — frozen design, technical pilot only
 
+> **Stage-specific research record.** This document preserves an earlier preparation or protocol stage. Pending/locked statuses and detector choices below describe that stage when written, not the completed 240-trial evaluation. See the [current project overview](README.md) and [research index](docs/RESEARCH-INDEX.md).
+
 Research question: How do the freshness and availability of NDT updates affect
 IoT attack detection effectiveness and timeliness? The fixed instrument is the
 approved RF, W=6 source-observation grouping, five ordered HTTP features and

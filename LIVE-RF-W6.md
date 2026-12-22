@@ -1,5 +1,7 @@
 # Frozen RF W=6 live integration
 
+> **Stage-specific research record.** This document preserves an earlier preparation or protocol stage. Pending/locked statuses and detector choices below describe that stage when written, not the completed 240-trial evaluation. See the [current project overview](README.md) and [research index](docs/RESEARCH-INDEX.md).
+
 Development starts from 9dcc7d994ad822d3d9b1bc71073326c4bcc3d9a1 on
 `codex/live-rf-w6-integration`, reusing the analysis checkout. Main, the original
 testbed, prospective raw/reconstructed data, RF/LR reports, held-out evidence and

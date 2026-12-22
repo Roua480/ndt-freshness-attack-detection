@@ -1,5 +1,7 @@
 # Experimental methodology
 
+> **Stage-specific research record.** This document preserves an earlier preparation or protocol stage. Pending/locked statuses and detector choices below describe that stage when written, not the completed 240-trial evaluation. See the [current project overview](README.md) and [research index](docs/RESEARCH-INDEX.md).
+
 **EECE 499 — Impact of Network Digital Twin Synchronization Freshness on IoT Attack Detection**  
 Protocol v1.0 | 19 November 2026 | Prepared before the main experimental batch
 
