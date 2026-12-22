@@ -2,3 +2,6 @@
 research-metadata/final-synchronization-v2/** -text
 research-metadata/combined-synchronization-240-v1/** -text
 research-tooling/interval-extension-v1/** -text
+# Keep the reviewed paper and vector PDFs byte-identical across checkouts.
+paper/** -text
+paper/*.pdf binary
