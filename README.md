@@ -2,7 +2,9 @@
 
 EECE 499 research project evaluating how Network Digital Twin (NDT) telemetry freshness affects attack detection. The completed evaluation contains **240 accepted trials across 12 synchronization conditions**, using a frozen **Logistic Regression detector, W1, C=0.1**.
 
+[![Research Paper](https://img.shields.io/badge/Research_Paper-Read_PDF-blue)](paper/NDT_Synchronization_Freshness_Research_Paper.pdf)
 
+**Undergraduate research paper:** *Evaluating the Impact of Network Digital Twin Synchronization Freshness on IoT Attack Detection*, American University of Beirut, Fall 2026.
 
 ## Research setup
 
